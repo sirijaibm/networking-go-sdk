@@ -854,6 +854,32 @@ var _ = Describe(`zone_settings_v1_test`, func() {
 				Expect(*updateResult.Success).Should(BeTrue())
 				Expect(*updateResult.Result.Value).Should(Equal("off"))
 			})
+			It(`Security level setting test`, func() {
+				shouldSkipTest()
+				getOpt := service.NewGetSecurityLevelOptions()
+				getResult, getResp, getErr := service.GetSecurityLevel(getOpt)
+				Expect(getErr).To(BeNil())
+				Expect(getResp).ToNot(BeNil())
+				Expect(getResult).ToNot(BeNil())
+				Expect(*getResult.Success).Should(BeTrue())
+
+				values := []string{
+					UpdateSecurityLevelOptions_Value_EssentiallyOff,
+					UpdateSecurityLevelOptions_Value_Low,
+					UpdateSecurityLevelOptions_Value_Medium,
+					UpdateSecurityLevelOptions_Value_High,
+					UpdateSecurityLevelOptions_Value_UnderAttack,
+				}
+				updateOpt := service.NewUpdateSecurityLevelOptions()
+				for _, value := range values {
+					updateOpt.SetValue(value)
+					updateResult, updateResp, updateErr := service.UpdateSecurityLevel(updateOpt)
+					Expect(updateErr).To(BeNil())
+					Expect(updateResp).ToNot(BeNil())
+					Expect(updateResult).ToNot(BeNil())
+					Expect(*updateResult.Success).Should(BeTrue())
+				}
+			})
 		})
 	})
 })
