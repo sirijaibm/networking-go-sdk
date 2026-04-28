@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.106.0-09823488-20250707-071701
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package dnsrecordsv1 : Operations and models for the DnsRecordsV1 service
@@ -126,8 +126,8 @@ func NewDnsRecordsV1(options *DnsRecordsV1Options) (service *DnsRecordsV1, err e
 	}
 
 	service = &DnsRecordsV1{
-		Service:        baseService,
-		Crn:            options.Crn,
+		Service: baseService,
+		Crn: options.Crn,
 		ZoneIdentifier: options.ZoneIdentifier,
 	}
 
@@ -206,7 +206,7 @@ func (dnsRecords *DnsRecordsV1) ListAllDnsRecordsWithContext(ctx context.Context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *dnsRecords.Crn,
+		"crn": *dnsRecords.Crn,
 		"zone_identifier": *dnsRecords.ZoneIdentifier,
 	}
 
@@ -296,7 +296,7 @@ func (dnsRecords *DnsRecordsV1) CreateDnsRecordWithContext(ctx context.Context, 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *dnsRecords.Crn,
+		"crn": *dnsRecords.Crn,
 		"zone_identifier": *dnsRecords.ZoneIdentifier,
 	}
 
@@ -395,8 +395,8 @@ func (dnsRecords *DnsRecordsV1) DeleteDnsRecordWithContext(ctx context.Context, 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":                  *dnsRecords.Crn,
-		"zone_identifier":      *dnsRecords.ZoneIdentifier,
+		"crn": *dnsRecords.Crn,
+		"zone_identifier": *dnsRecords.ZoneIdentifier,
 		"dnsrecord_identifier": *deleteDnsRecordOptions.DnsrecordIdentifier,
 	}
 
@@ -466,8 +466,8 @@ func (dnsRecords *DnsRecordsV1) GetDnsRecordWithContext(ctx context.Context, get
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":                  *dnsRecords.Crn,
-		"zone_identifier":      *dnsRecords.ZoneIdentifier,
+		"crn": *dnsRecords.Crn,
+		"zone_identifier": *dnsRecords.ZoneIdentifier,
 		"dnsrecord_identifier": *getDnsRecordOptions.DnsrecordIdentifier,
 	}
 
@@ -537,8 +537,8 @@ func (dnsRecords *DnsRecordsV1) UpdateDnsRecordWithContext(ctx context.Context, 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":                  *dnsRecords.Crn,
-		"zone_identifier":      *dnsRecords.ZoneIdentifier,
+		"crn": *dnsRecords.Crn,
+		"zone_identifier": *dnsRecords.ZoneIdentifier,
 		"dnsrecord_identifier": *updateDnsRecordOptions.DnsrecordIdentifier,
 	}
 
@@ -633,7 +633,7 @@ func (dnsRecords *DnsRecordsV1) BatchDnsRecordsWithContext(ctx context.Context, 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *dnsRecords.Crn,
+		"crn": *dnsRecords.Crn,
 		"zone_identifier": *dnsRecords.ZoneIdentifier,
 	}
 
@@ -813,17 +813,17 @@ type BatchDnsRecordsRequestPatchesItem struct {
 // Constants associated with the BatchDnsRecordsRequestPatchesItem.Type property.
 // dns record type.
 const (
-	BatchDnsRecordsRequestPatchesItem_Type_A     = "A"
-	BatchDnsRecordsRequestPatchesItem_Type_Aaaa  = "AAAA"
-	BatchDnsRecordsRequestPatchesItem_Type_Caa   = "CAA"
+	BatchDnsRecordsRequestPatchesItem_Type_A = "A"
+	BatchDnsRecordsRequestPatchesItem_Type_Aaaa = "AAAA"
+	BatchDnsRecordsRequestPatchesItem_Type_Caa = "CAA"
 	BatchDnsRecordsRequestPatchesItem_Type_Cname = "CNAME"
-	BatchDnsRecordsRequestPatchesItem_Type_Ds    = "DS"
-	BatchDnsRecordsRequestPatchesItem_Type_Loc   = "LOC"
-	BatchDnsRecordsRequestPatchesItem_Type_Mx    = "MX"
-	BatchDnsRecordsRequestPatchesItem_Type_Ns    = "NS"
-	BatchDnsRecordsRequestPatchesItem_Type_Ptr   = "PTR"
-	BatchDnsRecordsRequestPatchesItem_Type_Srv   = "SRV"
-	BatchDnsRecordsRequestPatchesItem_Type_Txt   = "TXT"
+	BatchDnsRecordsRequestPatchesItem_Type_Ds = "DS"
+	BatchDnsRecordsRequestPatchesItem_Type_Loc = "LOC"
+	BatchDnsRecordsRequestPatchesItem_Type_Mx = "MX"
+	BatchDnsRecordsRequestPatchesItem_Type_Ns = "NS"
+	BatchDnsRecordsRequestPatchesItem_Type_Ptr = "PTR"
+	BatchDnsRecordsRequestPatchesItem_Type_Srv = "SRV"
+	BatchDnsRecordsRequestPatchesItem_Type_Txt = "TXT"
 )
 
 // NewBatchDnsRecordsRequestPatchesItem : Instantiate BatchDnsRecordsRequestPatchesItem (Generic Model Constructor)
@@ -915,26 +915,26 @@ type BatchDnsRecordsRequestPutsItem struct {
 // Constants associated with the BatchDnsRecordsRequestPutsItem.Type property.
 // dns record type.
 const (
-	BatchDnsRecordsRequestPutsItem_Type_A     = "A"
-	BatchDnsRecordsRequestPutsItem_Type_Aaaa  = "AAAA"
-	BatchDnsRecordsRequestPutsItem_Type_Caa   = "CAA"
+	BatchDnsRecordsRequestPutsItem_Type_A = "A"
+	BatchDnsRecordsRequestPutsItem_Type_Aaaa = "AAAA"
+	BatchDnsRecordsRequestPutsItem_Type_Caa = "CAA"
 	BatchDnsRecordsRequestPutsItem_Type_Cname = "CNAME"
-	BatchDnsRecordsRequestPutsItem_Type_Ds    = "DS"
-	BatchDnsRecordsRequestPutsItem_Type_Loc   = "LOC"
-	BatchDnsRecordsRequestPutsItem_Type_Mx    = "MX"
-	BatchDnsRecordsRequestPutsItem_Type_Ns    = "NS"
-	BatchDnsRecordsRequestPutsItem_Type_Ptr   = "PTR"
-	BatchDnsRecordsRequestPutsItem_Type_Srv   = "SRV"
-	BatchDnsRecordsRequestPutsItem_Type_Txt   = "TXT"
+	BatchDnsRecordsRequestPutsItem_Type_Ds = "DS"
+	BatchDnsRecordsRequestPutsItem_Type_Loc = "LOC"
+	BatchDnsRecordsRequestPutsItem_Type_Mx = "MX"
+	BatchDnsRecordsRequestPutsItem_Type_Ns = "NS"
+	BatchDnsRecordsRequestPutsItem_Type_Ptr = "PTR"
+	BatchDnsRecordsRequestPutsItem_Type_Srv = "SRV"
+	BatchDnsRecordsRequestPutsItem_Type_Txt = "TXT"
 )
 
 // NewBatchDnsRecordsRequestPutsItem : Instantiate BatchDnsRecordsRequestPutsItem (Generic Model Constructor)
 func (*DnsRecordsV1) NewBatchDnsRecordsRequestPutsItem(id string, name string, typeVar string, ttl int64, content string) (_model *BatchDnsRecordsRequestPutsItem, err error) {
 	_model = &BatchDnsRecordsRequestPutsItem{
-		ID:      core.StringPtr(id),
-		Name:    core.StringPtr(name),
-		Type:    core.StringPtr(typeVar),
-		TTL:     core.Int64Ptr(ttl),
+		ID: core.StringPtr(id),
+		Name: core.StringPtr(name),
+		Type: core.StringPtr(typeVar),
+		TTL: core.Int64Ptr(ttl),
 		Content: core.StringPtr(content),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
@@ -1059,17 +1059,17 @@ type CreateDnsRecordOptions struct {
 // Constants associated with the CreateDnsRecordOptions.Type property.
 // dns record type.
 const (
-	CreateDnsRecordOptions_Type_A     = "A"
-	CreateDnsRecordOptions_Type_Aaaa  = "AAAA"
-	CreateDnsRecordOptions_Type_Caa   = "CAA"
+	CreateDnsRecordOptions_Type_A = "A"
+	CreateDnsRecordOptions_Type_Aaaa = "AAAA"
+	CreateDnsRecordOptions_Type_Caa = "CAA"
 	CreateDnsRecordOptions_Type_Cname = "CNAME"
-	CreateDnsRecordOptions_Type_Ds    = "DS"
-	CreateDnsRecordOptions_Type_Loc   = "LOC"
-	CreateDnsRecordOptions_Type_Mx    = "MX"
-	CreateDnsRecordOptions_Type_Ns    = "NS"
-	CreateDnsRecordOptions_Type_Ptr   = "PTR"
-	CreateDnsRecordOptions_Type_Srv   = "SRV"
-	CreateDnsRecordOptions_Type_Txt   = "TXT"
+	CreateDnsRecordOptions_Type_Ds = "DS"
+	CreateDnsRecordOptions_Type_Loc = "LOC"
+	CreateDnsRecordOptions_Type_Mx = "MX"
+	CreateDnsRecordOptions_Type_Ns = "NS"
+	CreateDnsRecordOptions_Type_Ptr = "PTR"
+	CreateDnsRecordOptions_Type_Srv = "SRV"
+	CreateDnsRecordOptions_Type_Txt = "TXT"
 )
 
 // NewCreateDnsRecordOptions : Instantiate CreateDnsRecordOptions
@@ -1233,16 +1233,16 @@ type ListAllDnsRecordsOptions struct {
 // Field by which to order list of DNS records.
 const (
 	ListAllDnsRecordsOptions_Order_Content = "content"
-	ListAllDnsRecordsOptions_Order_Name    = "name"
+	ListAllDnsRecordsOptions_Order_Name = "name"
 	ListAllDnsRecordsOptions_Order_Proxied = "proxied"
-	ListAllDnsRecordsOptions_Order_TTL     = "ttl"
-	ListAllDnsRecordsOptions_Order_Type    = "type"
+	ListAllDnsRecordsOptions_Order_TTL = "ttl"
+	ListAllDnsRecordsOptions_Order_Type = "type"
 )
 
 // Constants associated with the ListAllDnsRecordsOptions.Direction property.
 // Direction in which to order results [ascending/descending order].
 const (
-	ListAllDnsRecordsOptions_Direction_Asc  = "asc"
+	ListAllDnsRecordsOptions_Direction_Asc = "asc"
 	ListAllDnsRecordsOptions_Direction_Desc = "desc"
 )
 
@@ -1345,17 +1345,17 @@ type UpdateDnsRecordOptions struct {
 // Constants associated with the UpdateDnsRecordOptions.Type property.
 // dns record type.
 const (
-	UpdateDnsRecordOptions_Type_A     = "A"
-	UpdateDnsRecordOptions_Type_Aaaa  = "AAAA"
-	UpdateDnsRecordOptions_Type_Caa   = "CAA"
+	UpdateDnsRecordOptions_Type_A = "A"
+	UpdateDnsRecordOptions_Type_Aaaa = "AAAA"
+	UpdateDnsRecordOptions_Type_Caa = "CAA"
 	UpdateDnsRecordOptions_Type_Cname = "CNAME"
-	UpdateDnsRecordOptions_Type_Ds    = "DS"
-	UpdateDnsRecordOptions_Type_Loc   = "LOC"
-	UpdateDnsRecordOptions_Type_Mx    = "MX"
-	UpdateDnsRecordOptions_Type_Ns    = "NS"
-	UpdateDnsRecordOptions_Type_Ptr   = "PTR"
-	UpdateDnsRecordOptions_Type_Srv   = "SRV"
-	UpdateDnsRecordOptions_Type_Txt   = "TXT"
+	UpdateDnsRecordOptions_Type_Ds = "DS"
+	UpdateDnsRecordOptions_Type_Loc = "LOC"
+	UpdateDnsRecordOptions_Type_Mx = "MX"
+	UpdateDnsRecordOptions_Type_Ns = "NS"
+	UpdateDnsRecordOptions_Type_Ptr = "PTR"
+	UpdateDnsRecordOptions_Type_Srv = "SRV"
+	UpdateDnsRecordOptions_Type_Txt = "TXT"
 )
 
 // NewUpdateDnsRecordOptions : Instantiate UpdateDnsRecordOptions
@@ -1470,17 +1470,17 @@ type BatchDnsRecordDetails struct {
 // Constants associated with the BatchDnsRecordDetails.Type property.
 // dns record type.
 const (
-	BatchDnsRecordDetails_Type_A     = "A"
-	BatchDnsRecordDetails_Type_Aaaa  = "AAAA"
-	BatchDnsRecordDetails_Type_Caa   = "CAA"
+	BatchDnsRecordDetails_Type_A = "A"
+	BatchDnsRecordDetails_Type_Aaaa = "AAAA"
+	BatchDnsRecordDetails_Type_Caa = "CAA"
 	BatchDnsRecordDetails_Type_Cname = "CNAME"
-	BatchDnsRecordDetails_Type_Ds    = "DS"
-	BatchDnsRecordDetails_Type_Loc   = "LOC"
-	BatchDnsRecordDetails_Type_Mx    = "MX"
-	BatchDnsRecordDetails_Type_Ns    = "NS"
-	BatchDnsRecordDetails_Type_Ptr   = "PTR"
-	BatchDnsRecordDetails_Type_Srv   = "SRV"
-	BatchDnsRecordDetails_Type_Txt   = "TXT"
+	BatchDnsRecordDetails_Type_Ds = "DS"
+	BatchDnsRecordDetails_Type_Loc = "LOC"
+	BatchDnsRecordDetails_Type_Mx = "MX"
+	BatchDnsRecordDetails_Type_Ns = "NS"
+	BatchDnsRecordDetails_Type_Ptr = "PTR"
+	BatchDnsRecordDetails_Type_Srv = "SRV"
+	BatchDnsRecordDetails_Type_Txt = "TXT"
 )
 
 // UnmarshalBatchDnsRecordDetails unmarshals an instance of BatchDnsRecordDetails from the specified map of raw messages.
@@ -1693,17 +1693,17 @@ type DnsrecordDetails struct {
 // Constants associated with the DnsrecordDetails.Type property.
 // dns record type.
 const (
-	DnsrecordDetails_Type_A     = "A"
-	DnsrecordDetails_Type_Aaaa  = "AAAA"
-	DnsrecordDetails_Type_Caa   = "CAA"
+	DnsrecordDetails_Type_A = "A"
+	DnsrecordDetails_Type_Aaaa = "AAAA"
+	DnsrecordDetails_Type_Caa = "CAA"
 	DnsrecordDetails_Type_Cname = "CNAME"
-	DnsrecordDetails_Type_Ds    = "DS"
-	DnsrecordDetails_Type_Loc   = "LOC"
-	DnsrecordDetails_Type_Mx    = "MX"
-	DnsrecordDetails_Type_Ns    = "NS"
-	DnsrecordDetails_Type_Ptr   = "PTR"
-	DnsrecordDetails_Type_Srv   = "SRV"
-	DnsrecordDetails_Type_Txt   = "TXT"
+	DnsrecordDetails_Type_Ds = "DS"
+	DnsrecordDetails_Type_Loc = "LOC"
+	DnsrecordDetails_Type_Mx = "MX"
+	DnsrecordDetails_Type_Ns = "NS"
+	DnsrecordDetails_Type_Ptr = "PTR"
+	DnsrecordDetails_Type_Srv = "SRV"
+	DnsrecordDetails_Type_Txt = "TXT"
 )
 
 // UnmarshalDnsrecordDetails unmarshals an instance of DnsrecordDetails from the specified map of raw messages.
@@ -1805,17 +1805,17 @@ type DnsrecordInput struct {
 // Constants associated with the DnsrecordInput.Type property.
 // dns record type.
 const (
-	DnsrecordInput_Type_A     = "A"
-	DnsrecordInput_Type_Aaaa  = "AAAA"
-	DnsrecordInput_Type_Caa   = "CAA"
+	DnsrecordInput_Type_A = "A"
+	DnsrecordInput_Type_Aaaa = "AAAA"
+	DnsrecordInput_Type_Caa = "CAA"
 	DnsrecordInput_Type_Cname = "CNAME"
-	DnsrecordInput_Type_Ds    = "DS"
-	DnsrecordInput_Type_Loc   = "LOC"
-	DnsrecordInput_Type_Mx    = "MX"
-	DnsrecordInput_Type_Ns    = "NS"
-	DnsrecordInput_Type_Ptr   = "PTR"
-	DnsrecordInput_Type_Srv   = "SRV"
-	DnsrecordInput_Type_Txt   = "TXT"
+	DnsrecordInput_Type_Ds = "DS"
+	DnsrecordInput_Type_Loc = "LOC"
+	DnsrecordInput_Type_Mx = "MX"
+	DnsrecordInput_Type_Ns = "NS"
+	DnsrecordInput_Type_Ptr = "PTR"
+	DnsrecordInput_Type_Srv = "SRV"
+	DnsrecordInput_Type_Txt = "TXT"
 )
 
 // NewDnsrecordInput : Instantiate DnsrecordInput (Generic Model Constructor)
