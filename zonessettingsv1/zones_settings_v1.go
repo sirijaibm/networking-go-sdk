@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2025.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.108.0-56772134-20251111-102802
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package zonessettingsv1 : Operations and models for the ZonesSettingsV1 service
@@ -126,8 +126,8 @@ func NewZonesSettingsV1(options *ZonesSettingsV1Options) (service *ZonesSettings
 	}
 
 	service = &ZonesSettingsV1{
-		Service:        baseService,
-		Crn:            options.Crn,
+		Service: baseService,
+		Crn: options.Crn,
 		ZoneIdentifier: options.ZoneIdentifier,
 	}
 
@@ -206,7 +206,7 @@ func (zonesSettings *ZonesSettingsV1) GetZoneDnssecWithContext(ctx context.Conte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -271,7 +271,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateZoneDnssecWithContext(ctx context.Co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -347,7 +347,7 @@ func (zonesSettings *ZonesSettingsV1) GetZoneCnameFlatteningWithContext(ctx cont
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -412,7 +412,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateZoneCnameFlatteningWithContext(ctx c
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -488,7 +488,7 @@ func (zonesSettings *ZonesSettingsV1) GetOpportunisticEncryptionWithContext(ctx 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -553,7 +553,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateOpportunisticEncryptionWithContext(c
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -629,7 +629,7 @@ func (zonesSettings *ZonesSettingsV1) GetOpportunisticOnionWithContext(ctx conte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -694,7 +694,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateOpportunisticOnionWithContext(ctx co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -770,7 +770,7 @@ func (zonesSettings *ZonesSettingsV1) GetChallengeTTLWithContext(ctx context.Con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -835,7 +835,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateChallengeTTLWithContext(ctx context.
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -911,7 +911,7 @@ func (zonesSettings *ZonesSettingsV1) GetAutomaticHttpsRewritesWithContext(ctx c
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -976,7 +976,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateAutomaticHttpsRewritesWithContext(ct
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1052,7 +1052,7 @@ func (zonesSettings *ZonesSettingsV1) GetTrueClientIpWithContext(ctx context.Con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1117,7 +1117,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateTrueClientIpWithContext(ctx context.
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1193,7 +1193,7 @@ func (zonesSettings *ZonesSettingsV1) GetAlwaysUseHttpsWithContext(ctx context.C
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1258,7 +1258,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateAlwaysUseHttpsWithContext(ctx contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1334,7 +1334,7 @@ func (zonesSettings *ZonesSettingsV1) GetImageSizeOptimizationWithContext(ctx co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1399,7 +1399,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateImageSizeOptimizationWithContext(ctx
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1475,7 +1475,7 @@ func (zonesSettings *ZonesSettingsV1) GetScriptLoadOptimizationWithContext(ctx c
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1540,7 +1540,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateScriptLoadOptimizationWithContext(ct
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1616,7 +1616,7 @@ func (zonesSettings *ZonesSettingsV1) GetImageLoadOptimizationWithContext(ctx co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1681,7 +1681,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateImageLoadOptimizationWithContext(ctx
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1757,7 +1757,7 @@ func (zonesSettings *ZonesSettingsV1) GetMinifyWithContext(ctx context.Context, 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1822,7 +1822,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateMinifyWithContext(ctx context.Contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1898,7 +1898,7 @@ func (zonesSettings *ZonesSettingsV1) GetMinTlsVersionWithContext(ctx context.Co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -1963,7 +1963,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateMinTlsVersionWithContext(ctx context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2039,7 +2039,7 @@ func (zonesSettings *ZonesSettingsV1) GetIpGeolocationWithContext(ctx context.Co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2104,7 +2104,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateIpGeolocationWithContext(ctx context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2180,7 +2180,7 @@ func (zonesSettings *ZonesSettingsV1) GetServerSideExcludeWithContext(ctx contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2245,7 +2245,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateServerSideExcludeWithContext(ctx con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2321,7 +2321,7 @@ func (zonesSettings *ZonesSettingsV1) GetSecurityHeaderWithContext(ctx context.C
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2386,7 +2386,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateSecurityHeaderWithContext(ctx contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2462,7 +2462,7 @@ func (zonesSettings *ZonesSettingsV1) GetMobileRedirectWithContext(ctx context.C
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2527,7 +2527,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateMobileRedirectWithContext(ctx contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2603,7 +2603,7 @@ func (zonesSettings *ZonesSettingsV1) GetPrefetchPreloadWithContext(ctx context.
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2668,7 +2668,7 @@ func (zonesSettings *ZonesSettingsV1) UpdatePrefetchPreloadWithContext(ctx conte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2744,7 +2744,7 @@ func (zonesSettings *ZonesSettingsV1) GetHttp2WithContext(ctx context.Context, g
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2809,7 +2809,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateHttp2WithContext(ctx context.Context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2885,7 +2885,7 @@ func (zonesSettings *ZonesSettingsV1) GetHttp3WithContext(ctx context.Context, g
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -2950,7 +2950,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateHttp3WithContext(ctx context.Context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3026,7 +3026,7 @@ func (zonesSettings *ZonesSettingsV1) GetIpv6WithContext(ctx context.Context, ge
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3091,7 +3091,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateIpv6WithContext(ctx context.Context,
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3167,7 +3167,7 @@ func (zonesSettings *ZonesSettingsV1) GetWebSocketsWithContext(ctx context.Conte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3232,7 +3232,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateWebSocketsWithContext(ctx context.Co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3308,7 +3308,7 @@ func (zonesSettings *ZonesSettingsV1) GetPseudoIpv4WithContext(ctx context.Conte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3373,7 +3373,7 @@ func (zonesSettings *ZonesSettingsV1) UpdatePseudoIpv4WithContext(ctx context.Co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3449,7 +3449,7 @@ func (zonesSettings *ZonesSettingsV1) GetResponseBufferingWithContext(ctx contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3514,7 +3514,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateResponseBufferingWithContext(ctx con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3590,7 +3590,7 @@ func (zonesSettings *ZonesSettingsV1) GetHotlinkProtectionWithContext(ctx contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3655,7 +3655,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateHotlinkProtectionWithContext(ctx con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3731,7 +3731,7 @@ func (zonesSettings *ZonesSettingsV1) GetMaxUploadWithContext(ctx context.Contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3796,7 +3796,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateMaxUploadWithContext(ctx context.Con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3872,7 +3872,7 @@ func (zonesSettings *ZonesSettingsV1) GetTlsClientAuthWithContext(ctx context.Co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -3937,7 +3937,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateTlsClientAuthWithContext(ctx context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4013,7 +4013,7 @@ func (zonesSettings *ZonesSettingsV1) GetBrotliWithContext(ctx context.Context, 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4078,7 +4078,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateBrotliWithContext(ctx context.Contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4154,7 +4154,7 @@ func (zonesSettings *ZonesSettingsV1) GetProxyReadTimeoutWithContext(ctx context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4219,7 +4219,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateProxyReadTimeoutWithContext(ctx cont
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4295,7 +4295,7 @@ func (zonesSettings *ZonesSettingsV1) GetBrowserCheckWithContext(ctx context.Con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4360,7 +4360,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateBrowserCheckWithContext(ctx context.
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4436,7 +4436,7 @@ func (zonesSettings *ZonesSettingsV1) GetEnableErrorPagesOnWithContext(ctx conte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4501,7 +4501,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateEnableErrorPagesOnWithContext(ctx co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4577,7 +4577,7 @@ func (zonesSettings *ZonesSettingsV1) GetWebApplicationFirewallWithContext(ctx c
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4642,7 +4642,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateWebApplicationFirewallWithContext(ct
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4718,7 +4718,7 @@ func (zonesSettings *ZonesSettingsV1) GetCiphersWithContext(ctx context.Context,
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4783,7 +4783,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateCiphersWithContext(ctx context.Conte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4859,7 +4859,7 @@ func (zonesSettings *ZonesSettingsV1) GetOriginMaxHttpVersionWithContext(ctx con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -4924,7 +4924,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateOriginMaxHttpVersionWithContext(ctx 
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5000,7 +5000,7 @@ func (zonesSettings *ZonesSettingsV1) GetOriginPostQuantumEncryptionWithContext(
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5065,7 +5065,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateOriginPostQuantumEncryptionWithConte
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5147,7 +5147,7 @@ func (zonesSettings *ZonesSettingsV1) GetLogRetentionWithContext(ctx context.Con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *getLogRetentionOptions.Crn,
+		"crn": *getLogRetentionOptions.Crn,
 		"zone_identifier": *getLogRetentionOptions.ZoneIdentifier,
 	}
 
@@ -5217,7 +5217,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateLogRetentionWithContext(ctx context.
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *updateLogRetentionOptions.Crn,
+		"crn": *updateLogRetentionOptions.Crn,
 		"zone_identifier": *updateLogRetentionOptions.ZoneIdentifier,
 	}
 
@@ -5293,7 +5293,7 @@ func (zonesSettings *ZonesSettingsV1) GetBotManagementWithContext(ctx context.Co
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5358,7 +5358,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateBotManagementWithContext(ctx context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5443,7 +5443,7 @@ func (zonesSettings *ZonesSettingsV1) GetReplaceInsecureJsWithContext(ctx contex
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5508,7 +5508,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateReplaceInsecureJsWithContext(ctx con
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5584,7 +5584,7 @@ func (zonesSettings *ZonesSettingsV1) GetEmailObfuscationWithContext(ctx context
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5649,7 +5649,7 @@ func (zonesSettings *ZonesSettingsV1) UpdateEmailObfuscationWithContext(ctx cont
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zonesSettings.Crn,
+		"crn": *zonesSettings.Crn,
 		"zone_identifier": *zonesSettings.ZoneIdentifier,
 	}
 
@@ -5698,6 +5698,147 @@ func (zonesSettings *ZonesSettingsV1) UpdateEmailObfuscationWithContext(ctx cont
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalEmailObfuscationResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// GetSecurityLevel : Get security level setting
+// Get security level for a zone.
+func (zonesSettings *ZonesSettingsV1) GetSecurityLevel(getSecurityLevelOptions *GetSecurityLevelOptions) (result *SecurityLevelResp, response *core.DetailedResponse, err error) {
+	result, response, err = zonesSettings.GetSecurityLevelWithContext(context.Background(), getSecurityLevelOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// GetSecurityLevelWithContext is an alternate form of the GetSecurityLevel method which supports a Context parameter
+func (zonesSettings *ZonesSettingsV1) GetSecurityLevelWithContext(ctx context.Context, getSecurityLevelOptions *GetSecurityLevelOptions) (result *SecurityLevelResp, response *core.DetailedResponse, err error) {
+	err = core.ValidateStruct(getSecurityLevelOptions, "getSecurityLevelOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"crn": *zonesSettings.Crn,
+		"zone_identifier": *zonesSettings.ZoneIdentifier,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = zonesSettings.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(zonesSettings.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/settings/security_level`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("zones_settings", "V1", "GetSecurityLevel")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getSecurityLevelOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = zonesSettings.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "get_security_level", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalSecurityLevelResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// UpdateSecurityLevel : Update security level setting
+// Update security level setting for a zone.
+func (zonesSettings *ZonesSettingsV1) UpdateSecurityLevel(updateSecurityLevelOptions *UpdateSecurityLevelOptions) (result *SecurityLevelResp, response *core.DetailedResponse, err error) {
+	result, response, err = zonesSettings.UpdateSecurityLevelWithContext(context.Background(), updateSecurityLevelOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// UpdateSecurityLevelWithContext is an alternate form of the UpdateSecurityLevel method which supports a Context parameter
+func (zonesSettings *ZonesSettingsV1) UpdateSecurityLevelWithContext(ctx context.Context, updateSecurityLevelOptions *UpdateSecurityLevelOptions) (result *SecurityLevelResp, response *core.DetailedResponse, err error) {
+	err = core.ValidateStruct(updateSecurityLevelOptions, "updateSecurityLevelOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"crn": *zonesSettings.Crn,
+		"zone_identifier": *zonesSettings.ZoneIdentifier,
+	}
+
+	builder := core.NewRequestBuilder(core.PATCH)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = zonesSettings.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(zonesSettings.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/settings/security_level`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("zones_settings", "V1", "UpdateSecurityLevel")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateSecurityLevelOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	body := make(map[string]interface{})
+	if updateSecurityLevelOptions.Value != nil {
+		body["value"] = updateSecurityLevelOptions.Value
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = zonesSettings.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "update_security_level", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalSecurityLevelResp)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
@@ -5975,7 +6116,7 @@ type EmailObfuscationRespResult struct {
 	Editable *bool `json:"editable" validate:"required"`
 
 	// Modified date.
-	ModifiedOn *strfmt.DateTime `json:"modified_on" validate:"required"`
+	ModifiedOn *strfmt.DateTime `json:"modified_on,omitempty"`
 }
 
 // UnmarshalEmailObfuscationRespResult unmarshals an instance of EmailObfuscationRespResult from the specified map of raw messages.
@@ -6308,7 +6449,7 @@ type GetLogRetentionOptions struct {
 // NewGetLogRetentionOptions : Instantiate GetLogRetentionOptions
 func (*ZonesSettingsV1) NewGetLogRetentionOptions(crn string, zoneIdentifier string) *GetLogRetentionOptions {
 	return &GetLogRetentionOptions{
-		Crn:            core.StringPtr(crn),
+		Crn: core.StringPtr(crn),
 		ZoneIdentifier: core.StringPtr(zoneIdentifier),
 	}
 }
@@ -6597,6 +6738,24 @@ func (*ZonesSettingsV1) NewGetSecurityHeaderOptions() *GetSecurityHeaderOptions 
 
 // SetHeaders : Allow user to set Headers
 func (options *GetSecurityHeaderOptions) SetHeaders(param map[string]string) *GetSecurityHeaderOptions {
+	options.Headers = param
+	return options
+}
+
+// GetSecurityLevelOptions : The GetSecurityLevel options.
+type GetSecurityLevelOptions struct {
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewGetSecurityLevelOptions : Instantiate GetSecurityLevelOptions
+func (*ZonesSettingsV1) NewGetSecurityLevelOptions() *GetSecurityLevelOptions {
+	return &GetSecurityLevelOptions{}
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *GetSecurityLevelOptions) SetHeaders(param map[string]string) *GetSecurityLevelOptions {
 	options.Headers = param
 	return options
 }
@@ -7215,29 +7374,29 @@ type MinifySettingValue struct {
 // Automatically minify all CSS for your website.
 const (
 	MinifySettingValue_Css_Off = "off"
-	MinifySettingValue_Css_On  = "on"
+	MinifySettingValue_Css_On = "on"
 )
 
 // Constants associated with the MinifySettingValue.HTML property.
 // Automatically minify all HTML for your website.
 const (
 	MinifySettingValue_HTML_Off = "off"
-	MinifySettingValue_HTML_On  = "on"
+	MinifySettingValue_HTML_On = "on"
 )
 
 // Constants associated with the MinifySettingValue.Js property.
 // Automatically minify all JavaScript for your website.
 const (
 	MinifySettingValue_Js_Off = "off"
-	MinifySettingValue_Js_On  = "on"
+	MinifySettingValue_Js_On = "on"
 )
 
 // NewMinifySettingValue : Instantiate MinifySettingValue (Generic Model Constructor)
 func (*ZonesSettingsV1) NewMinifySettingValue(css string, html string, js string) (_model *MinifySettingValue, err error) {
 	_model = &MinifySettingValue{
-		Css:  core.StringPtr(css),
+		Css: core.StringPtr(css),
 		HTML: core.StringPtr(html),
-		Js:   core.StringPtr(js),
+		Js: core.StringPtr(js),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
 	if err != nil {
@@ -7285,15 +7444,15 @@ type MobileRedirecSettingValue struct {
 // Whether or not the mobile redirection is enabled.
 const (
 	MobileRedirecSettingValue_Status_Off = "off"
-	MobileRedirecSettingValue_Status_On  = "on"
+	MobileRedirecSettingValue_Status_On = "on"
 )
 
 // NewMobileRedirecSettingValue : Instantiate MobileRedirecSettingValue (Generic Model Constructor)
 func (*ZonesSettingsV1) NewMobileRedirecSettingValue(status string, mobileSubdomain string, stripURI bool) (_model *MobileRedirecSettingValue, err error) {
 	_model = &MobileRedirecSettingValue{
-		Status:          core.StringPtr(status),
+		Status: core.StringPtr(status),
 		MobileSubdomain: core.StringPtr(mobileSubdomain),
-		StripURI:        core.BoolPtr(stripURI),
+		StripURI: core.BoolPtr(stripURI),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
 	if err != nil {
@@ -7587,7 +7746,7 @@ type OriginPostQuantumEncryptionRespResult struct {
 // Constants associated with the OriginPostQuantumEncryptionRespResult.Value property.
 // Value.
 const (
-	OriginPostQuantumEncryptionRespResult_Value_Off       = "off"
+	OriginPostQuantumEncryptionRespResult_Value_Off = "off"
 	OriginPostQuantumEncryptionRespResult_Value_Preferred = "preferred"
 	OriginPostQuantumEncryptionRespResult_Value_Supported = "supported"
 )
@@ -7757,7 +7916,7 @@ type ReplaceInsecureJsRespResult struct {
 	Editable *bool `json:"editable" validate:"required"`
 
 	// Modified date.
-	ModifiedOn *strfmt.DateTime `json:"modified_on" validate:"required"`
+	ModifiedOn *strfmt.DateTime `json:"modified_on,omitempty"`
 }
 
 // UnmarshalReplaceInsecureJsRespResult unmarshals an instance of ReplaceInsecureJsRespResult from the specified map of raw messages.
@@ -8032,11 +8191,11 @@ type SecurityHeaderSettingValueStrictTransportSecurity struct {
 // NewSecurityHeaderSettingValueStrictTransportSecurity : Instantiate SecurityHeaderSettingValueStrictTransportSecurity (Generic Model Constructor)
 func (*ZonesSettingsV1) NewSecurityHeaderSettingValueStrictTransportSecurity(enabled bool, maxAge int64, includeSubdomains bool, preload bool, nosniff bool) (_model *SecurityHeaderSettingValueStrictTransportSecurity, err error) {
 	_model = &SecurityHeaderSettingValueStrictTransportSecurity{
-		Enabled:           core.BoolPtr(enabled),
-		MaxAge:            core.Int64Ptr(maxAge),
+		Enabled: core.BoolPtr(enabled),
+		MaxAge: core.Int64Ptr(maxAge),
 		IncludeSubdomains: core.BoolPtr(includeSubdomains),
-		Preload:           core.BoolPtr(preload),
-		Nosniff:           core.BoolPtr(nosniff),
+		Preload: core.BoolPtr(preload),
+		Nosniff: core.BoolPtr(nosniff),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
 	if err != nil {
@@ -8071,6 +8230,48 @@ func UnmarshalSecurityHeaderSettingValueStrictTransportSecurity(m map[string]jso
 	err = core.UnmarshalPrimitive(m, "nosniff", &obj.Nosniff)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "nosniff-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SecurityLevelRespResult : Container for response information.
+type SecurityLevelRespResult struct {
+	// ID.
+	ID *string `json:"id" validate:"required"`
+
+	// Value.
+	Value *string `json:"value" validate:"required"`
+
+	// Editable.
+	Editable *bool `json:"editable" validate:"required"`
+
+	// Modified date.
+	ModifiedOn *strfmt.DateTime `json:"modified_on,omitempty"`
+}
+
+// UnmarshalSecurityLevelRespResult unmarshals an instance of SecurityLevelRespResult from the specified map of raw messages.
+func UnmarshalSecurityLevelRespResult(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SecurityLevelRespResult)
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "value", &obj.Value)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "value-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "editable", &obj.Editable)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "editable-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "modified_on", &obj.ModifiedOn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "modified_on-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -8216,7 +8417,7 @@ type UpdateAlwaysUseHttpsOptions struct {
 // Value.
 const (
 	UpdateAlwaysUseHttpsOptions_Value_Off = "off"
-	UpdateAlwaysUseHttpsOptions_Value_On  = "on"
+	UpdateAlwaysUseHttpsOptions_Value_On = "on"
 )
 
 // NewUpdateAlwaysUseHttpsOptions : Instantiate UpdateAlwaysUseHttpsOptions
@@ -8249,7 +8450,7 @@ type UpdateAutomaticHttpsRewritesOptions struct {
 // Value.
 const (
 	UpdateAutomaticHttpsRewritesOptions_Value_Off = "off"
-	UpdateAutomaticHttpsRewritesOptions_Value_On  = "on"
+	UpdateAutomaticHttpsRewritesOptions_Value_On = "on"
 )
 
 // NewUpdateAutomaticHttpsRewritesOptions : Instantiate UpdateAutomaticHttpsRewritesOptions
@@ -8290,7 +8491,7 @@ type UpdateBotManagementOptions struct {
 // Constants associated with the UpdateBotManagementOptions.AiBotsProtection property.
 // Block scrapers and crawlers known to be feeding AI training data.
 const (
-	UpdateBotManagementOptions_AiBotsProtection_Block    = "block"
+	UpdateBotManagementOptions_AiBotsProtection_Block = "block"
 	UpdateBotManagementOptions_AiBotsProtection_Disabled = "disabled"
 )
 
@@ -8342,7 +8543,7 @@ type UpdateBrotliOptions struct {
 // Value.
 const (
 	UpdateBrotliOptions_Value_Off = "off"
-	UpdateBrotliOptions_Value_On  = "on"
+	UpdateBrotliOptions_Value_On = "on"
 )
 
 // NewUpdateBrotliOptions : Instantiate UpdateBrotliOptions
@@ -8375,7 +8576,7 @@ type UpdateBrowserCheckOptions struct {
 // Value.
 const (
 	UpdateBrowserCheckOptions_Value_Off = "off"
-	UpdateBrowserCheckOptions_Value_On  = "on"
+	UpdateBrowserCheckOptions_Value_On = "on"
 )
 
 // NewUpdateBrowserCheckOptions : Instantiate UpdateBrowserCheckOptions
@@ -8432,26 +8633,26 @@ type UpdateCiphersOptions struct {
 
 // Constants associated with the UpdateCiphersOptions.Value property.
 const (
-	UpdateCiphersOptions_Value_Aes128GcmSha256            = "AES128-GCM-SHA256"
-	UpdateCiphersOptions_Value_Aes128Sha                  = "AES128-SHA"
-	UpdateCiphersOptions_Value_Aes128Sha256               = "AES128-SHA256"
-	UpdateCiphersOptions_Value_Aes256GcmSha384            = "AES256-GCM-SHA384"
-	UpdateCiphersOptions_Value_Aes256Sha                  = "AES256-SHA"
-	UpdateCiphersOptions_Value_Aes256Sha256               = "AES256-SHA256"
-	UpdateCiphersOptions_Value_DesCbc3Sha                 = "DES-CBC3-SHA"
-	UpdateCiphersOptions_Value_EcdheEcdsaAes128GcmSha256  = "ECDHE-ECDSA-AES128-GCM-SHA256"
-	UpdateCiphersOptions_Value_EcdheEcdsaAes128Sha        = "ECDHE-ECDSA-AES128-SHA"
-	UpdateCiphersOptions_Value_EcdheEcdsaAes128Sha256     = "ECDHE-ECDSA-AES128-SHA256"
-	UpdateCiphersOptions_Value_EcdheEcdsaAes256GcmSha384  = "ECDHE-ECDSA-AES256-GCM-SHA384"
-	UpdateCiphersOptions_Value_EcdheEcdsaAes256Sha384     = "ECDHE-ECDSA-AES256-SHA384"
+	UpdateCiphersOptions_Value_Aes128GcmSha256 = "AES128-GCM-SHA256"
+	UpdateCiphersOptions_Value_Aes128Sha = "AES128-SHA"
+	UpdateCiphersOptions_Value_Aes128Sha256 = "AES128-SHA256"
+	UpdateCiphersOptions_Value_Aes256GcmSha384 = "AES256-GCM-SHA384"
+	UpdateCiphersOptions_Value_Aes256Sha = "AES256-SHA"
+	UpdateCiphersOptions_Value_Aes256Sha256 = "AES256-SHA256"
+	UpdateCiphersOptions_Value_DesCbc3Sha = "DES-CBC3-SHA"
+	UpdateCiphersOptions_Value_EcdheEcdsaAes128GcmSha256 = "ECDHE-ECDSA-AES128-GCM-SHA256"
+	UpdateCiphersOptions_Value_EcdheEcdsaAes128Sha = "ECDHE-ECDSA-AES128-SHA"
+	UpdateCiphersOptions_Value_EcdheEcdsaAes128Sha256 = "ECDHE-ECDSA-AES128-SHA256"
+	UpdateCiphersOptions_Value_EcdheEcdsaAes256GcmSha384 = "ECDHE-ECDSA-AES256-GCM-SHA384"
+	UpdateCiphersOptions_Value_EcdheEcdsaAes256Sha384 = "ECDHE-ECDSA-AES256-SHA384"
 	UpdateCiphersOptions_Value_EcdheEcdsaChacha20Poly1305 = "ECDHE-ECDSA-CHACHA20-POLY1305"
-	UpdateCiphersOptions_Value_EcdheRsaAes128GcmSha256    = "ECDHE-RSA-AES128-GCM-SHA256"
-	UpdateCiphersOptions_Value_EcdheRsaAes128Sha          = "ECDHE-RSA-AES128-SHA"
-	UpdateCiphersOptions_Value_EcdheRsaAes128Sha256       = "ECDHE-RSA-AES128-SHA256"
-	UpdateCiphersOptions_Value_EcdheRsaAes256GcmSha384    = "ECDHE-RSA-AES256-GCM-SHA384"
-	UpdateCiphersOptions_Value_EcdheRsaAes256Sha          = "ECDHE-RSA-AES256-SHA"
-	UpdateCiphersOptions_Value_EcdheRsaAes256Sha384       = "ECDHE-RSA-AES256-SHA384"
-	UpdateCiphersOptions_Value_EcdheRsaChacha20Poly1305   = "ECDHE-RSA-CHACHA20-POLY1305"
+	UpdateCiphersOptions_Value_EcdheRsaAes128GcmSha256 = "ECDHE-RSA-AES128-GCM-SHA256"
+	UpdateCiphersOptions_Value_EcdheRsaAes128Sha = "ECDHE-RSA-AES128-SHA"
+	UpdateCiphersOptions_Value_EcdheRsaAes128Sha256 = "ECDHE-RSA-AES128-SHA256"
+	UpdateCiphersOptions_Value_EcdheRsaAes256GcmSha384 = "ECDHE-RSA-AES256-GCM-SHA384"
+	UpdateCiphersOptions_Value_EcdheRsaAes256Sha = "ECDHE-RSA-AES256-SHA"
+	UpdateCiphersOptions_Value_EcdheRsaAes256Sha384 = "ECDHE-RSA-AES256-SHA384"
+	UpdateCiphersOptions_Value_EcdheRsaChacha20Poly1305 = "ECDHE-RSA-CHACHA20-POLY1305"
 )
 
 // NewUpdateCiphersOptions : Instantiate UpdateCiphersOptions
@@ -8484,7 +8685,7 @@ type UpdateEmailObfuscationOptions struct {
 // Value.
 const (
 	UpdateEmailObfuscationOptions_Value_Off = "off"
-	UpdateEmailObfuscationOptions_Value_On  = "on"
+	UpdateEmailObfuscationOptions_Value_On = "on"
 )
 
 // NewUpdateEmailObfuscationOptions : Instantiate UpdateEmailObfuscationOptions
@@ -8517,7 +8718,7 @@ type UpdateEnableErrorPagesOnOptions struct {
 // Value.
 const (
 	UpdateEnableErrorPagesOnOptions_Value_Off = "off"
-	UpdateEnableErrorPagesOnOptions_Value_On  = "on"
+	UpdateEnableErrorPagesOnOptions_Value_On = "on"
 )
 
 // NewUpdateEnableErrorPagesOnOptions : Instantiate UpdateEnableErrorPagesOnOptions
@@ -8550,7 +8751,7 @@ type UpdateHotlinkProtectionOptions struct {
 // Value.
 const (
 	UpdateHotlinkProtectionOptions_Value_Off = "off"
-	UpdateHotlinkProtectionOptions_Value_On  = "on"
+	UpdateHotlinkProtectionOptions_Value_On = "on"
 )
 
 // NewUpdateHotlinkProtectionOptions : Instantiate UpdateHotlinkProtectionOptions
@@ -8583,7 +8784,7 @@ type UpdateHttp2Options struct {
 // Value.
 const (
 	UpdateHttp2Options_Value_Off = "off"
-	UpdateHttp2Options_Value_On  = "on"
+	UpdateHttp2Options_Value_On = "on"
 )
 
 // NewUpdateHttp2Options : Instantiate UpdateHttp2Options
@@ -8616,7 +8817,7 @@ type UpdateHttp3Options struct {
 // Value.
 const (
 	UpdateHttp3Options_Value_Off = "off"
-	UpdateHttp3Options_Value_On  = "on"
+	UpdateHttp3Options_Value_On = "on"
 )
 
 // NewUpdateHttp3Options : Instantiate UpdateHttp3Options
@@ -8649,7 +8850,7 @@ type UpdateImageLoadOptimizationOptions struct {
 // Value.
 const (
 	UpdateImageLoadOptimizationOptions_Value_Off = "off"
-	UpdateImageLoadOptimizationOptions_Value_On  = "on"
+	UpdateImageLoadOptimizationOptions_Value_On = "on"
 )
 
 // NewUpdateImageLoadOptimizationOptions : Instantiate UpdateImageLoadOptimizationOptions
@@ -8686,8 +8887,8 @@ type UpdateImageSizeOptimizationOptions struct {
 // of image files without impacting visual quality.
 const (
 	UpdateImageSizeOptimizationOptions_Value_Lossless = "lossless"
-	UpdateImageSizeOptimizationOptions_Value_Lossy    = "lossy"
-	UpdateImageSizeOptimizationOptions_Value_Off      = "off"
+	UpdateImageSizeOptimizationOptions_Value_Lossy = "lossy"
+	UpdateImageSizeOptimizationOptions_Value_Off = "off"
 )
 
 // NewUpdateImageSizeOptimizationOptions : Instantiate UpdateImageSizeOptimizationOptions
@@ -8720,7 +8921,7 @@ type UpdateIpGeolocationOptions struct {
 // Value.
 const (
 	UpdateIpGeolocationOptions_Value_Off = "off"
-	UpdateIpGeolocationOptions_Value_On  = "on"
+	UpdateIpGeolocationOptions_Value_On = "on"
 )
 
 // NewUpdateIpGeolocationOptions : Instantiate UpdateIpGeolocationOptions
@@ -8753,7 +8954,7 @@ type UpdateIpv6Options struct {
 // Value.
 const (
 	UpdateIpv6Options_Value_Off = "off"
-	UpdateIpv6Options_Value_On  = "on"
+	UpdateIpv6Options_Value_On = "on"
 )
 
 // NewUpdateIpv6Options : Instantiate UpdateIpv6Options
@@ -8791,7 +8992,7 @@ type UpdateLogRetentionOptions struct {
 // NewUpdateLogRetentionOptions : Instantiate UpdateLogRetentionOptions
 func (*ZonesSettingsV1) NewUpdateLogRetentionOptions(crn string, zoneIdentifier string) *UpdateLogRetentionOptions {
 	return &UpdateLogRetentionOptions{
-		Crn:            core.StringPtr(crn),
+		Crn: core.StringPtr(crn),
 		ZoneIdentifier: core.StringPtr(zoneIdentifier),
 	}
 }
@@ -8938,7 +9139,7 @@ type UpdateOpportunisticEncryptionOptions struct {
 // Value.
 const (
 	UpdateOpportunisticEncryptionOptions_Value_Off = "off"
-	UpdateOpportunisticEncryptionOptions_Value_On  = "on"
+	UpdateOpportunisticEncryptionOptions_Value_On = "on"
 )
 
 // NewUpdateOpportunisticEncryptionOptions : Instantiate UpdateOpportunisticEncryptionOptions
@@ -8971,7 +9172,7 @@ type UpdateOpportunisticOnionOptions struct {
 // Value.
 const (
 	UpdateOpportunisticOnionOptions_Value_Off = "off"
-	UpdateOpportunisticOnionOptions_Value_On  = "on"
+	UpdateOpportunisticOnionOptions_Value_On = "on"
 )
 
 // NewUpdateOpportunisticOnionOptions : Instantiate UpdateOpportunisticOnionOptions
@@ -9037,7 +9238,7 @@ type UpdateOriginPostQuantumEncryptionOptions struct {
 // - `supported`: The PQ algorithms are advertised but used only when requested by the origin.
 // - `off`: The PQ algorithms are not advertised.
 const (
-	UpdateOriginPostQuantumEncryptionOptions_Value_Off       = "off"
+	UpdateOriginPostQuantumEncryptionOptions_Value_Off = "off"
 	UpdateOriginPostQuantumEncryptionOptions_Value_Preferred = "preferred"
 	UpdateOriginPostQuantumEncryptionOptions_Value_Supported = "supported"
 )
@@ -9072,7 +9273,7 @@ type UpdatePrefetchPreloadOptions struct {
 // Value.
 const (
 	UpdatePrefetchPreloadOptions_Value_Off = "off"
-	UpdatePrefetchPreloadOptions_Value_On  = "on"
+	UpdatePrefetchPreloadOptions_Value_On = "on"
 )
 
 // NewUpdatePrefetchPreloadOptions : Instantiate UpdatePrefetchPreloadOptions
@@ -9130,8 +9331,8 @@ type UpdatePseudoIpv4Options struct {
 // Constants associated with the UpdatePseudoIpv4Options.Value property.
 // Value.
 const (
-	UpdatePseudoIpv4Options_Value_AddHeader       = "add_header"
-	UpdatePseudoIpv4Options_Value_Off             = "off"
+	UpdatePseudoIpv4Options_Value_AddHeader = "add_header"
+	UpdatePseudoIpv4Options_Value_Off = "off"
 	UpdatePseudoIpv4Options_Value_OverwriteHeader = "overwrite_header"
 )
 
@@ -9165,7 +9366,7 @@ type UpdateReplaceInsecureJsOptions struct {
 // Value.
 const (
 	UpdateReplaceInsecureJsOptions_Value_Off = "off"
-	UpdateReplaceInsecureJsOptions_Value_On  = "on"
+	UpdateReplaceInsecureJsOptions_Value_On = "on"
 )
 
 // NewUpdateReplaceInsecureJsOptions : Instantiate UpdateReplaceInsecureJsOptions
@@ -9198,7 +9399,7 @@ type UpdateResponseBufferingOptions struct {
 // Value.
 const (
 	UpdateResponseBufferingOptions_Value_Off = "off"
-	UpdateResponseBufferingOptions_Value_On  = "on"
+	UpdateResponseBufferingOptions_Value_On = "on"
 )
 
 // NewUpdateResponseBufferingOptions : Instantiate UpdateResponseBufferingOptions
@@ -9231,7 +9432,7 @@ type UpdateScriptLoadOptimizationOptions struct {
 // Value.
 const (
 	UpdateScriptLoadOptimizationOptions_Value_Off = "off"
-	UpdateScriptLoadOptimizationOptions_Value_On  = "on"
+	UpdateScriptLoadOptimizationOptions_Value_On = "on"
 )
 
 // NewUpdateScriptLoadOptimizationOptions : Instantiate UpdateScriptLoadOptimizationOptions
@@ -9277,6 +9478,42 @@ func (options *UpdateSecurityHeaderOptions) SetHeaders(param map[string]string) 
 	return options
 }
 
+// UpdateSecurityLevelOptions : The UpdateSecurityLevel options.
+type UpdateSecurityLevelOptions struct {
+	// Value.
+	Value *string `json:"value,omitempty"`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// Constants associated with the UpdateSecurityLevelOptions.Value property.
+// Value.
+const (
+	UpdateSecurityLevelOptions_Value_EssentiallyOff = "essentially_off"
+	UpdateSecurityLevelOptions_Value_High = "high"
+	UpdateSecurityLevelOptions_Value_Low = "low"
+	UpdateSecurityLevelOptions_Value_Medium = "medium"
+	UpdateSecurityLevelOptions_Value_UnderAttack = "under_attack"
+)
+
+// NewUpdateSecurityLevelOptions : Instantiate UpdateSecurityLevelOptions
+func (*ZonesSettingsV1) NewUpdateSecurityLevelOptions() *UpdateSecurityLevelOptions {
+	return &UpdateSecurityLevelOptions{}
+}
+
+// SetValue : Allow user to set Value
+func (_options *UpdateSecurityLevelOptions) SetValue(value string) *UpdateSecurityLevelOptions {
+	_options.Value = core.StringPtr(value)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *UpdateSecurityLevelOptions) SetHeaders(param map[string]string) *UpdateSecurityLevelOptions {
+	options.Headers = param
+	return options
+}
+
 // UpdateServerSideExcludeOptions : The UpdateServerSideExclude options.
 type UpdateServerSideExcludeOptions struct {
 	// Value.
@@ -9290,7 +9527,7 @@ type UpdateServerSideExcludeOptions struct {
 // Value.
 const (
 	UpdateServerSideExcludeOptions_Value_Off = "off"
-	UpdateServerSideExcludeOptions_Value_On  = "on"
+	UpdateServerSideExcludeOptions_Value_On = "on"
 )
 
 // NewUpdateServerSideExcludeOptions : Instantiate UpdateServerSideExcludeOptions
@@ -9323,7 +9560,7 @@ type UpdateTlsClientAuthOptions struct {
 // Value.
 const (
 	UpdateTlsClientAuthOptions_Value_Off = "off"
-	UpdateTlsClientAuthOptions_Value_On  = "on"
+	UpdateTlsClientAuthOptions_Value_On = "on"
 )
 
 // NewUpdateTlsClientAuthOptions : Instantiate UpdateTlsClientAuthOptions
@@ -9356,7 +9593,7 @@ type UpdateTrueClientIpOptions struct {
 // Value.
 const (
 	UpdateTrueClientIpOptions_Value_Off = "off"
-	UpdateTrueClientIpOptions_Value_On  = "on"
+	UpdateTrueClientIpOptions_Value_On = "on"
 )
 
 // NewUpdateTrueClientIpOptions : Instantiate UpdateTrueClientIpOptions
@@ -9389,7 +9626,7 @@ type UpdateWebApplicationFirewallOptions struct {
 // Value.
 const (
 	UpdateWebApplicationFirewallOptions_Value_Off = "off"
-	UpdateWebApplicationFirewallOptions_Value_On  = "on"
+	UpdateWebApplicationFirewallOptions_Value_On = "on"
 )
 
 // NewUpdateWebApplicationFirewallOptions : Instantiate UpdateWebApplicationFirewallOptions
@@ -9422,7 +9659,7 @@ type UpdateWebSocketsOptions struct {
 // Value.
 const (
 	UpdateWebSocketsOptions_Value_Off = "off"
-	UpdateWebSocketsOptions_Value_On  = "on"
+	UpdateWebSocketsOptions_Value_On = "on"
 )
 
 // NewUpdateWebSocketsOptions : Instantiate UpdateWebSocketsOptions
@@ -9456,7 +9693,7 @@ type UpdateZoneCnameFlatteningOptions struct {
 // Valid values are "flatten_at_root", "flatten_all". "flatten_at_root" - Flatten CNAME at root domain. This is the
 // default value. "flatten_all" - Flatten all CNAME records under your domain.
 const (
-	UpdateZoneCnameFlatteningOptions_Value_FlattenAll    = "flatten_all"
+	UpdateZoneCnameFlatteningOptions_Value_FlattenAll = "flatten_all"
 	UpdateZoneCnameFlatteningOptions_Value_FlattenAtRoot = "flatten_at_root"
 )
 
@@ -9489,7 +9726,7 @@ type UpdateZoneDnssecOptions struct {
 // Constants associated with the UpdateZoneDnssecOptions.Status property.
 // Status.
 const (
-	UpdateZoneDnssecOptions_Status_Active   = "active"
+	UpdateZoneDnssecOptions_Status_Active = "active"
 	UpdateZoneDnssecOptions_Status_Disabled = "disabled"
 )
 
@@ -9630,10 +9867,10 @@ type ZonesDnssecRespResult struct {
 // Constants associated with the ZonesDnssecRespResult.Status property.
 // Status.
 const (
-	ZonesDnssecRespResult_Status_Active          = "active"
-	ZonesDnssecRespResult_Status_Disabled        = "disabled"
-	ZonesDnssecRespResult_Status_Error           = "error"
-	ZonesDnssecRespResult_Status_Pending         = "pending"
+	ZonesDnssecRespResult_Status_Active = "active"
+	ZonesDnssecRespResult_Status_Disabled = "disabled"
+	ZonesDnssecRespResult_Status_Error = "error"
+	ZonesDnssecRespResult_Status_Pending = "pending"
 	ZonesDnssecRespResult_Status_PendingDisabled = "pending-disabled"
 )
 
@@ -9838,7 +10075,7 @@ type BotMgtSettings struct {
 // Constants associated with the BotMgtSettings.AiBotsProtection property.
 // Block scrapers and crawlers known to be feeding AI training data.
 const (
-	BotMgtSettings_AiBotsProtection_Block    = "block"
+	BotMgtSettings_AiBotsProtection_Block = "block"
 	BotMgtSettings_AiBotsProtection_Disabled = "disabled"
 )
 
@@ -10055,7 +10292,7 @@ type CnameFlatteningResponse struct {
 // Constants associated with the CnameFlatteningResponse.Value property.
 // value.
 const (
-	CnameFlatteningResponse_Value_FlattenAll    = "flatten_all"
+	CnameFlatteningResponse_Value_FlattenAll = "flatten_all"
 	CnameFlatteningResponse_Value_FlattenAtRoot = "flatten_at_root"
 )
 
@@ -10091,6 +10328,9 @@ type EmailObfuscationResp struct {
 	// Container for response information.
 	Result *EmailObfuscationRespResult `json:"result" validate:"required"`
 
+	// Result information.
+	ResultInfo map[string]interface{} `json:"result_info,omitempty"`
+
 	// Was the get successful.
 	Success *bool `json:"success" validate:"required"`
 
@@ -10107,6 +10347,11 @@ func UnmarshalEmailObfuscationResp(m map[string]json.RawMessage, result interfac
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalEmailObfuscationRespResult)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "result_info", &obj.ResultInfo)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "result_info-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
@@ -10972,6 +11217,9 @@ type ReplaceInsecureJsResp struct {
 	// Container for response information.
 	Result *ReplaceInsecureJsRespResult `json:"result" validate:"required"`
 
+	// Result information.
+	ResultInfo map[string]interface{} `json:"result_info,omitempty"`
+
 	// Was the get successful.
 	Success *bool `json:"success" validate:"required"`
 
@@ -10988,6 +11236,11 @@ func UnmarshalReplaceInsecureJsResp(m map[string]json.RawMessage, result interfa
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalReplaceInsecureJsRespResult)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "result_info", &obj.ResultInfo)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "result_info-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
@@ -11112,6 +11365,48 @@ type SecurityHeaderResp struct {
 func UnmarshalSecurityHeaderResp(m map[string]json.RawMessage, result interface{}) (err error) {
 	obj := new(SecurityHeaderResp)
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalSecurityHeaderRespResult)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SecurityLevelResp : Security level response.
+type SecurityLevelResp struct {
+	// Container for response information.
+	Result *SecurityLevelRespResult `json:"result" validate:"required"`
+
+	// Was the get successful.
+	Success *bool `json:"success" validate:"required"`
+
+	// Array of errors encountered.
+	Errors [][]string `json:"errors" validate:"required"`
+
+	// Array of messages returned.
+	Messages [][]string `json:"messages" validate:"required"`
+}
+
+// UnmarshalSecurityLevelResp unmarshals an instance of SecurityLevelResp from the specified map of raw messages.
+func UnmarshalSecurityLevelResp(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SecurityLevelResp)
+	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalSecurityLevelRespResult)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
