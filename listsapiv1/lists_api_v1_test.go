@@ -45,20 +45,20 @@ var _ = Describe(`ListsApiV1`, func() {
 		It(`Instantiate service client`, func() {
 			listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 				Authenticator: &core.NoAuthAuthenticator{},
-				Crn:           core.StringPtr(crn),
-				ItemID:        core.StringPtr(itemID),
-				ListID:        core.StringPtr(listID),
-				OperationID:   core.StringPtr(operationID),
+				Crn: core.StringPtr(crn),
+				ItemID: core.StringPtr(itemID),
+				ListID: core.StringPtr(listID),
+				OperationID: core.StringPtr(operationID),
 			})
 			Expect(listsApiService).ToNot(BeNil())
 			Expect(serviceErr).To(BeNil())
 		})
 		It(`Instantiate service client with error: Invalid URL`, func() {
 			listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
-				URL:         "{BAD_URL_STRING",
-				Crn:         core.StringPtr(crn),
-				ItemID:      core.StringPtr(itemID),
-				ListID:      core.StringPtr(listID),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
+				ItemID: core.StringPtr(itemID),
+				ListID: core.StringPtr(listID),
 				OperationID: core.StringPtr(operationID),
 			})
 			Expect(listsApiService).To(BeNil())
@@ -66,10 +66,10 @@ var _ = Describe(`ListsApiV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid Auth`, func() {
 			listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
-				URL:         "https://listsapiv1/api",
-				Crn:         core.StringPtr(crn),
-				ItemID:      core.StringPtr(itemID),
-				ListID:      core.StringPtr(listID),
+				URL: "https://listsapiv1/api",
+				Crn: core.StringPtr(crn),
+				ItemID: core.StringPtr(itemID),
+				ListID: core.StringPtr(listID),
 				OperationID: core.StringPtr(operationID),
 				Authenticator: &core.BasicAuthenticator{
 					Username: "",
@@ -93,16 +93,16 @@ var _ = Describe(`ListsApiV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"LISTS_API_URL":       "https://listsapiv1/api",
+				"LISTS_API_URL": "https://listsapiv1/api",
 				"LISTS_API_AUTH_TYPE": "noauth",
 			}
 
 			It(`Create service client using external config successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1UsingExternalConfig(&listsapiv1.ListsApiV1Options{
-					Crn:         core.StringPtr(crn),
-					ItemID:      core.StringPtr(itemID),
-					ListID:      core.StringPtr(listID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
 					OperationID: core.StringPtr(operationID),
 				})
 				Expect(listsApiService).ToNot(BeNil())
@@ -118,10 +118,10 @@ var _ = Describe(`ListsApiV1`, func() {
 			It(`Create service client using external config and set url from constructor successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1UsingExternalConfig(&listsapiv1.ListsApiV1Options{
-					URL:         "https://testService/api",
-					Crn:         core.StringPtr(crn),
-					ItemID:      core.StringPtr(itemID),
-					ListID:      core.StringPtr(listID),
+					URL: "https://testService/api",
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
 					OperationID: core.StringPtr(operationID),
 				})
 				Expect(listsApiService).ToNot(BeNil())
@@ -138,9 +138,9 @@ var _ = Describe(`ListsApiV1`, func() {
 			It(`Create service client using external config and set url programatically successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1UsingExternalConfig(&listsapiv1.ListsApiV1Options{
-					Crn:         core.StringPtr(crn),
-					ItemID:      core.StringPtr(itemID),
-					ListID:      core.StringPtr(listID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
 					OperationID: core.StringPtr(operationID),
 				})
 				err := listsApiService.SetServiceURL("https://testService/api")
@@ -160,15 +160,15 @@ var _ = Describe(`ListsApiV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"LISTS_API_URL":       "https://listsapiv1/api",
+				"LISTS_API_URL": "https://listsapiv1/api",
 				"LISTS_API_AUTH_TYPE": "someOtherAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			listsApiService, serviceErr := listsapiv1.NewListsApiV1UsingExternalConfig(&listsapiv1.ListsApiV1Options{
-				Crn:         core.StringPtr(crn),
-				ItemID:      core.StringPtr(itemID),
-				ListID:      core.StringPtr(listID),
+				Crn: core.StringPtr(crn),
+				ItemID: core.StringPtr(itemID),
+				ListID: core.StringPtr(listID),
 				OperationID: core.StringPtr(operationID),
 			})
 
@@ -181,15 +181,15 @@ var _ = Describe(`ListsApiV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"LISTS_API_AUTH_TYPE": "NOAuth",
+				"LISTS_API_AUTH_TYPE":   "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			listsApiService, serviceErr := listsapiv1.NewListsApiV1UsingExternalConfig(&listsapiv1.ListsApiV1Options{
-				URL:         "{BAD_URL_STRING",
-				Crn:         core.StringPtr(crn),
-				ItemID:      core.StringPtr(itemID),
-				ListID:      core.StringPtr(listID),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
+				ItemID: core.StringPtr(itemID),
+				ListID: core.StringPtr(listID),
 				OperationID: core.StringPtr(operationID),
 			})
 
@@ -233,10 +233,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -290,10 +290,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -347,10 +347,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -376,10 +376,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -413,10 +413,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -461,10 +461,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -518,10 +518,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -575,10 +575,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -604,10 +604,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -641,10 +641,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -689,10 +689,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -765,10 +765,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -841,10 +841,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -873,10 +873,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -913,10 +913,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -964,10 +964,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1021,10 +1021,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1078,10 +1078,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1107,10 +1107,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1144,10 +1144,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1192,10 +1192,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1266,10 +1266,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1340,10 +1340,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1370,10 +1370,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1408,10 +1408,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1457,10 +1457,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1514,10 +1514,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1571,10 +1571,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1600,10 +1600,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1637,10 +1637,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1688,10 +1688,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1751,10 +1751,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1814,10 +1814,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1846,10 +1846,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1886,10 +1886,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -1937,10 +1937,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2018,10 +2018,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2099,10 +2099,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2136,10 +2136,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2181,10 +2181,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2237,10 +2237,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2315,10 +2315,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2393,10 +2393,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2427,10 +2427,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2469,10 +2469,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2522,10 +2522,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2603,10 +2603,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2684,10 +2684,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2721,10 +2721,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2766,10 +2766,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2822,10 +2822,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2879,10 +2879,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2936,10 +2936,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -2965,10 +2965,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -3002,10 +3002,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -3050,10 +3050,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -3107,10 +3107,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -3164,10 +3164,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -3193,10 +3193,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -3230,10 +3230,10 @@ var _ = Describe(`ListsApiV1`, func() {
 				listsApiService, serviceErr := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
-					ItemID:        core.StringPtr(itemID),
-					ListID:        core.StringPtr(listID),
-					OperationID:   core.StringPtr(operationID),
+					Crn: core.StringPtr(crn),
+					ItemID: core.StringPtr(itemID),
+					ListID: core.StringPtr(listID),
+					OperationID: core.StringPtr(operationID),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(listsApiService).ToNot(BeNil())
@@ -3264,10 +3264,10 @@ var _ = Describe(`ListsApiV1`, func() {
 			listsApiService, _ := listsapiv1.NewListsApiV1(&listsapiv1.ListsApiV1Options{
 				URL:           "http://listsapiv1modelgenerator.com",
 				Authenticator: &core.NoAuthAuthenticator{},
-				Crn:           core.StringPtr(crn),
-				ItemID:        core.StringPtr(itemID),
-				ListID:        core.StringPtr(listID),
-				OperationID:   core.StringPtr(operationID),
+				Crn: core.StringPtr(crn),
+				ItemID: core.StringPtr(itemID),
+				ListID: core.StringPtr(listID),
+				OperationID: core.StringPtr(operationID),
 			})
 			It(`Invoke NewCreateCustomListsOptions successfully`, func() {
 				// Construct an instance of the CreateCustomListsOptions model

@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.106.0-09823488-20250707-071701
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package listsapiv1 : Operations and models for the ListsApiV1 service
@@ -138,10 +138,10 @@ func NewListsApiV1(options *ListsApiV1Options) (service *ListsApiV1, err error) 
 	}
 
 	service = &ListsApiV1{
-		Service:     baseService,
-		Crn:         options.Crn,
-		ItemID:      options.ItemID,
-		ListID:      options.ListID,
+		Service: baseService,
+		Crn: options.Crn,
+		ItemID: options.ItemID,
+		ListID: options.ListID,
 		OperationID: options.OperationID,
 	}
 
@@ -429,7 +429,7 @@ func (listsApi *ListsApiV1) GetCustomListWithContext(ctx context.Context, getCus
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 	}
 
@@ -494,7 +494,7 @@ func (listsApi *ListsApiV1) UpdateCustomListWithContext(ctx context.Context, upd
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 	}
 
@@ -570,7 +570,7 @@ func (listsApi *ListsApiV1) DeleteCustomListWithContext(ctx context.Context, del
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 	}
 
@@ -635,7 +635,7 @@ func (listsApi *ListsApiV1) GetListItemsWithContext(ctx context.Context, getList
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 	}
 
@@ -711,7 +711,7 @@ func (listsApi *ListsApiV1) CreateListItemsWithContext(ctx context.Context, crea
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 	}
 
@@ -786,7 +786,7 @@ func (listsApi *ListsApiV1) DeleteListItemsWithContext(ctx context.Context, dele
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 	}
 
@@ -863,7 +863,7 @@ func (listsApi *ListsApiV1) UpdateListItemsWithContext(ctx context.Context, upda
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 	}
 
@@ -937,7 +937,7 @@ func (listsApi *ListsApiV1) GetListItemWithContext(ctx context.Context, getListI
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"list_id": *listsApi.ListID,
 		"item_id": *listsApi.ItemID,
 	}
@@ -1003,7 +1003,7 @@ func (listsApi *ListsApiV1) GetOperationStatusWithContext(ctx context.Context, g
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":          *listsApi.Crn,
+		"crn": *listsApi.Crn,
 		"operation_id": *listsApi.OperationID,
 	}
 
@@ -1072,9 +1072,9 @@ type CreateCustomListsOptions struct {
 // Constants associated with the CreateCustomListsOptions.Kind property.
 // The type of list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects).
 const (
-	CreateCustomListsOptions_Kind_Asn      = "asn"
+	CreateCustomListsOptions_Kind_Asn = "asn"
 	CreateCustomListsOptions_Kind_Hostname = "hostname"
-	CreateCustomListsOptions_Kind_Ip       = "ip"
+	CreateCustomListsOptions_Kind_Ip = "ip"
 	CreateCustomListsOptions_Kind_Redirect = "redirect"
 )
 
@@ -1454,9 +1454,9 @@ type OperationStatusRespResult struct {
 // Constants associated with the OperationStatusRespResult.Status property.
 const (
 	OperationStatusRespResult_Status_Completed = "completed"
-	OperationStatusRespResult_Status_Failed    = "failed"
-	OperationStatusRespResult_Status_Pending   = "pending"
-	OperationStatusRespResult_Status_Running   = "running"
+	OperationStatusRespResult_Status_Failed = "failed"
+	OperationStatusRespResult_Status_Pending = "pending"
+	OperationStatusRespResult_Status_Running = "running"
 )
 
 // UnmarshalOperationStatusRespResult unmarshals an instance of OperationStatusRespResult from the specified map of raw messages.
