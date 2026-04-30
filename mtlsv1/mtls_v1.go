@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2022.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.48.0-e80b60a1-20220414-145125
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package mtlsv1 : Operations and models for the MtlsV1 service
@@ -24,7 +24,6 @@ package mtlsv1
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"reflect"
 	"time"
@@ -68,22 +67,26 @@ func NewMtlsV1UsingExternalConfig(options *MtlsV1Options) (mtls *MtlsV1, err err
 	if options.Authenticator == nil {
 		options.Authenticator, err = core.GetAuthenticatorFromEnvironment(options.ServiceName)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "env-auth-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	mtls, err = NewMtlsV1(options)
+	err = core.RepurposeSDKProblem(err, "new-client-error")
 	if err != nil {
 		return
 	}
 
 	err = mtls.Service.ConfigureService(options.ServiceName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "client-config-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = mtls.Service.SetServiceURL(options.URL)
+		err = core.RepurposeSDKProblem(err, "url-set-error")
 	}
 	return
 }
@@ -97,24 +100,27 @@ func NewMtlsV1(options *MtlsV1Options) (service *MtlsV1, err error) {
 
 	err = core.ValidateStruct(options, "options")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "invalid-global-options", common.GetComponentInfo())
 		return
 	}
 
 	baseService, err := core.NewBaseService(serviceOptions)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "new-base-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = baseService.SetServiceURL(options.URL)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "set-url-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	service = &MtlsV1{
 		Service: baseService,
-		Crn:     options.Crn,
+		Crn: options.Crn,
 	}
 
 	return
@@ -122,7 +128,7 @@ func NewMtlsV1(options *MtlsV1Options) (service *MtlsV1, err error) {
 
 // GetServiceURLForRegion returns the service URL to be used for the specified region
 func GetServiceURLForRegion(region string) (string, error) {
-	return "", fmt.Errorf("service does not support regional URLs")
+	return "", core.SDKErrorf(nil, "service does not support regional URLs", "no-regional-support", common.GetComponentInfo())
 }
 
 // Clone makes a copy of "mtls" suitable for processing requests.
@@ -137,7 +143,11 @@ func (mtls *MtlsV1) Clone() *MtlsV1 {
 
 // SetServiceURL sets the service URL
 func (mtls *MtlsV1) SetServiceURL(url string) error {
-	return mtls.Service.SetServiceURL(url)
+	err := mtls.Service.SetServiceURL(url)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-set-error", common.GetComponentInfo())
+	}
+	return err
 }
 
 // GetServiceURL returns the service URL
@@ -174,22 +184,26 @@ func (mtls *MtlsV1) DisableRetries() {
 // ListAccessCertificates : List access certificates
 // List access certificates.
 func (mtls *MtlsV1) ListAccessCertificates(listAccessCertificatesOptions *ListAccessCertificatesOptions) (result *ListAccessCertsResp, response *core.DetailedResponse, err error) {
-	return mtls.ListAccessCertificatesWithContext(context.Background(), listAccessCertificatesOptions)
+	result, response, err = mtls.ListAccessCertificatesWithContext(context.Background(), listAccessCertificatesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ListAccessCertificatesWithContext is an alternate form of the ListAccessCertificates method which supports a Context parameter
 func (mtls *MtlsV1) ListAccessCertificatesWithContext(ctx context.Context, listAccessCertificatesOptions *ListAccessCertificatesOptions) (result *ListAccessCertsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(listAccessCertificatesOptions, "listAccessCertificatesOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(listAccessCertificatesOptions, "listAccessCertificatesOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *listAccessCertificatesOptions.ZoneID,
 	}
 
@@ -198,32 +212,37 @@ func (mtls *MtlsV1) ListAccessCertificatesWithContext(ctx context.Context, listA
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/certificates`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range listAccessCertificatesOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "ListAccessCertificates")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range listAccessCertificatesOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "list_access_certificates", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListAccessCertsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -235,22 +254,26 @@ func (mtls *MtlsV1) ListAccessCertificatesWithContext(ctx context.Context, listA
 // CreateAccessCertificate : Create access certificate
 // Create access certificate.
 func (mtls *MtlsV1) CreateAccessCertificate(createAccessCertificateOptions *CreateAccessCertificateOptions) (result *AccessCertResp, response *core.DetailedResponse, err error) {
-	return mtls.CreateAccessCertificateWithContext(context.Background(), createAccessCertificateOptions)
+	result, response, err = mtls.CreateAccessCertificateWithContext(context.Background(), createAccessCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // CreateAccessCertificateWithContext is an alternate form of the CreateAccessCertificate method which supports a Context parameter
 func (mtls *MtlsV1) CreateAccessCertificateWithContext(ctx context.Context, createAccessCertificateOptions *CreateAccessCertificateOptions) (result *AccessCertResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(createAccessCertificateOptions, "createAccessCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(createAccessCertificateOptions, "createAccessCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *createAccessCertificateOptions.ZoneID,
 	}
 
@@ -259,15 +282,16 @@ func (mtls *MtlsV1) CreateAccessCertificateWithContext(ctx context.Context, crea
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/certificates`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range createAccessCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "CreateAccessCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range createAccessCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -285,22 +309,27 @@ func (mtls *MtlsV1) CreateAccessCertificateWithContext(ctx context.Context, crea
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "create_access_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessCertResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -312,22 +341,26 @@ func (mtls *MtlsV1) CreateAccessCertificateWithContext(ctx context.Context, crea
 // GetAccessCertificate : Get access certificate
 // Get access certificate.
 func (mtls *MtlsV1) GetAccessCertificate(getAccessCertificateOptions *GetAccessCertificateOptions) (result *AccessCertResp, response *core.DetailedResponse, err error) {
-	return mtls.GetAccessCertificateWithContext(context.Background(), getAccessCertificateOptions)
+	result, response, err = mtls.GetAccessCertificateWithContext(context.Background(), getAccessCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetAccessCertificateWithContext is an alternate form of the GetAccessCertificate method which supports a Context parameter
 func (mtls *MtlsV1) GetAccessCertificateWithContext(ctx context.Context, getAccessCertificateOptions *GetAccessCertificateOptions) (result *AccessCertResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getAccessCertificateOptions, "getAccessCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getAccessCertificateOptions, "getAccessCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *getAccessCertificateOptions.ZoneID,
 		"cert_id": *getAccessCertificateOptions.CertID,
 	}
@@ -337,32 +370,37 @@ func (mtls *MtlsV1) GetAccessCertificateWithContext(ctx context.Context, getAcce
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/certificates/{cert_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getAccessCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "GetAccessCertificate")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getAccessCertificateOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_access_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessCertResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -374,22 +412,26 @@ func (mtls *MtlsV1) GetAccessCertificateWithContext(ctx context.Context, getAcce
 // UpdateAccessCertificate : Update access certificate
 // Update access certificate.
 func (mtls *MtlsV1) UpdateAccessCertificate(updateAccessCertificateOptions *UpdateAccessCertificateOptions) (result *AccessCertResp, response *core.DetailedResponse, err error) {
-	return mtls.UpdateAccessCertificateWithContext(context.Background(), updateAccessCertificateOptions)
+	result, response, err = mtls.UpdateAccessCertificateWithContext(context.Background(), updateAccessCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UpdateAccessCertificateWithContext is an alternate form of the UpdateAccessCertificate method which supports a Context parameter
 func (mtls *MtlsV1) UpdateAccessCertificateWithContext(ctx context.Context, updateAccessCertificateOptions *UpdateAccessCertificateOptions) (result *AccessCertResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(updateAccessCertificateOptions, "updateAccessCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(updateAccessCertificateOptions, "updateAccessCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *updateAccessCertificateOptions.ZoneID,
 		"cert_id": *updateAccessCertificateOptions.CertID,
 	}
@@ -399,15 +441,16 @@ func (mtls *MtlsV1) UpdateAccessCertificateWithContext(ctx context.Context, upda
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/certificates/{cert_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range updateAccessCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "UpdateAccessCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateAccessCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -422,22 +465,27 @@ func (mtls *MtlsV1) UpdateAccessCertificateWithContext(ctx context.Context, upda
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "update_access_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessCertResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -449,22 +497,26 @@ func (mtls *MtlsV1) UpdateAccessCertificateWithContext(ctx context.Context, upda
 // DeleteAccessCertificate : Delete access certificate
 // Delete access certificate.
 func (mtls *MtlsV1) DeleteAccessCertificate(deleteAccessCertificateOptions *DeleteAccessCertificateOptions) (result *DeleteAccessCertResp, response *core.DetailedResponse, err error) {
-	return mtls.DeleteAccessCertificateWithContext(context.Background(), deleteAccessCertificateOptions)
+	result, response, err = mtls.DeleteAccessCertificateWithContext(context.Background(), deleteAccessCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // DeleteAccessCertificateWithContext is an alternate form of the DeleteAccessCertificate method which supports a Context parameter
 func (mtls *MtlsV1) DeleteAccessCertificateWithContext(ctx context.Context, deleteAccessCertificateOptions *DeleteAccessCertificateOptions) (result *DeleteAccessCertResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(deleteAccessCertificateOptions, "deleteAccessCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(deleteAccessCertificateOptions, "deleteAccessCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *deleteAccessCertificateOptions.ZoneID,
 		"cert_id": *deleteAccessCertificateOptions.CertID,
 	}
@@ -474,32 +526,37 @@ func (mtls *MtlsV1) DeleteAccessCertificateWithContext(ctx context.Context, dele
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/certificates/{cert_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range deleteAccessCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "DeleteAccessCertificate")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range deleteAccessCertificateOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_access_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDeleteAccessCertResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -511,22 +568,26 @@ func (mtls *MtlsV1) DeleteAccessCertificateWithContext(ctx context.Context, dele
 // ListAccessApplications : List access applications
 // List access applications.
 func (mtls *MtlsV1) ListAccessApplications(listAccessApplicationsOptions *ListAccessApplicationsOptions) (result *ListAccessAppsResp, response *core.DetailedResponse, err error) {
-	return mtls.ListAccessApplicationsWithContext(context.Background(), listAccessApplicationsOptions)
+	result, response, err = mtls.ListAccessApplicationsWithContext(context.Background(), listAccessApplicationsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ListAccessApplicationsWithContext is an alternate form of the ListAccessApplications method which supports a Context parameter
 func (mtls *MtlsV1) ListAccessApplicationsWithContext(ctx context.Context, listAccessApplicationsOptions *ListAccessApplicationsOptions) (result *ListAccessAppsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(listAccessApplicationsOptions, "listAccessApplicationsOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(listAccessApplicationsOptions, "listAccessApplicationsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *listAccessApplicationsOptions.ZoneID,
 	}
 
@@ -535,32 +596,37 @@ func (mtls *MtlsV1) ListAccessApplicationsWithContext(ctx context.Context, listA
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range listAccessApplicationsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "ListAccessApplications")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range listAccessApplicationsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "list_access_applications", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListAccessAppsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -572,22 +638,26 @@ func (mtls *MtlsV1) ListAccessApplicationsWithContext(ctx context.Context, listA
 // CreateAccessApplication : Create access application
 // Create access application.
 func (mtls *MtlsV1) CreateAccessApplication(createAccessApplicationOptions *CreateAccessApplicationOptions) (result *CreateAccessAppResp, response *core.DetailedResponse, err error) {
-	return mtls.CreateAccessApplicationWithContext(context.Background(), createAccessApplicationOptions)
+	result, response, err = mtls.CreateAccessApplicationWithContext(context.Background(), createAccessApplicationOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // CreateAccessApplicationWithContext is an alternate form of the CreateAccessApplication method which supports a Context parameter
 func (mtls *MtlsV1) CreateAccessApplicationWithContext(ctx context.Context, createAccessApplicationOptions *CreateAccessApplicationOptions) (result *CreateAccessAppResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(createAccessApplicationOptions, "createAccessApplicationOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(createAccessApplicationOptions, "createAccessApplicationOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *createAccessApplicationOptions.ZoneID,
 	}
 
@@ -596,15 +666,16 @@ func (mtls *MtlsV1) CreateAccessApplicationWithContext(ctx context.Context, crea
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range createAccessApplicationOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "CreateAccessApplication")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range createAccessApplicationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -622,22 +693,27 @@ func (mtls *MtlsV1) CreateAccessApplicationWithContext(ctx context.Context, crea
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "create_access_application", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCreateAccessAppResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -649,24 +725,28 @@ func (mtls *MtlsV1) CreateAccessApplicationWithContext(ctx context.Context, crea
 // GetAccessApplication : Get access application
 // Get access application.
 func (mtls *MtlsV1) GetAccessApplication(getAccessApplicationOptions *GetAccessApplicationOptions) (result *AccessAppResp, response *core.DetailedResponse, err error) {
-	return mtls.GetAccessApplicationWithContext(context.Background(), getAccessApplicationOptions)
+	result, response, err = mtls.GetAccessApplicationWithContext(context.Background(), getAccessApplicationOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetAccessApplicationWithContext is an alternate form of the GetAccessApplication method which supports a Context parameter
 func (mtls *MtlsV1) GetAccessApplicationWithContext(ctx context.Context, getAccessApplicationOptions *GetAccessApplicationOptions) (result *AccessAppResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getAccessApplicationOptions, "getAccessApplicationOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getAccessApplicationOptions, "getAccessApplicationOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *getAccessApplicationOptions.ZoneID,
-		"app_id":  *getAccessApplicationOptions.AppID,
+		"app_id": *getAccessApplicationOptions.AppID,
 	}
 
 	builder := core.NewRequestBuilder(core.GET)
@@ -674,32 +754,37 @@ func (mtls *MtlsV1) GetAccessApplicationWithContext(ctx context.Context, getAcce
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getAccessApplicationOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "GetAccessApplication")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getAccessApplicationOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_access_application", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessAppResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -711,24 +796,28 @@ func (mtls *MtlsV1) GetAccessApplicationWithContext(ctx context.Context, getAcce
 // UpdateAccessApplication : Update access application
 // Update access application.
 func (mtls *MtlsV1) UpdateAccessApplication(updateAccessApplicationOptions *UpdateAccessApplicationOptions) (result *AccessAppResp, response *core.DetailedResponse, err error) {
-	return mtls.UpdateAccessApplicationWithContext(context.Background(), updateAccessApplicationOptions)
+	result, response, err = mtls.UpdateAccessApplicationWithContext(context.Background(), updateAccessApplicationOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UpdateAccessApplicationWithContext is an alternate form of the UpdateAccessApplication method which supports a Context parameter
 func (mtls *MtlsV1) UpdateAccessApplicationWithContext(ctx context.Context, updateAccessApplicationOptions *UpdateAccessApplicationOptions) (result *AccessAppResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(updateAccessApplicationOptions, "updateAccessApplicationOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(updateAccessApplicationOptions, "updateAccessApplicationOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *updateAccessApplicationOptions.ZoneID,
-		"app_id":  *updateAccessApplicationOptions.AppID,
+		"app_id": *updateAccessApplicationOptions.AppID,
 	}
 
 	builder := core.NewRequestBuilder(core.PUT)
@@ -736,15 +825,16 @@ func (mtls *MtlsV1) UpdateAccessApplicationWithContext(ctx context.Context, upda
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range updateAccessApplicationOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "UpdateAccessApplication")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateAccessApplicationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -762,22 +852,27 @@ func (mtls *MtlsV1) UpdateAccessApplicationWithContext(ctx context.Context, upda
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "update_access_application", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessAppResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -789,24 +884,28 @@ func (mtls *MtlsV1) UpdateAccessApplicationWithContext(ctx context.Context, upda
 // DeleteAccessApplication : Delete access application
 // Delete access application.
 func (mtls *MtlsV1) DeleteAccessApplication(deleteAccessApplicationOptions *DeleteAccessApplicationOptions) (result *DeleteAccessAppResp, response *core.DetailedResponse, err error) {
-	return mtls.DeleteAccessApplicationWithContext(context.Background(), deleteAccessApplicationOptions)
+	result, response, err = mtls.DeleteAccessApplicationWithContext(context.Background(), deleteAccessApplicationOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // DeleteAccessApplicationWithContext is an alternate form of the DeleteAccessApplication method which supports a Context parameter
 func (mtls *MtlsV1) DeleteAccessApplicationWithContext(ctx context.Context, deleteAccessApplicationOptions *DeleteAccessApplicationOptions) (result *DeleteAccessAppResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(deleteAccessApplicationOptions, "deleteAccessApplicationOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(deleteAccessApplicationOptions, "deleteAccessApplicationOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *deleteAccessApplicationOptions.ZoneID,
-		"app_id":  *deleteAccessApplicationOptions.AppID,
+		"app_id": *deleteAccessApplicationOptions.AppID,
 	}
 
 	builder := core.NewRequestBuilder(core.DELETE)
@@ -814,32 +913,37 @@ func (mtls *MtlsV1) DeleteAccessApplicationWithContext(ctx context.Context, dele
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range deleteAccessApplicationOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "DeleteAccessApplication")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range deleteAccessApplicationOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_access_application", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDeleteAccessAppResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -851,24 +955,28 @@ func (mtls *MtlsV1) DeleteAccessApplicationWithContext(ctx context.Context, dele
 // ListAccessPolicies : List access policies
 // List access policies.
 func (mtls *MtlsV1) ListAccessPolicies(listAccessPoliciesOptions *ListAccessPoliciesOptions) (result *ListAccessPoliciesResp, response *core.DetailedResponse, err error) {
-	return mtls.ListAccessPoliciesWithContext(context.Background(), listAccessPoliciesOptions)
+	result, response, err = mtls.ListAccessPoliciesWithContext(context.Background(), listAccessPoliciesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ListAccessPoliciesWithContext is an alternate form of the ListAccessPolicies method which supports a Context parameter
 func (mtls *MtlsV1) ListAccessPoliciesWithContext(ctx context.Context, listAccessPoliciesOptions *ListAccessPoliciesOptions) (result *ListAccessPoliciesResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(listAccessPoliciesOptions, "listAccessPoliciesOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(listAccessPoliciesOptions, "listAccessPoliciesOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *listAccessPoliciesOptions.ZoneID,
-		"app_id":  *listAccessPoliciesOptions.AppID,
+		"app_id": *listAccessPoliciesOptions.AppID,
 	}
 
 	builder := core.NewRequestBuilder(core.GET)
@@ -876,32 +984,37 @@ func (mtls *MtlsV1) ListAccessPoliciesWithContext(ctx context.Context, listAcces
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}/policies`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range listAccessPoliciesOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "ListAccessPolicies")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range listAccessPoliciesOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "list_access_policies", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListAccessPoliciesResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -913,24 +1026,28 @@ func (mtls *MtlsV1) ListAccessPoliciesWithContext(ctx context.Context, listAcces
 // CreateAccessPolicy : Create access policy
 // Create access policy.
 func (mtls *MtlsV1) CreateAccessPolicy(createAccessPolicyOptions *CreateAccessPolicyOptions) (result *AccessPolicyResp, response *core.DetailedResponse, err error) {
-	return mtls.CreateAccessPolicyWithContext(context.Background(), createAccessPolicyOptions)
+	result, response, err = mtls.CreateAccessPolicyWithContext(context.Background(), createAccessPolicyOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // CreateAccessPolicyWithContext is an alternate form of the CreateAccessPolicy method which supports a Context parameter
 func (mtls *MtlsV1) CreateAccessPolicyWithContext(ctx context.Context, createAccessPolicyOptions *CreateAccessPolicyOptions) (result *AccessPolicyResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(createAccessPolicyOptions, "createAccessPolicyOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(createAccessPolicyOptions, "createAccessPolicyOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *createAccessPolicyOptions.ZoneID,
-		"app_id":  *createAccessPolicyOptions.AppID,
+		"app_id": *createAccessPolicyOptions.AppID,
 	}
 
 	builder := core.NewRequestBuilder(core.POST)
@@ -938,15 +1055,16 @@ func (mtls *MtlsV1) CreateAccessPolicyWithContext(ctx context.Context, createAcc
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}/policies`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range createAccessPolicyOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "CreateAccessPolicy")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range createAccessPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -964,22 +1082,27 @@ func (mtls *MtlsV1) CreateAccessPolicyWithContext(ctx context.Context, createAcc
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "create_access_policy", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessPolicyResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -991,24 +1114,28 @@ func (mtls *MtlsV1) CreateAccessPolicyWithContext(ctx context.Context, createAcc
 // GetAccessPolicy : Get access policy
 // Get access policy.
 func (mtls *MtlsV1) GetAccessPolicy(getAccessPolicyOptions *GetAccessPolicyOptions) (result *AccessPolicyResp, response *core.DetailedResponse, err error) {
-	return mtls.GetAccessPolicyWithContext(context.Background(), getAccessPolicyOptions)
+	result, response, err = mtls.GetAccessPolicyWithContext(context.Background(), getAccessPolicyOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetAccessPolicyWithContext is an alternate form of the GetAccessPolicy method which supports a Context parameter
 func (mtls *MtlsV1) GetAccessPolicyWithContext(ctx context.Context, getAccessPolicyOptions *GetAccessPolicyOptions) (result *AccessPolicyResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getAccessPolicyOptions, "getAccessPolicyOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getAccessPolicyOptions, "getAccessPolicyOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":       *mtls.Crn,
-		"zone_id":   *getAccessPolicyOptions.ZoneID,
-		"app_id":    *getAccessPolicyOptions.AppID,
+		"crn": *mtls.Crn,
+		"zone_id": *getAccessPolicyOptions.ZoneID,
+		"app_id": *getAccessPolicyOptions.AppID,
 		"policy_id": *getAccessPolicyOptions.PolicyID,
 	}
 
@@ -1017,32 +1144,37 @@ func (mtls *MtlsV1) GetAccessPolicyWithContext(ctx context.Context, getAccessPol
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getAccessPolicyOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "GetAccessPolicy")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getAccessPolicyOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_access_policy", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessPolicyResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -1054,24 +1186,28 @@ func (mtls *MtlsV1) GetAccessPolicyWithContext(ctx context.Context, getAccessPol
 // UpdateAccessPolicy : Update access policy
 // Update access policy.
 func (mtls *MtlsV1) UpdateAccessPolicy(updateAccessPolicyOptions *UpdateAccessPolicyOptions) (result *AccessPolicyResp, response *core.DetailedResponse, err error) {
-	return mtls.UpdateAccessPolicyWithContext(context.Background(), updateAccessPolicyOptions)
+	result, response, err = mtls.UpdateAccessPolicyWithContext(context.Background(), updateAccessPolicyOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UpdateAccessPolicyWithContext is an alternate form of the UpdateAccessPolicy method which supports a Context parameter
 func (mtls *MtlsV1) UpdateAccessPolicyWithContext(ctx context.Context, updateAccessPolicyOptions *UpdateAccessPolicyOptions) (result *AccessPolicyResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(updateAccessPolicyOptions, "updateAccessPolicyOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(updateAccessPolicyOptions, "updateAccessPolicyOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":       *mtls.Crn,
-		"zone_id":   *updateAccessPolicyOptions.ZoneID,
-		"app_id":    *updateAccessPolicyOptions.AppID,
+		"crn": *mtls.Crn,
+		"zone_id": *updateAccessPolicyOptions.ZoneID,
+		"app_id": *updateAccessPolicyOptions.AppID,
 		"policy_id": *updateAccessPolicyOptions.PolicyID,
 	}
 
@@ -1080,15 +1216,16 @@ func (mtls *MtlsV1) UpdateAccessPolicyWithContext(ctx context.Context, updateAcc
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range updateAccessPolicyOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "UpdateAccessPolicy")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateAccessPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1106,22 +1243,27 @@ func (mtls *MtlsV1) UpdateAccessPolicyWithContext(ctx context.Context, updateAcc
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "update_access_policy", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessPolicyResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -1133,24 +1275,28 @@ func (mtls *MtlsV1) UpdateAccessPolicyWithContext(ctx context.Context, updateAcc
 // DeleteAccessPolicy : Delete access policy
 // Delete access policy.
 func (mtls *MtlsV1) DeleteAccessPolicy(deleteAccessPolicyOptions *DeleteAccessPolicyOptions) (result *DeleteAccessPolicyResp, response *core.DetailedResponse, err error) {
-	return mtls.DeleteAccessPolicyWithContext(context.Background(), deleteAccessPolicyOptions)
+	result, response, err = mtls.DeleteAccessPolicyWithContext(context.Background(), deleteAccessPolicyOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // DeleteAccessPolicyWithContext is an alternate form of the DeleteAccessPolicy method which supports a Context parameter
 func (mtls *MtlsV1) DeleteAccessPolicyWithContext(ctx context.Context, deleteAccessPolicyOptions *DeleteAccessPolicyOptions) (result *DeleteAccessPolicyResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(deleteAccessPolicyOptions, "deleteAccessPolicyOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(deleteAccessPolicyOptions, "deleteAccessPolicyOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":       *mtls.Crn,
-		"zone_id":   *deleteAccessPolicyOptions.ZoneID,
-		"app_id":    *deleteAccessPolicyOptions.AppID,
+		"crn": *mtls.Crn,
+		"zone_id": *deleteAccessPolicyOptions.ZoneID,
+		"app_id": *deleteAccessPolicyOptions.AppID,
 		"policy_id": *deleteAccessPolicyOptions.PolicyID,
 	}
 
@@ -1159,32 +1305,37 @@ func (mtls *MtlsV1) DeleteAccessPolicyWithContext(ctx context.Context, deleteAcc
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range deleteAccessPolicyOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "DeleteAccessPolicy")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range deleteAccessPolicyOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_access_policy", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDeleteAccessPolicyResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -1196,22 +1347,26 @@ func (mtls *MtlsV1) DeleteAccessPolicyWithContext(ctx context.Context, deleteAcc
 // GetAccessCertSettings : Get access certificates settings
 // Get access certificates settings.
 func (mtls *MtlsV1) GetAccessCertSettings(getAccessCertSettingsOptions *GetAccessCertSettingsOptions) (result *AccessCertSettingsResp, response *core.DetailedResponse, err error) {
-	return mtls.GetAccessCertSettingsWithContext(context.Background(), getAccessCertSettingsOptions)
+	result, response, err = mtls.GetAccessCertSettingsWithContext(context.Background(), getAccessCertSettingsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetAccessCertSettingsWithContext is an alternate form of the GetAccessCertSettings method which supports a Context parameter
 func (mtls *MtlsV1) GetAccessCertSettingsWithContext(ctx context.Context, getAccessCertSettingsOptions *GetAccessCertSettingsOptions) (result *AccessCertSettingsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getAccessCertSettingsOptions, "getAccessCertSettingsOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getAccessCertSettingsOptions, "getAccessCertSettingsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *getAccessCertSettingsOptions.ZoneID,
 	}
 
@@ -1220,32 +1375,37 @@ func (mtls *MtlsV1) GetAccessCertSettingsWithContext(ctx context.Context, getAcc
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/certificates/settings`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getAccessCertSettingsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "GetAccessCertSettings")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getAccessCertSettingsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_access_cert_settings", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessCertSettingsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -1257,22 +1417,26 @@ func (mtls *MtlsV1) GetAccessCertSettingsWithContext(ctx context.Context, getAcc
 // UpdateAccessCertSettings : Update access certificates settings
 // Update access certificates settings.
 func (mtls *MtlsV1) UpdateAccessCertSettings(updateAccessCertSettingsOptions *UpdateAccessCertSettingsOptions) (result *AccessCertSettingsResp, response *core.DetailedResponse, err error) {
-	return mtls.UpdateAccessCertSettingsWithContext(context.Background(), updateAccessCertSettingsOptions)
+	result, response, err = mtls.UpdateAccessCertSettingsWithContext(context.Background(), updateAccessCertSettingsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UpdateAccessCertSettingsWithContext is an alternate form of the UpdateAccessCertSettings method which supports a Context parameter
 func (mtls *MtlsV1) UpdateAccessCertSettingsWithContext(ctx context.Context, updateAccessCertSettingsOptions *UpdateAccessCertSettingsOptions) (result *AccessCertSettingsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(updateAccessCertSettingsOptions, "updateAccessCertSettingsOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(updateAccessCertSettingsOptions, "updateAccessCertSettingsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":     *mtls.Crn,
+		"crn": *mtls.Crn,
 		"zone_id": *updateAccessCertSettingsOptions.ZoneID,
 	}
 
@@ -1281,15 +1445,16 @@ func (mtls *MtlsV1) UpdateAccessCertSettingsWithContext(ctx context.Context, upd
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/zones/{zone_id}/access/certificates/settings`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range updateAccessCertSettingsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "UpdateAccessCertSettings")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateAccessCertSettingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1301,22 +1466,27 @@ func (mtls *MtlsV1) UpdateAccessCertSettingsWithContext(ctx context.Context, upd
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "update_access_cert_settings", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessCertSettingsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -1328,13 +1498,16 @@ func (mtls *MtlsV1) UpdateAccessCertSettingsWithContext(ctx context.Context, upd
 // CreateAccessOrganization : Create access organization
 // Create access organization.
 func (mtls *MtlsV1) CreateAccessOrganization(createAccessOrganizationOptions *CreateAccessOrganizationOptions) (result *AccessOrgResp, response *core.DetailedResponse, err error) {
-	return mtls.CreateAccessOrganizationWithContext(context.Background(), createAccessOrganizationOptions)
+	result, response, err = mtls.CreateAccessOrganizationWithContext(context.Background(), createAccessOrganizationOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // CreateAccessOrganizationWithContext is an alternate form of the CreateAccessOrganization method which supports a Context parameter
 func (mtls *MtlsV1) CreateAccessOrganizationWithContext(ctx context.Context, createAccessOrganizationOptions *CreateAccessOrganizationOptions) (result *AccessOrgResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(createAccessOrganizationOptions, "createAccessOrganizationOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
@@ -1347,15 +1520,16 @@ func (mtls *MtlsV1) CreateAccessOrganizationWithContext(ctx context.Context, cre
 	builder.EnableGzipCompression = mtls.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(mtls.Service.Options.URL, `/v1/{crn}/access/organizations`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range createAccessOrganizationOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("mtls", "V1", "CreateAccessOrganization")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range createAccessOrganizationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1370,28 +1544,36 @@ func (mtls *MtlsV1) CreateAccessOrganizationWithContext(ctx context.Context, cre
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = mtls.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "create_access_organization", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalAccessOrgResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
 	}
 
 	return
+}
+func getServiceComponentInfo() *core.ProblemComponent {
+	return core.NewProblemComponent(DefaultServiceName, "1.0.0")
 }
 
 // AccessOrgRespResult : AccessOrgRespResult struct
@@ -1400,7 +1582,7 @@ type AccessOrgRespResult struct {
 
 	Name *string `json:"name,omitempty"`
 
-	LoginDesign interface{} `json:"login_design,omitempty"`
+	LoginDesign map[string]interface{} `json:"login_design,omitempty"`
 
 	CreatedAt *string `json:"created_at,omitempty"`
 
@@ -1412,22 +1594,27 @@ func UnmarshalAccessOrgRespResult(m map[string]json.RawMessage, result interface
 	obj := new(AccessOrgRespResult)
 	err = core.UnmarshalPrimitive(m, "auth_domain", &obj.AuthDomain)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "auth_domain-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "login_design", &obj.LoginDesign)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "login_design-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1444,7 +1631,7 @@ type CreateAccessAppRespResult struct {
 
 	Aud *string `json:"aud,omitempty"`
 
-	Policies []interface{} `json:"policies,omitempty"`
+	Policies []map[string]interface{} `json:"policies,omitempty"`
 
 	AllowedIdps []string `json:"allowed_idps,omitempty"`
 
@@ -1466,50 +1653,62 @@ func UnmarshalCreateAccessAppRespResult(m map[string]json.RawMessage, result int
 	obj := new(CreateAccessAppRespResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "aud", &obj.Aud)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "aud-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "policies", &obj.Policies)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "policies-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "allowed_idps", &obj.AllowedIdps)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "allowed_idps-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "auto_redirect_to_identity", &obj.AutoRedirectToIdentity)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "auto_redirect_to_identity-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "session_duration", &obj.SessionDuration)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "session_duration-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "type", &obj.Type)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "type-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "uid", &obj.Uid)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "uid-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1530,7 +1729,7 @@ type CreateAccessApplicationOptions struct {
 	// The amount of time that the tokens issued for this application are valid.
 	SessionDuration *string `json:"session_duration,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1585,7 +1784,7 @@ type CreateAccessCertificateOptions struct {
 	// The hostnames that are prompted for this certificate.
 	AssociatedHostnames []string `json:"associated_hostnames,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1634,7 +1833,7 @@ type CreateAccessOrganizationOptions struct {
 	// The domain that you are redirected to on Access login attempts.
 	AuthDomain *string `json:"auth_domain,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1678,7 +1877,7 @@ type CreateAccessPolicyOptions struct {
 	// The include policy works like an OR logical operator. The user must satisfy one of the rules in includes.
 	Include []PolicyRuleIntf `json:"include,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1692,7 +1891,7 @@ const (
 func (*MtlsV1) NewCreateAccessPolicyOptions(zoneID string, appID string) *CreateAccessPolicyOptions {
 	return &CreateAccessPolicyOptions{
 		ZoneID: core.StringPtr(zoneID),
-		AppID:  core.StringPtr(appID),
+		AppID: core.StringPtr(appID),
 	}
 }
 
@@ -1743,6 +1942,7 @@ func UnmarshalDeleteAccessAppRespResult(m map[string]json.RawMessage, result int
 	obj := new(DeleteAccessAppRespResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1757,7 +1957,7 @@ type DeleteAccessApplicationOptions struct {
 	// Access application ID.
 	AppID *string `json:"app_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1765,7 +1965,7 @@ type DeleteAccessApplicationOptions struct {
 func (*MtlsV1) NewDeleteAccessApplicationOptions(zoneID string, appID string) *DeleteAccessApplicationOptions {
 	return &DeleteAccessApplicationOptions{
 		ZoneID: core.StringPtr(zoneID),
-		AppID:  core.StringPtr(appID),
+		AppID: core.StringPtr(appID),
 	}
 }
 
@@ -1798,6 +1998,7 @@ func UnmarshalDeleteAccessCertRespResult(m map[string]json.RawMessage, result in
 	obj := new(DeleteAccessCertRespResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1812,7 +2013,7 @@ type DeleteAccessCertificateOptions struct {
 	// Access certificate ID.
 	CertID *string `json:"cert_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1853,15 +2054,15 @@ type DeleteAccessPolicyOptions struct {
 	// Access policy ID.
 	PolicyID *string `json:"policy_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
 // NewDeleteAccessPolicyOptions : Instantiate DeleteAccessPolicyOptions
 func (*MtlsV1) NewDeleteAccessPolicyOptions(zoneID string, appID string, policyID string) *DeleteAccessPolicyOptions {
 	return &DeleteAccessPolicyOptions{
-		ZoneID:   core.StringPtr(zoneID),
-		AppID:    core.StringPtr(appID),
+		ZoneID: core.StringPtr(zoneID),
+		AppID: core.StringPtr(appID),
 		PolicyID: core.StringPtr(policyID),
 	}
 }
@@ -1901,6 +2102,7 @@ func UnmarshalDeleteAccessPolicyRespResult(m map[string]json.RawMessage, result 
 	obj := new(DeleteAccessPolicyRespResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1915,7 +2117,7 @@ type GetAccessApplicationOptions struct {
 	// Access application ID.
 	AppID *string `json:"app_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1923,7 +2125,7 @@ type GetAccessApplicationOptions struct {
 func (*MtlsV1) NewGetAccessApplicationOptions(zoneID string, appID string) *GetAccessApplicationOptions {
 	return &GetAccessApplicationOptions{
 		ZoneID: core.StringPtr(zoneID),
-		AppID:  core.StringPtr(appID),
+		AppID: core.StringPtr(appID),
 	}
 }
 
@@ -1950,7 +2152,7 @@ type GetAccessCertSettingsOptions struct {
 	// Zone ID.
 	ZoneID *string `json:"zone_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1981,7 +2183,7 @@ type GetAccessCertificateOptions struct {
 	// Access certificate ID.
 	CertID *string `json:"cert_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2022,15 +2224,15 @@ type GetAccessPolicyOptions struct {
 	// Access policy ID.
 	PolicyID *string `json:"policy_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
 // NewGetAccessPolicyOptions : Instantiate GetAccessPolicyOptions
 func (*MtlsV1) NewGetAccessPolicyOptions(zoneID string, appID string, policyID string) *GetAccessPolicyOptions {
 	return &GetAccessPolicyOptions{
-		ZoneID:   core.StringPtr(zoneID),
-		AppID:    core.StringPtr(appID),
+		ZoneID: core.StringPtr(zoneID),
+		AppID: core.StringPtr(appID),
 		PolicyID: core.StringPtr(policyID),
 	}
 }
@@ -2064,7 +2266,7 @@ type ListAccessApplicationsOptions struct {
 	// Zone ID.
 	ZoneID *string `json:"zone_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2092,7 +2294,7 @@ type ListAccessCertificatesOptions struct {
 	// Zone ID.
 	ZoneID *string `json:"zone_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2123,7 +2325,7 @@ type ListAccessPoliciesOptions struct {
 	// Access application ID.
 	AppID *string `json:"app_id" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2131,7 +2333,7 @@ type ListAccessPoliciesOptions struct {
 func (*MtlsV1) NewListAccessPoliciesOptions(zoneID string, appID string) *ListAccessPoliciesOptions {
 	return &ListAccessPoliciesOptions{
 		ZoneID: core.StringPtr(zoneID),
-		AppID:  core.StringPtr(appID),
+		AppID: core.StringPtr(appID),
 	}
 }
 
@@ -2165,6 +2367,9 @@ func (*MtlsV1) NewPolicyCnRuleCommonName(commonName string) (_model *PolicyCnRul
 		CommonName: core.StringPtr(commonName),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
 	return
 }
 
@@ -2173,6 +2378,7 @@ func UnmarshalPolicyCnRuleCommonName(m map[string]json.RawMessage, result interf
 	obj := new(PolicyCnRuleCommonName)
 	err = core.UnmarshalPrimitive(m, "common_name", &obj.CommonName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "common_name-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2196,7 +2402,7 @@ type UpdateAccessApplicationOptions struct {
 	// The amount of time that the tokens issued for this application are valid.
 	SessionDuration *string `json:"session_duration,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2204,7 +2410,7 @@ type UpdateAccessApplicationOptions struct {
 func (*MtlsV1) NewUpdateAccessApplicationOptions(zoneID string, appID string) *UpdateAccessApplicationOptions {
 	return &UpdateAccessApplicationOptions{
 		ZoneID: core.StringPtr(zoneID),
-		AppID:  core.StringPtr(appID),
+		AppID: core.StringPtr(appID),
 	}
 }
 
@@ -2251,7 +2457,7 @@ type UpdateAccessCertSettingsOptions struct {
 
 	Settings []AccessCertSettingsInputArray `json:"settings,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2294,7 +2500,7 @@ type UpdateAccessCertificateOptions struct {
 	// The hostnames that are prompted for this certificate.
 	AssociatedHostnames []string `json:"associated_hostnames,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2356,7 +2562,7 @@ type UpdateAccessPolicyOptions struct {
 	// The include policy works like an OR logical operator. The user must satisfy one of the rules in includes.
 	Include []PolicyRuleIntf `json:"include,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -2369,8 +2575,8 @@ const (
 // NewUpdateAccessPolicyOptions : Instantiate UpdateAccessPolicyOptions
 func (*MtlsV1) NewUpdateAccessPolicyOptions(zoneID string, appID string, policyID string) *UpdateAccessPolicyOptions {
 	return &UpdateAccessPolicyOptions{
-		ZoneID:   core.StringPtr(zoneID),
-		AppID:    core.StringPtr(appID),
+		ZoneID: core.StringPtr(zoneID),
+		AppID: core.StringPtr(appID),
 		PolicyID: core.StringPtr(policyID),
 	}
 }
@@ -2437,18 +2643,22 @@ func UnmarshalAccessAppResp(m map[string]json.RawMessage, result interface{}) (e
 	obj := new(AccessAppResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalAppResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2475,18 +2685,22 @@ func UnmarshalAccessCertResp(m map[string]json.RawMessage, result interface{}) (
 	obj := new(AccessCertResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCertResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2504,10 +2718,13 @@ type AccessCertSettingsInputArray struct {
 // NewAccessCertSettingsInputArray : Instantiate AccessCertSettingsInputArray (Generic Model Constructor)
 func (*MtlsV1) NewAccessCertSettingsInputArray(hostname string, clientCertificateForwarding bool) (_model *AccessCertSettingsInputArray, err error) {
 	_model = &AccessCertSettingsInputArray{
-		Hostname:                    core.StringPtr(hostname),
+		Hostname: core.StringPtr(hostname),
 		ClientCertificateForwarding: core.BoolPtr(clientCertificateForwarding),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
 	return
 }
 
@@ -2516,10 +2733,12 @@ func UnmarshalAccessCertSettingsInputArray(m map[string]json.RawMessage, result 
 	obj := new(AccessCertSettingsInputArray)
 	err = core.UnmarshalPrimitive(m, "hostname", &obj.Hostname)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "hostname-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "client_certificate_forwarding", &obj.ClientCertificateForwarding)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "client_certificate_forwarding-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2545,18 +2764,22 @@ func UnmarshalAccessCertSettingsResp(m map[string]json.RawMessage, result interf
 	obj := new(AccessCertSettingsResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCertSettingsResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2582,18 +2805,22 @@ func UnmarshalAccessOrgResp(m map[string]json.RawMessage, result interface{}) (e
 	obj := new(AccessOrgResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalAccessOrgRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2620,18 +2847,22 @@ func UnmarshalAccessPolicyResp(m map[string]json.RawMessage, result interface{})
 	obj := new(AccessPolicyResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalPolicyResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2681,50 +2912,62 @@ func UnmarshalAppResult(m map[string]json.RawMessage, result interface{}) (err e
 	obj := new(AppResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "aud", &obj.Aud)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "aud-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "policies", &obj.Policies, UnmarshalPolicyResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "policies-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "allowed_idps", &obj.AllowedIdps)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "allowed_idps-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "auto_redirect_to_identity", &obj.AutoRedirectToIdentity)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "auto_redirect_to_identity-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "session_duration", &obj.SessionDuration)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "session_duration-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "type", &obj.Type)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "type-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "uid", &obj.Uid)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "uid-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2760,30 +3003,37 @@ func UnmarshalCertResult(m map[string]json.RawMessage, result interface{}) (err 
 	obj := new(CertResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "fingerprint", &obj.Fingerprint)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "fingerprint-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "associated_hostnames", &obj.AssociatedHostnames)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "associated_hostnames-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "expires_on", &obj.ExpiresOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "expires_on-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2804,14 +3054,17 @@ func UnmarshalCertSettingsResult(m map[string]json.RawMessage, result interface{
 	obj := new(CertSettingsResult)
 	err = core.UnmarshalPrimitive(m, "hostname", &obj.Hostname)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "hostname-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "china_network", &obj.ChinaNetwork)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "china_network-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "client_certificate_forwarding", &obj.ClientCertificateForwarding)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "client_certificate_forwarding-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2838,18 +3091,22 @@ func UnmarshalCreateAccessAppResp(m map[string]json.RawMessage, result interface
 	obj := new(CreateAccessAppResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCreateAccessAppRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2875,18 +3132,22 @@ func UnmarshalDeleteAccessAppResp(m map[string]json.RawMessage, result interface
 	obj := new(DeleteAccessAppResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalDeleteAccessAppRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2912,18 +3173,22 @@ func UnmarshalDeleteAccessCertResp(m map[string]json.RawMessage, result interfac
 	obj := new(DeleteAccessCertResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalDeleteAccessCertRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2949,18 +3214,22 @@ func UnmarshalDeleteAccessPolicyResp(m map[string]json.RawMessage, result interf
 	obj := new(DeleteAccessPolicyResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalDeleteAccessPolicyRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -2986,18 +3255,22 @@ func UnmarshalListAccessAppsResp(m map[string]json.RawMessage, result interface{
 	obj := new(ListAccessAppsResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalAppResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -3023,18 +3296,22 @@ func UnmarshalListAccessCertsResp(m map[string]json.RawMessage, result interface
 	obj := new(ListAccessCertsResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCertResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -3060,18 +3337,22 @@ func UnmarshalListAccessPoliciesResp(m map[string]json.RawMessage, result interf
 	obj := new(ListAccessPoliciesResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalPolicyResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -3116,42 +3397,52 @@ func UnmarshalPolicyResult(m map[string]json.RawMessage, result interface{}) (er
 	obj := new(PolicyResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "decision", &obj.Decision)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "decision-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "include", &obj.Include, UnmarshalPolicyRule)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "include-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "exclude", &obj.Exclude, UnmarshalPolicyRule)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "exclude-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "precedence", &obj.Precedence)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "precedence-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "require", &obj.Require, UnmarshalPolicyRule)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "require-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "uid", &obj.Uid)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "uid-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -3163,11 +3454,10 @@ func UnmarshalPolicyResult(m map[string]json.RawMessage, result interface{}) (er
 // - PolicyRulePolicyCertRule
 // - PolicyRulePolicyCnRule
 type PolicyRule struct {
-	Certificate interface{} `json:"certificate,omitempty"`
+	Certificate map[string]interface{} `json:"certificate,omitempty"`
 
 	CommonName *PolicyCnRuleCommonName `json:"common_name,omitempty"`
 }
-
 func (*PolicyRule) isaPolicyRule() bool {
 	return true
 }
@@ -3181,10 +3471,12 @@ func UnmarshalPolicyRule(m map[string]json.RawMessage, result interface{}) (err 
 	obj := new(PolicyRule)
 	err = core.UnmarshalPrimitive(m, "certificate", &obj.Certificate)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "certificate-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "common_name", &obj.CommonName, UnmarshalPolicyCnRuleCommonName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "common_name-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -3194,7 +3486,7 @@ func UnmarshalPolicyRule(m map[string]json.RawMessage, result interface{}) (err 
 // PolicyRulePolicyCertRule : Policy rule of certificate.
 // This model "extends" PolicyRule
 type PolicyRulePolicyCertRule struct {
-	Certificate interface{} `json:"certificate,omitempty"`
+	Certificate map[string]interface{} `json:"certificate,omitempty"`
 }
 
 func (*PolicyRulePolicyCertRule) isaPolicyRule() bool {
@@ -3206,6 +3498,7 @@ func UnmarshalPolicyRulePolicyCertRule(m map[string]json.RawMessage, result inte
 	obj := new(PolicyRulePolicyCertRule)
 	err = core.UnmarshalPrimitive(m, "certificate", &obj.Certificate)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "certificate-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -3224,6 +3517,9 @@ func (*MtlsV1) NewPolicyRulePolicyCnRule(commonName *PolicyCnRuleCommonName) (_m
 		CommonName: commonName,
 	}
 	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
 	return
 }
 
@@ -3236,6 +3532,7 @@ func UnmarshalPolicyRulePolicyCnRule(m map[string]json.RawMessage, result interf
 	obj := new(PolicyRulePolicyCnRule)
 	err = core.UnmarshalModel(m, "common_name", &obj.CommonName, UnmarshalPolicyCnRuleCommonName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "common_name-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))

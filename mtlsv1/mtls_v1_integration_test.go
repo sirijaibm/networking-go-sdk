@@ -290,6 +290,20 @@ var _ = Describe(`mtlsv1`, func() {
 				Expect(*getSettingResult.Success).Should(BeTrue())
 
 			})
+			It(`Create Access Organization`, func() {
+				// Create an access organization
+				createOrgOptions := service.NewCreateAccessOrganizationOptions()
+				createOrgOptions.SetName("test-access-org")
+				createOrgOptions.SetAuthDomain("test-auth-domain.cloudflareaccess.com")
+				createOrgResult, createOrgResp, createOrgErr := service.CreateAccessOrganization(createOrgOptions)
+				Expect(createOrgErr).To(BeNil())
+				Expect(createOrgResp).ToNot(BeNil())
+				Expect(createOrgResult).ToNot(BeNil())
+				Expect(*createOrgResult.Success).Should(BeTrue())
+				Expect(createOrgResult.Result).ToNot(BeNil())
+				Expect(*createOrgResult.Result.Name).Should(Equal("test-access-org"))
+				Expect(*createOrgResult.Result.AuthDomain).Should(Equal("test-auth-domain.cloudflareaccess.com"))
+			})
 		})
 	})
 })
