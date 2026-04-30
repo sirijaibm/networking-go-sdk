@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2022.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,6 @@ import (
 )
 
 func TestAuthenticatedOriginPullApiV1(t *testing.T) {
-	defer GinkgoRecover()
 	RegisterFailHandler(Fail)
 	RunSpecs(t, "AuthenticatedOriginPullApiV1 Suite")
 }

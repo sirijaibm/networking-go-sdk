@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2022.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.43.0-49eab5c7-20211117-152138
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package authenticatedoriginpullapiv1 : Operations and models for the AuthenticatedOriginPullApiV1 service
@@ -75,22 +75,26 @@ func NewAuthenticatedOriginPullApiV1UsingExternalConfig(options *AuthenticatedOr
 	if options.Authenticator == nil {
 		options.Authenticator, err = core.GetAuthenticatorFromEnvironment(options.ServiceName)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "env-auth-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	authenticatedOriginPullApi, err = NewAuthenticatedOriginPullApiV1(options)
+	err = core.RepurposeSDKProblem(err, "new-client-error")
 	if err != nil {
 		return
 	}
 
 	err = authenticatedOriginPullApi.Service.ConfigureService(options.ServiceName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "client-config-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = authenticatedOriginPullApi.Service.SetServiceURL(options.URL)
+		err = core.RepurposeSDKProblem(err, "url-set-error")
 	}
 	return
 }
@@ -104,24 +108,27 @@ func NewAuthenticatedOriginPullApiV1(options *AuthenticatedOriginPullApiV1Option
 
 	err = core.ValidateStruct(options, "options")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "invalid-global-options", common.GetComponentInfo())
 		return
 	}
 
 	baseService, err := core.NewBaseService(serviceOptions)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "new-base-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = baseService.SetServiceURL(options.URL)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "set-url-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	service = &AuthenticatedOriginPullApiV1{
-		Service:        baseService,
-		Crn:            options.Crn,
+		Service: baseService,
+		Crn: options.Crn,
 		ZoneIdentifier: options.ZoneIdentifier,
 	}
 
@@ -130,7 +137,7 @@ func NewAuthenticatedOriginPullApiV1(options *AuthenticatedOriginPullApiV1Option
 
 // GetServiceURLForRegion returns the service URL to be used for the specified region
 func GetServiceURLForRegion(region string) (string, error) {
-	return "", fmt.Errorf("service does not support regional URLs")
+	return "", core.SDKErrorf(nil, "service does not support regional URLs", "no-regional-support", common.GetComponentInfo())
 }
 
 // Clone makes a copy of "authenticatedOriginPullApi" suitable for processing requests.
@@ -145,7 +152,11 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) Clone() *Authent
 
 // SetServiceURL sets the service URL
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetServiceURL(url string) error {
-	return authenticatedOriginPullApi.Service.SetServiceURL(url)
+	err := authenticatedOriginPullApi.Service.SetServiceURL(url)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-set-error", common.GetComponentInfo())
+	}
+	return err
 }
 
 // GetServiceURL returns the service URL
@@ -182,18 +193,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DisableRetries()
 // GetZoneOriginPullSettings : Get Zone level Authenticated Origin Pull Settings
 // Get whether zone-level authenticated origin pulls is enabled or not. It is false by default.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPullSettings(getZoneOriginPullSettingsOptions *GetZoneOriginPullSettingsOptions) (result *GetZoneOriginPullSettingsResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.GetZoneOriginPullSettingsWithContext(context.Background(), getZoneOriginPullSettingsOptions)
+	result, response, err = authenticatedOriginPullApi.GetZoneOriginPullSettingsWithContext(context.Background(), getZoneOriginPullSettingsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetZoneOriginPullSettingsWithContext is an alternate form of the GetZoneOriginPullSettings method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPullSettingsWithContext(ctx context.Context, getZoneOriginPullSettingsOptions *GetZoneOriginPullSettingsOptions) (result *GetZoneOriginPullSettingsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(getZoneOriginPullSettingsOptions, "getZoneOriginPullSettingsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 	}
 
@@ -202,15 +216,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPul
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/settings`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getZoneOriginPullSettingsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "GetZoneOriginPullSettings")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getZoneOriginPullSettingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -220,17 +235,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPul
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_zone_origin_pull_settings", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalGetZoneOriginPullSettingsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -243,18 +262,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPul
 // Enable or disable zone-level authenticated origin pulls. 'enabled' should be set true either before/after the
 // certificate is uploaded to see the certificate in use.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetZoneOriginPullSettings(setZoneOriginPullSettingsOptions *SetZoneOriginPullSettingsOptions) (result *GetZoneOriginPullSettingsResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.SetZoneOriginPullSettingsWithContext(context.Background(), setZoneOriginPullSettingsOptions)
+	result, response, err = authenticatedOriginPullApi.SetZoneOriginPullSettingsWithContext(context.Background(), setZoneOriginPullSettingsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // SetZoneOriginPullSettingsWithContext is an alternate form of the SetZoneOriginPullSettings method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetZoneOriginPullSettingsWithContext(ctx context.Context, setZoneOriginPullSettingsOptions *SetZoneOriginPullSettingsOptions) (result *GetZoneOriginPullSettingsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(setZoneOriginPullSettingsOptions, "setZoneOriginPullSettingsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 	}
 
@@ -263,15 +285,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetZoneOriginPul
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/settings`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range setZoneOriginPullSettingsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "SetZoneOriginPullSettings")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range setZoneOriginPullSettingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -286,22 +309,27 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetZoneOriginPul
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "set_zone_origin_pull_settings", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalGetZoneOriginPullSettingsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -313,18 +341,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetZoneOriginPul
 // ListZoneOriginPullCertificates : List Zone level Authenticated Origin Pull Certificates
 // List zone-level authenticated origin pulls certificates.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListZoneOriginPullCertificates(listZoneOriginPullCertificatesOptions *ListZoneOriginPullCertificatesOptions) (result *ListZoneOriginPullCertificatesResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.ListZoneOriginPullCertificatesWithContext(context.Background(), listZoneOriginPullCertificatesOptions)
+	result, response, err = authenticatedOriginPullApi.ListZoneOriginPullCertificatesWithContext(context.Background(), listZoneOriginPullCertificatesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ListZoneOriginPullCertificatesWithContext is an alternate form of the ListZoneOriginPullCertificates method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListZoneOriginPullCertificatesWithContext(ctx context.Context, listZoneOriginPullCertificatesOptions *ListZoneOriginPullCertificatesOptions) (result *ListZoneOriginPullCertificatesResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(listZoneOriginPullCertificatesOptions, "listZoneOriginPullCertificatesOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 	}
 
@@ -333,15 +364,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListZoneOriginPu
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range listZoneOriginPullCertificatesOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "ListZoneOriginPullCertificates")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range listZoneOriginPullCertificatesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -351,17 +383,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListZoneOriginPu
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "list_zone_origin_pull_certificates", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListZoneOriginPullCertificatesResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -376,18 +412,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListZoneOriginPu
 // zone-level authenticated  origin pulls by making a PUT call to settings endpoint to see the uploaded certificate in
 // use.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadZoneOriginPullCertificate(uploadZoneOriginPullCertificateOptions *UploadZoneOriginPullCertificateOptions) (result *ZoneOriginPullCertificateResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.UploadZoneOriginPullCertificateWithContext(context.Background(), uploadZoneOriginPullCertificateOptions)
+	result, response, err = authenticatedOriginPullApi.UploadZoneOriginPullCertificateWithContext(context.Background(), uploadZoneOriginPullCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UploadZoneOriginPullCertificateWithContext is an alternate form of the UploadZoneOriginPullCertificate method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadZoneOriginPullCertificateWithContext(ctx context.Context, uploadZoneOriginPullCertificateOptions *UploadZoneOriginPullCertificateOptions) (result *ZoneOriginPullCertificateResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(uploadZoneOriginPullCertificateOptions, "uploadZoneOriginPullCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 	}
 
@@ -396,15 +435,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadZoneOrigin
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range uploadZoneOriginPullCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "UploadZoneOriginPullCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range uploadZoneOriginPullCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -422,22 +462,27 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadZoneOrigin
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "upload_zone_origin_pull_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalZoneOriginPullCertificateResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -449,22 +494,26 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadZoneOrigin
 // GetZoneOriginPullCertificate : Get a Zone level Authenticated Origin Pull Certificate
 // Get a zone-level authenticated origin pulls certificate.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPullCertificate(getZoneOriginPullCertificateOptions *GetZoneOriginPullCertificateOptions) (result *ZoneOriginPullCertificateResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.GetZoneOriginPullCertificateWithContext(context.Background(), getZoneOriginPullCertificateOptions)
+	result, response, err = authenticatedOriginPullApi.GetZoneOriginPullCertificateWithContext(context.Background(), getZoneOriginPullCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetZoneOriginPullCertificateWithContext is an alternate form of the GetZoneOriginPullCertificate method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPullCertificateWithContext(ctx context.Context, getZoneOriginPullCertificateOptions *GetZoneOriginPullCertificateOptions) (result *ZoneOriginPullCertificateResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getZoneOriginPullCertificateOptions, "getZoneOriginPullCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getZoneOriginPullCertificateOptions, "getZoneOriginPullCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 		"cert_identifier": *getZoneOriginPullCertificateOptions.CertIdentifier,
 	}
@@ -474,15 +523,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPul
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/{cert_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getZoneOriginPullCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "GetZoneOriginPullCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getZoneOriginPullCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -492,17 +542,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPul
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_zone_origin_pull_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalZoneOriginPullCertificateResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -514,22 +568,26 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetZoneOriginPul
 // DeleteZoneOriginPullCertificate : Delete a Zone level Authenticated Origin Pull Certificate
 // Delete a zone-level authenticated origin pulls certificate.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteZoneOriginPullCertificate(deleteZoneOriginPullCertificateOptions *DeleteZoneOriginPullCertificateOptions) (result *ZoneOriginPullCertificateResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.DeleteZoneOriginPullCertificateWithContext(context.Background(), deleteZoneOriginPullCertificateOptions)
+	result, response, err = authenticatedOriginPullApi.DeleteZoneOriginPullCertificateWithContext(context.Background(), deleteZoneOriginPullCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // DeleteZoneOriginPullCertificateWithContext is an alternate form of the DeleteZoneOriginPullCertificate method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteZoneOriginPullCertificateWithContext(ctx context.Context, deleteZoneOriginPullCertificateOptions *DeleteZoneOriginPullCertificateOptions) (result *ZoneOriginPullCertificateResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(deleteZoneOriginPullCertificateOptions, "deleteZoneOriginPullCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(deleteZoneOriginPullCertificateOptions, "deleteZoneOriginPullCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 		"cert_identifier": *deleteZoneOriginPullCertificateOptions.CertIdentifier,
 	}
@@ -539,15 +597,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteZoneOrigin
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/{cert_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range deleteZoneOriginPullCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "DeleteZoneOriginPullCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range deleteZoneOriginPullCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -557,17 +616,89 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteZoneOrigin
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_zone_origin_pull_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalZoneOriginPullCertificateResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// ListAllPerHostnameAuthenticatedOriginPullSettings : List Per-hostname Authenticated Origin Pull Settings
+// List all per hostname authenticated origin pull settings.
+func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptions *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions) (result *ListHostnameOriginPullSettingsResp, response *core.DetailedResponse, err error) {
+	result, response, err = authenticatedOriginPullApi.ListAllPerHostnameAuthenticatedOriginPullSettingsWithContext(context.Background(), listAllPerHostnameAuthenticatedOriginPullSettingsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListAllPerHostnameAuthenticatedOriginPullSettingsWithContext is an alternate form of the ListAllPerHostnameAuthenticatedOriginPullSettings method which supports a Context parameter
+func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListAllPerHostnameAuthenticatedOriginPullSettingsWithContext(ctx context.Context, listAllPerHostnameAuthenticatedOriginPullSettingsOptions *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions) (result *ListHostnameOriginPullSettingsResp, response *core.DetailedResponse, err error) {
+	err = core.ValidateStruct(listAllPerHostnameAuthenticatedOriginPullSettingsOptions, "listAllPerHostnameAuthenticatedOriginPullSettingsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"crn": *authenticatedOriginPullApi.Crn,
+		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/hostnames`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "ListAllPerHostnameAuthenticatedOriginPullSettings")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range listAllPerHostnameAuthenticatedOriginPullSettingsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	if listAllPerHostnameAuthenticatedOriginPullSettingsOptions.XCorrelationID != nil {
+		builder.AddHeader("X-Correlation-ID", fmt.Sprint(*listAllPerHostnameAuthenticatedOriginPullSettingsOptions.XCorrelationID))
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_all_per_hostname_authenticated_origin_pull_settings", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListHostnameOriginPullSettingsResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -581,18 +712,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteZoneOrigin
 // certificate will not be sent to the hostname even if activated at the zone level. 100 maximum associations on a
 // single certificate are allowed.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetHostnameOriginPullSettings(setHostnameOriginPullSettingsOptions *SetHostnameOriginPullSettingsOptions) (result *ListHostnameOriginPullSettingsResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.SetHostnameOriginPullSettingsWithContext(context.Background(), setHostnameOriginPullSettingsOptions)
+	result, response, err = authenticatedOriginPullApi.SetHostnameOriginPullSettingsWithContext(context.Background(), setHostnameOriginPullSettingsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // SetHostnameOriginPullSettingsWithContext is an alternate form of the SetHostnameOriginPullSettings method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetHostnameOriginPullSettingsWithContext(ctx context.Context, setHostnameOriginPullSettingsOptions *SetHostnameOriginPullSettingsOptions) (result *ListHostnameOriginPullSettingsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(setHostnameOriginPullSettingsOptions, "setHostnameOriginPullSettingsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 	}
 
@@ -601,15 +735,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetHostnameOrigi
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/hostnames`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range setHostnameOriginPullSettingsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "SetHostnameOriginPullSettings")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range setHostnameOriginPullSettingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -624,22 +759,27 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetHostnameOrigi
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "set_hostname_origin_pull_settings", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListHostnameOriginPullSettingsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -651,24 +791,28 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) SetHostnameOrigi
 // GetHostnameOriginPullSettings : Get Hostname level Authenticated Origin Pull Settings
 // Get hostname-level authenticated origin pulls settings.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOriginPullSettings(getHostnameOriginPullSettingsOptions *GetHostnameOriginPullSettingsOptions) (result *GetHostnameOriginPullSettingsResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.GetHostnameOriginPullSettingsWithContext(context.Background(), getHostnameOriginPullSettingsOptions)
+	result, response, err = authenticatedOriginPullApi.GetHostnameOriginPullSettingsWithContext(context.Background(), getHostnameOriginPullSettingsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetHostnameOriginPullSettingsWithContext is an alternate form of the GetHostnameOriginPullSettings method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOriginPullSettingsWithContext(ctx context.Context, getHostnameOriginPullSettingsOptions *GetHostnameOriginPullSettingsOptions) (result *GetHostnameOriginPullSettingsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getHostnameOriginPullSettingsOptions, "getHostnameOriginPullSettingsOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getHostnameOriginPullSettingsOptions, "getHostnameOriginPullSettingsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
-		"hostname":        *getHostnameOriginPullSettingsOptions.Hostname,
+		"hostname": *getHostnameOriginPullSettingsOptions.Hostname,
 	}
 
 	builder := core.NewRequestBuilder(core.GET)
@@ -676,15 +820,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOrigi
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/hostnames/{hostname}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getHostnameOriginPullSettingsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "GetHostnameOriginPullSettings")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getHostnameOriginPullSettingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -694,17 +839,89 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOrigi
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_hostname_origin_pull_settings", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalGetHostnameOriginPullSettingsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// ListAllPerHostnameAuthenticatedOriginPullCertificates : List Per-hostname Authenticated Origin Pull certificates
+// List all per hostname authenticated origin pull certificates.
+func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptions *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions) (result *ListHostnameOriginPullCertificatesResp, response *core.DetailedResponse, err error) {
+	result, response, err = authenticatedOriginPullApi.ListAllPerHostnameAuthenticatedOriginPullCertificatesWithContext(context.Background(), listAllPerHostnameAuthenticatedOriginPullCertificatesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListAllPerHostnameAuthenticatedOriginPullCertificatesWithContext is an alternate form of the ListAllPerHostnameAuthenticatedOriginPullCertificates method which supports a Context parameter
+func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) ListAllPerHostnameAuthenticatedOriginPullCertificatesWithContext(ctx context.Context, listAllPerHostnameAuthenticatedOriginPullCertificatesOptions *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions) (result *ListHostnameOriginPullCertificatesResp, response *core.DetailedResponse, err error) {
+	err = core.ValidateStruct(listAllPerHostnameAuthenticatedOriginPullCertificatesOptions, "listAllPerHostnameAuthenticatedOriginPullCertificatesOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"crn": *authenticatedOriginPullApi.Crn,
+		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/hostnames/certificates`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "ListAllPerHostnameAuthenticatedOriginPullCertificates")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range listAllPerHostnameAuthenticatedOriginPullCertificatesOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	if listAllPerHostnameAuthenticatedOriginPullCertificatesOptions.XCorrelationID != nil {
+		builder.AddHeader("X-Correlation-ID", fmt.Sprint(*listAllPerHostnameAuthenticatedOriginPullCertificatesOptions.XCorrelationID))
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_all_per_hostname_authenticated_origin_pull_certificates", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListHostnameOriginPullCertificatesResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -717,18 +934,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOrigi
 // Upload a certificate to be used for client authentication on a hostname. 10 hostname certificates per zone are
 // allowed.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadHostnameOriginPullCertificate(uploadHostnameOriginPullCertificateOptions *UploadHostnameOriginPullCertificateOptions) (result *HostnameOriginPullCertificateResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.UploadHostnameOriginPullCertificateWithContext(context.Background(), uploadHostnameOriginPullCertificateOptions)
+	result, response, err = authenticatedOriginPullApi.UploadHostnameOriginPullCertificateWithContext(context.Background(), uploadHostnameOriginPullCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UploadHostnameOriginPullCertificateWithContext is an alternate form of the UploadHostnameOriginPullCertificate method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadHostnameOriginPullCertificateWithContext(ctx context.Context, uploadHostnameOriginPullCertificateOptions *UploadHostnameOriginPullCertificateOptions) (result *HostnameOriginPullCertificateResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(uploadHostnameOriginPullCertificateOptions, "uploadHostnameOriginPullCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 	}
 
@@ -737,15 +957,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadHostnameOr
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/hostnames/certificates`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range uploadHostnameOriginPullCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "UploadHostnameOriginPullCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range uploadHostnameOriginPullCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -763,22 +984,27 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadHostnameOr
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "upload_hostname_origin_pull_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalHostnameOriginPullCertificateResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -790,22 +1016,26 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) UploadHostnameOr
 // GetHostnameOriginPullCertificate : Get a Hostname level Authenticated Origin Pull Certificate
 // Get the certificate by ID to be used for client authentication on a hostname.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOriginPullCertificate(getHostnameOriginPullCertificateOptions *GetHostnameOriginPullCertificateOptions) (result *HostnameOriginPullCertificateResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.GetHostnameOriginPullCertificateWithContext(context.Background(), getHostnameOriginPullCertificateOptions)
+	result, response, err = authenticatedOriginPullApi.GetHostnameOriginPullCertificateWithContext(context.Background(), getHostnameOriginPullCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetHostnameOriginPullCertificateWithContext is an alternate form of the GetHostnameOriginPullCertificate method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOriginPullCertificateWithContext(ctx context.Context, getHostnameOriginPullCertificateOptions *GetHostnameOriginPullCertificateOptions) (result *HostnameOriginPullCertificateResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getHostnameOriginPullCertificateOptions, "getHostnameOriginPullCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getHostnameOriginPullCertificateOptions, "getHostnameOriginPullCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 		"cert_identifier": *getHostnameOriginPullCertificateOptions.CertIdentifier,
 	}
@@ -815,15 +1045,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOrigi
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/hostnames/certificates/{cert_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getHostnameOriginPullCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "GetHostnameOriginPullCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getHostnameOriginPullCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -833,17 +1064,21 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOrigi
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_hostname_origin_pull_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalHostnameOriginPullCertificateResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -855,22 +1090,26 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) GetHostnameOrigi
 // DeleteHostnameOriginPullCertificate : Delete a Hostname level Authenticated Origin Pull Certificate
 // Delete the certificate by ID to be used for client authentication on a hostname.
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteHostnameOriginPullCertificate(deleteHostnameOriginPullCertificateOptions *DeleteHostnameOriginPullCertificateOptions) (result *HostnameOriginPullCertificateResp, response *core.DetailedResponse, err error) {
-	return authenticatedOriginPullApi.DeleteHostnameOriginPullCertificateWithContext(context.Background(), deleteHostnameOriginPullCertificateOptions)
+	result, response, err = authenticatedOriginPullApi.DeleteHostnameOriginPullCertificateWithContext(context.Background(), deleteHostnameOriginPullCertificateOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // DeleteHostnameOriginPullCertificateWithContext is an alternate form of the DeleteHostnameOriginPullCertificate method which supports a Context parameter
 func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteHostnameOriginPullCertificateWithContext(ctx context.Context, deleteHostnameOriginPullCertificateOptions *DeleteHostnameOriginPullCertificateOptions) (result *HostnameOriginPullCertificateResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(deleteHostnameOriginPullCertificateOptions, "deleteHostnameOriginPullCertificateOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(deleteHostnameOriginPullCertificateOptions, "deleteHostnameOriginPullCertificateOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *authenticatedOriginPullApi.Crn,
+		"crn": *authenticatedOriginPullApi.Crn,
 		"zone_identifier": *authenticatedOriginPullApi.ZoneIdentifier,
 		"cert_identifier": *deleteHostnameOriginPullCertificateOptions.CertIdentifier,
 	}
@@ -880,15 +1119,16 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteHostnameOr
 	builder.EnableGzipCompression = authenticatedOriginPullApi.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(authenticatedOriginPullApi.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/origin_tls_client_auth/hostnames/certificates/{cert_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range deleteHostnameOriginPullCertificateOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("authenticated_origin_pull_api", "V1", "DeleteHostnameOriginPullCertificate")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range deleteHostnameOriginPullCertificateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -898,23 +1138,30 @@ func (authenticatedOriginPullApi *AuthenticatedOriginPullApiV1) DeleteHostnameOr
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = authenticatedOriginPullApi.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_hostname_origin_pull_certificate", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalHostnameOriginPullCertificateResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
 	}
 
 	return
+}
+func getServiceComponentInfo() *core.ProblemComponent {
+	return core.NewProblemComponent(DefaultServiceName, "1.0.0")
 }
 
 // DeleteHostnameOriginPullCertificateOptions : The DeleteHostnameOriginPullCertificate options.
@@ -925,7 +1172,7 @@ type DeleteHostnameOriginPullCertificateOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -962,7 +1209,7 @@ type DeleteZoneOriginPullCertificateOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -999,7 +1246,7 @@ type GetHostnameOriginPullCertificateOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1036,7 +1283,7 @@ type GetHostnameOriginPullSettingsOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1073,7 +1320,7 @@ type GetZoneOriginPullCertificateOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1107,7 +1354,7 @@ type GetZoneOriginPullSettingsOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1139,10 +1386,63 @@ func UnmarshalGetZoneOriginPullSettingsRespResult(m map[string]json.RawMessage, 
 	obj := new(GetZoneOriginPullSettingsRespResult)
 	err = core.UnmarshalPrimitive(m, "enabled", &obj.Enabled)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "enabled-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
 	return
+}
+
+// ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions : The ListAllPerHostnameAuthenticatedOriginPullCertificates options.
+type ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions struct {
+	// Uniquely identifying a request.
+	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewListAllPerHostnameAuthenticatedOriginPullCertificatesOptions : Instantiate ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions
+func (*AuthenticatedOriginPullApiV1) NewListAllPerHostnameAuthenticatedOriginPullCertificatesOptions() *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions {
+	return &ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions{}
+}
+
+// SetXCorrelationID : Allow user to set XCorrelationID
+func (_options *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions) SetXCorrelationID(xCorrelationID string) *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions {
+	_options.XCorrelationID = core.StringPtr(xCorrelationID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions) SetHeaders(param map[string]string) *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions {
+	options.Headers = param
+	return options
+}
+
+// ListAllPerHostnameAuthenticatedOriginPullSettingsOptions : The ListAllPerHostnameAuthenticatedOriginPullSettings options.
+type ListAllPerHostnameAuthenticatedOriginPullSettingsOptions struct {
+	// Uniquely identifying a request.
+	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewListAllPerHostnameAuthenticatedOriginPullSettingsOptions : Instantiate ListAllPerHostnameAuthenticatedOriginPullSettingsOptions
+func (*AuthenticatedOriginPullApiV1) NewListAllPerHostnameAuthenticatedOriginPullSettingsOptions() *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions {
+	return &ListAllPerHostnameAuthenticatedOriginPullSettingsOptions{}
+}
+
+// SetXCorrelationID : Allow user to set XCorrelationID
+func (_options *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions) SetXCorrelationID(xCorrelationID string) *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions {
+	_options.XCorrelationID = core.StringPtr(xCorrelationID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions) SetHeaders(param map[string]string) *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions {
+	options.Headers = param
+	return options
 }
 
 // ListZoneOriginPullCertificatesOptions : The ListZoneOriginPullCertificates options.
@@ -1150,7 +1450,7 @@ type ListZoneOriginPullCertificatesOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1179,7 +1479,7 @@ type SetHostnameOriginPullSettingsOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1214,7 +1514,7 @@ type SetZoneOriginPullSettingsOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1252,7 +1552,7 @@ type UploadHostnameOriginPullCertificateOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1296,7 +1596,7 @@ type UploadZoneOriginPullCertificateOptions struct {
 	// Uniquely identifying a request.
 	XCorrelationID *string `json:"X-Correlation-ID,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -1358,30 +1658,37 @@ func UnmarshalCertificatePack(m map[string]json.RawMessage, result interface{}) 
 	obj := new(CertificatePack)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "certificate", &obj.Certificate)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "certificate-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "issuer", &obj.Issuer)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "issuer-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "signature", &obj.Signature)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "signature-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "status", &obj.Status)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "status-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "expires_on", &obj.ExpiresOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "expires_on-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "uploaded_on", &obj.UploadedOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "uploaded_on-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1406,18 +1713,22 @@ func UnmarshalGetHostnameOriginPullSettingsResp(m map[string]json.RawMessage, re
 	obj := new(GetHostnameOriginPullSettingsResp)
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalHostnameSettingsResp)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1442,18 +1753,22 @@ func UnmarshalGetZoneOriginPullSettingsResp(m map[string]json.RawMessage, result
 	obj := new(GetZoneOriginPullSettingsResp)
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalGetZoneOriginPullSettingsRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1492,34 +1807,42 @@ func UnmarshalHostnameCertificatePack(m map[string]json.RawMessage, result inter
 	obj := new(HostnameCertificatePack)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "certificate", &obj.Certificate)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "certificate-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "issuer", &obj.Issuer)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "issuer-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "signature", &obj.Signature)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "signature-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "serial_number", &obj.SerialNumber)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "serial_number-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "status", &obj.Status)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "status-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "expires_on", &obj.ExpiresOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "expires_on-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "uploaded_on", &obj.UploadedOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "uploaded_on-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1544,18 +1867,22 @@ func UnmarshalHostnameOriginPullCertificateResp(m map[string]json.RawMessage, re
 	obj := new(HostnameOriginPullCertificateResp)
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalHostnameCertificatePack)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1578,10 +1905,13 @@ type HostnameOriginPullSettings struct {
 func (*AuthenticatedOriginPullApiV1) NewHostnameOriginPullSettings(hostname string, certID string, enabled bool) (_model *HostnameOriginPullSettings, err error) {
 	_model = &HostnameOriginPullSettings{
 		Hostname: core.StringPtr(hostname),
-		CertID:   core.StringPtr(certID),
-		Enabled:  core.BoolPtr(enabled),
+		CertID: core.StringPtr(certID),
+		Enabled: core.BoolPtr(enabled),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
 	return
 }
 
@@ -1590,14 +1920,17 @@ func UnmarshalHostnameOriginPullSettings(m map[string]json.RawMessage, result in
 	obj := new(HostnameOriginPullSettings)
 	err = core.UnmarshalPrimitive(m, "hostname", &obj.Hostname)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "hostname-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "cert_id", &obj.CertID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "cert_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "enabled", &obj.Enabled)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "enabled-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1654,58 +1987,112 @@ func UnmarshalHostnameSettingsResp(m map[string]json.RawMessage, result interfac
 	obj := new(HostnameSettingsResp)
 	err = core.UnmarshalPrimitive(m, "hostname", &obj.Hostname)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "hostname-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "cert_id", &obj.CertID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "cert_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "enabled", &obj.Enabled)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "enabled-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "status", &obj.Status)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "status-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "cert_status", &obj.CertStatus)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "cert_status-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "issuer", &obj.Issuer)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "issuer-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "signature", &obj.Signature)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "signature-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "serial_number", &obj.SerialNumber)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "serial_number-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "certificate", &obj.Certificate)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "certificate-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "cert_uploaded_on", &obj.CertUploadedOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "cert_uploaded_on-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "cert_updated_at", &obj.CertUpdatedAt)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "cert_updated_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "expires_on", &obj.ExpiresOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "expires_on-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// ListHostnameOriginPullCertificatesResp : array of hostname level authenticated origin pull settings response.
+type ListHostnameOriginPullCertificatesResp struct {
+	// array of hostname certificates response.
+	Result []HostnameCertificatePack `json:"result,omitempty"`
+
+	// success.
+	Success *bool `json:"success,omitempty"`
+
+	Errors []string `json:"errors,omitempty"`
+
+	Messages []string `json:"messages,omitempty"`
+}
+
+// UnmarshalListHostnameOriginPullCertificatesResp unmarshals an instance of ListHostnameOriginPullCertificatesResp from the specified map of raw messages.
+func UnmarshalListHostnameOriginPullCertificatesResp(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(ListHostnameOriginPullCertificatesResp)
+	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalHostnameCertificatePack)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1730,18 +2117,22 @@ func UnmarshalListHostnameOriginPullSettingsResp(m map[string]json.RawMessage, r
 	obj := new(ListHostnameOriginPullSettingsResp)
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalHostnameSettingsResp)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1766,18 +2157,22 @@ func UnmarshalListZoneOriginPullCertificatesResp(m map[string]json.RawMessage, r
 	obj := new(ListZoneOriginPullCertificatesResp)
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCertificatePack)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1802,18 +2197,22 @@ func UnmarshalZoneOriginPullCertificateResp(m map[string]json.RawMessage, result
 	obj := new(ZoneOriginPullCertificateResp)
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCertificatePack)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))

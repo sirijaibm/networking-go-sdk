@@ -222,6 +222,32 @@ var _ = Describe(`authenticatedoriginpullapiv1`, func() {
 				Expect(delResult).ToNot(BeNil())
 				Expect(*delResult.Success).Should(BeTrue())
 			})
+			It(`List All Per-Hostname Authenticated Origin Pull Settings`, func() {
+				shouldSkipTest()
+				xCorrelationID := "test-list-hostname-settings"
+
+				// List all per-hostname authenticated origin pull settings
+				listOptions := service.NewListAllPerHostnameAuthenticatedOriginPullSettingsOptions()
+				listOptions.SetXCorrelationID(xCorrelationID)
+				listResult, listResp, listErr := service.ListAllPerHostnameAuthenticatedOriginPullSettings(listOptions)
+				Expect(listErr).To(BeNil())
+				Expect(listResp).ToNot(BeNil())
+				Expect(listResult).ToNot(BeNil())
+				Expect(*listResult.Success).Should(BeTrue())
+			})
+			It(`List All Per-Hostname Authenticated Origin Pull Certificates`, func() {
+				shouldSkipTest()
+				xCorrelationID := "test-list-hostname-certs"
+
+				// List all per-hostname authenticated origin pull certificates
+				listOptions := service.NewListAllPerHostnameAuthenticatedOriginPullCertificatesOptions()
+				listOptions.SetXCorrelationID(xCorrelationID)
+				listResult, listResp, listErr := service.ListAllPerHostnameAuthenticatedOriginPullCertificates(listOptions)
+				Expect(listErr).To(BeNil())
+				Expect(listResp).ToNot(BeNil())
+				Expect(listResult).ToNot(BeNil())
+				Expect(*listResult.Success).Should(BeTrue())
+			})
 		})
 	})
 })

@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2022.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,8 @@ package authenticatedoriginpullapiv1_test
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -40,8 +42,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 		zoneIdentifier := "testString"
 		It(`Instantiate service client`, func() {
 			authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(authenticatedOriginPullApiService).ToNot(BeNil())
@@ -49,8 +51,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid URL`, func() {
 			authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(authenticatedOriginPullApiService).To(BeNil())
@@ -58,8 +60,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid Auth`, func() {
 			authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-				URL:            "https://authenticatedoriginpullapiv1/api",
-				Crn:            core.StringPtr(crn),
+				URL: "https://authenticatedoriginpullapiv1/api",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				Authenticator: &core.BasicAuthenticator{
 					Username: "",
@@ -81,14 +83,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"AUTHENTICATED_ORIGIN_PULL_API_URL":       "https://authenticatedoriginpullapiv1/api",
+				"AUTHENTICATED_ORIGIN_PULL_API_URL": "https://authenticatedoriginpullapiv1/api",
 				"AUTHENTICATED_ORIGIN_PULL_API_AUTH_TYPE": "noauth",
 			}
 
 			It(`Create service client using external config successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1UsingExternalConfig(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
@@ -104,8 +106,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			It(`Create service client using external config and set url from constructor successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1UsingExternalConfig(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            "https://testService/api",
-					Crn:            core.StringPtr(crn),
+					URL: "https://testService/api",
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
@@ -122,7 +124,7 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			It(`Create service client using external config and set url programatically successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1UsingExternalConfig(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				err := authenticatedOriginPullApiService.SetServiceURL("https://testService/api")
@@ -142,13 +144,13 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"AUTHENTICATED_ORIGIN_PULL_API_URL":       "https://authenticatedoriginpullapiv1/api",
+				"AUTHENTICATED_ORIGIN_PULL_API_URL": "https://authenticatedoriginpullapiv1/api",
 				"AUTHENTICATED_ORIGIN_PULL_API_AUTH_TYPE": "someOtherAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1UsingExternalConfig(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-				Crn:            core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -161,13 +163,13 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"AUTHENTICATED_ORIGIN_PULL_API_AUTH_TYPE": "NOAuth",
+				"AUTHENTICATED_ORIGIN_PULL_API_AUTH_TYPE":   "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1UsingExternalConfig(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -204,14 +206,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke GetZoneOriginPullSettings with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -265,9 +267,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullSettings successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -323,9 +325,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -351,9 +353,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullSettings with error: Operation request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -387,9 +389,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -429,14 +431,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke SetZoneOriginPullSettings with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -507,9 +509,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetZoneOriginPullSettings successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -582,9 +584,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetZoneOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -611,9 +613,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetZoneOriginPullSettings with error: Operation request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -648,9 +650,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetZoneOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -691,14 +693,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke ListZoneOriginPullCertificates with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -752,9 +754,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke ListZoneOriginPullCertificates successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -810,9 +812,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke ListZoneOriginPullCertificates successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -838,9 +840,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke ListZoneOriginPullCertificates with error: Operation request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -874,9 +876,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke ListZoneOriginPullCertificates successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -916,14 +918,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke UploadZoneOriginPullCertificate with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -931,8 +933,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadZoneOriginPullCertificateOptions model
 				uploadZoneOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadZoneOriginPullCertificateOptions)
-				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadZoneOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadZoneOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
@@ -995,9 +997,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadZoneOriginPullCertificate successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1006,8 +1008,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadZoneOriginPullCertificateOptions model
 				uploadZoneOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadZoneOriginPullCertificateOptions)
-				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadZoneOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadZoneOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -1071,9 +1073,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadZoneOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1087,8 +1089,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadZoneOriginPullCertificateOptions model
 				uploadZoneOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadZoneOriginPullCertificateOptions)
-				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadZoneOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadZoneOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -1101,9 +1103,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadZoneOriginPullCertificate with error: Operation request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1111,8 +1113,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadZoneOriginPullCertificateOptions model
 				uploadZoneOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadZoneOriginPullCertificateOptions)
-				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadZoneOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadZoneOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
@@ -1139,9 +1141,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadZoneOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1149,8 +1151,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadZoneOriginPullCertificateOptions model
 				uploadZoneOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadZoneOriginPullCertificateOptions)
-				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadZoneOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadZoneOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadZoneOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadZoneOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -1183,14 +1185,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke GetZoneOriginPullCertificate with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1245,9 +1247,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullCertificate successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1304,9 +1306,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1333,9 +1335,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullCertificate with error: Operation validation and request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1377,9 +1379,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetZoneOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1420,14 +1422,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke DeleteZoneOriginPullCertificate with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1482,9 +1484,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteZoneOriginPullCertificate successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1541,9 +1543,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteZoneOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1570,9 +1572,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteZoneOriginPullCertificate with error: Operation validation and request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1614,9 +1616,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteZoneOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1630,6 +1632,231 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Invoke operation
 				result, response, operationErr := authenticatedOriginPullApiService.DeleteZoneOriginPullCertificate(deleteZoneOriginPullCertificateOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptions *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions) - Operation response error`, func() {
+		crn := "testString"
+		zoneIdentifier := "testString"
+		listAllPerHostnameAuthenticatedOriginPullSettingsPath := "/v1/testString/zones/testString/origin_tls_client_auth/hostnames"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listAllPerHostnameAuthenticatedOriginPullSettingsPath))
+					Expect(req.Method).To(Equal("GET"))
+					Expect(req.Header["X-Correlation-Id"]).ToNot(BeNil())
+					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullSettings with error: Operation response processing error`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullSettingsOptions model
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullSettingsOptions)
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				authenticatedOriginPullApiService.EnableRetries(0, 0)
+				result, response, operationErr = authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptions *ListAllPerHostnameAuthenticatedOriginPullSettingsOptions)`, func() {
+		crn := "testString"
+		zoneIdentifier := "testString"
+		listAllPerHostnameAuthenticatedOriginPullSettingsPath := "/v1/testString/zones/testString/origin_tls_client_auth/hostnames"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listAllPerHostnameAuthenticatedOriginPullSettingsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					Expect(req.Header["X-Correlation-Id"]).ToNot(BeNil())
+					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"result": [{"hostname": "app.example.com", "cert_id": "2458ce5a-0c35-4c7f-82c7-8e9487d3ff60", "enabled": true, "status": "active", "created_at": "2100-01-01T05:20:00.000Z", "updated_at": "2100-01-01T05:20:00.000Z", "cert_status": "active", "issuer": "GlobalSign", "signature": "SHA256WithRSA", "serial_number": "6743787633689793699141714808227354901", "certificate": "-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n", "cert_uploaded_on": "2019-10-28T18:11:23.374Z", "cert_updated_at": "2100-01-01T05:20:00.000Z", "expires_on": "2100-01-01T05:20:00.000Z"}], "success": true, "errors": ["Errors"], "messages": ["Messages"]}`)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullSettings successfully with retries`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+				authenticatedOriginPullApiService.EnableRetries(0, 0)
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullSettingsOptions model
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullSettingsOptions)
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettingsWithContext(ctx, listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				authenticatedOriginPullApiService.DisableRetries()
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettingsWithContext(ctx, listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listAllPerHostnameAuthenticatedOriginPullSettingsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					Expect(req.Header["X-Correlation-Id"]).ToNot(BeNil())
+					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"result": [{"hostname": "app.example.com", "cert_id": "2458ce5a-0c35-4c7f-82c7-8e9487d3ff60", "enabled": true, "status": "active", "created_at": "2100-01-01T05:20:00.000Z", "updated_at": "2100-01-01T05:20:00.000Z", "cert_status": "active", "issuer": "GlobalSign", "signature": "SHA256WithRSA", "serial_number": "6743787633689793699141714808227354901", "certificate": "-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n", "cert_uploaded_on": "2019-10-28T18:11:23.374Z", "cert_updated_at": "2100-01-01T05:20:00.000Z", "expires_on": "2100-01-01T05:20:00.000Z"}], "success": true, "errors": ["Errors"], "messages": ["Messages"]}`)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullSettings successfully`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettings(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullSettingsOptions model
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullSettingsOptions)
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullSettings with error: Operation request error`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullSettingsOptions model
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullSettingsOptions)
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := authenticatedOriginPullApiService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullSettings successfully`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullSettingsOptions model
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullSettingsOptions)
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullSettings(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel)
 				Expect(operationErr).To(BeNil())
 				Expect(response).ToNot(BeNil())
 
@@ -1657,14 +1884,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke SetHostnameOriginPullSettings with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1741,9 +1968,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetHostnameOriginPullSettings successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1822,9 +2049,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetHostnameOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1857,9 +2084,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetHostnameOriginPullSettings with error: Operation request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1900,9 +2127,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke SetHostnameOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1949,14 +2176,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke GetHostnameOriginPullSettings with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2011,9 +2238,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullSettings successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2070,9 +2297,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2099,9 +2326,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullSettings with error: Operation validation and request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2143,9 +2370,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullSettings successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2159,6 +2386,231 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Invoke operation
 				result, response, operationErr := authenticatedOriginPullApiService.GetHostnameOriginPullSettings(getHostnameOriginPullSettingsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptions *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions) - Operation response error`, func() {
+		crn := "testString"
+		zoneIdentifier := "testString"
+		listAllPerHostnameAuthenticatedOriginPullCertificatesPath := "/v1/testString/zones/testString/origin_tls_client_auth/hostnames/certificates"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listAllPerHostnameAuthenticatedOriginPullCertificatesPath))
+					Expect(req.Method).To(Equal("GET"))
+					Expect(req.Header["X-Correlation-Id"]).ToNot(BeNil())
+					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullCertificates with error: Operation response processing error`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions model
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions)
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				authenticatedOriginPullApiService.EnableRetries(0, 0)
+				result, response, operationErr = authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptions *ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions)`, func() {
+		crn := "testString"
+		zoneIdentifier := "testString"
+		listAllPerHostnameAuthenticatedOriginPullCertificatesPath := "/v1/testString/zones/testString/origin_tls_client_auth/hostnames/certificates"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listAllPerHostnameAuthenticatedOriginPullCertificatesPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					Expect(req.Header["X-Correlation-Id"]).ToNot(BeNil())
+					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"result": [{"id": "0f405ba2-8c18-49eb-a30b-28b85427780f", "certificate": "-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n", "issuer": "GlobalSign", "signature": "SHA256WithRSA", "serial_number": "6743787633689793699141714808227354901", "status": "active", "expires_on": "2100-01-01T05:20:00Z", "uploaded_on": "2100-01-01T05:20:00Z"}], "success": true, "errors": ["Errors"], "messages": ["Messages"]}`)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullCertificates successfully with retries`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+				authenticatedOriginPullApiService.EnableRetries(0, 0)
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions model
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions)
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificatesWithContext(ctx, listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				authenticatedOriginPullApiService.DisableRetries()
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificatesWithContext(ctx, listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listAllPerHostnameAuthenticatedOriginPullCertificatesPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					Expect(req.Header["X-Correlation-Id"]).ToNot(BeNil())
+					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"result": [{"id": "0f405ba2-8c18-49eb-a30b-28b85427780f", "certificate": "-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n", "issuer": "GlobalSign", "signature": "SHA256WithRSA", "serial_number": "6743787633689793699141714808227354901", "status": "active", "expires_on": "2100-01-01T05:20:00Z", "uploaded_on": "2100-01-01T05:20:00Z"}], "success": true, "errors": ["Errors"], "messages": ["Messages"]}`)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullCertificates successfully`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificates(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions model
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions)
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullCertificates with error: Operation request error`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions model
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions)
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := authenticatedOriginPullApiService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke ListAllPerHostnameAuthenticatedOriginPullCertificates successfully`, func() {
+				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(authenticatedOriginPullApiService).ToNot(BeNil())
+
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions model
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel := new(authenticatedoriginpullapiv1.ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions)
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.XCorrelationID = core.StringPtr("testString")
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := authenticatedOriginPullApiService.ListAllPerHostnameAuthenticatedOriginPullCertificates(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel)
 				Expect(operationErr).To(BeNil())
 				Expect(response).ToNot(BeNil())
 
@@ -2186,14 +2638,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke UploadHostnameOriginPullCertificate with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2201,8 +2653,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadHostnameOriginPullCertificateOptions model
 				uploadHostnameOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadHostnameOriginPullCertificateOptions)
-				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadHostnameOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadHostnameOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
@@ -2265,9 +2717,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadHostnameOriginPullCertificate successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2276,8 +2728,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadHostnameOriginPullCertificateOptions model
 				uploadHostnameOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadHostnameOriginPullCertificateOptions)
-				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadHostnameOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadHostnameOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -2341,9 +2793,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadHostnameOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2357,8 +2809,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadHostnameOriginPullCertificateOptions model
 				uploadHostnameOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadHostnameOriginPullCertificateOptions)
-				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadHostnameOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadHostnameOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -2371,9 +2823,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadHostnameOriginPullCertificate with error: Operation request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2381,8 +2833,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadHostnameOriginPullCertificateOptions model
 				uploadHostnameOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadHostnameOriginPullCertificateOptions)
-				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadHostnameOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadHostnameOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
@@ -2409,9 +2861,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke UploadHostnameOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2419,8 +2871,8 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 
 				// Construct an instance of the UploadHostnameOriginPullCertificateOptions model
 				uploadHostnameOriginPullCertificateOptionsModel := new(authenticatedoriginpullapiv1.UploadHostnameOriginPullCertificateOptions)
-				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadHostnameOriginPullCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadHostnameOriginPullCertificateOptionsModel.PrivateKey = core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadHostnameOriginPullCertificateOptionsModel.XCorrelationID = core.StringPtr("testString")
 				uploadHostnameOriginPullCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -2453,14 +2905,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke GetHostnameOriginPullCertificate with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2515,9 +2967,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullCertificate successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2574,9 +3026,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2603,9 +3055,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullCertificate with error: Operation validation and request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2647,9 +3099,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke GetHostnameOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2690,14 +3142,14 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 					Expect(req.Header["X-Correlation-Id"][0]).To(Equal(fmt.Sprintf("%v", "testString")))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke DeleteHostnameOriginPullCertificate with error: Operation response processing error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2752,9 +3204,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteHostnameOriginPullCertificate successfully with retries`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2811,9 +3263,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteHostnameOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2840,9 +3292,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteHostnameOriginPullCertificate with error: Operation validation and request error`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2884,9 +3336,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 			It(`Invoke DeleteHostnameOriginPullCertificate successfully`, func() {
 				authenticatedOriginPullApiService, serviceErr := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -2916,9 +3368,9 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			crn := "testString"
 			zoneIdentifier := "testString"
 			authenticatedOriginPullApiService, _ := authenticatedoriginpullapiv1.NewAuthenticatedOriginPullApiV1(&authenticatedoriginpullapiv1.AuthenticatedOriginPullApiV1Options{
-				URL:            "http://authenticatedoriginpullapiv1modelgenerator.com",
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				URL:           "http://authenticatedoriginpullapiv1modelgenerator.com",
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			It(`Invoke NewDeleteHostnameOriginPullCertificateOptions successfully`, func() {
@@ -2990,6 +3442,24 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 				Expect(getZoneOriginPullSettingsOptionsModel.XCorrelationID).To(Equal(core.StringPtr("testString")))
 				Expect(getZoneOriginPullSettingsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
+			It(`Invoke NewListAllPerHostnameAuthenticatedOriginPullCertificatesOptions successfully`, func() {
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullCertificatesOptions model
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel := authenticatedOriginPullApiService.NewListAllPerHostnameAuthenticatedOriginPullCertificatesOptions()
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.SetXCorrelationID("testString")
+				listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel).ToNot(BeNil())
+				Expect(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.XCorrelationID).To(Equal(core.StringPtr("testString")))
+				Expect(listAllPerHostnameAuthenticatedOriginPullCertificatesOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewListAllPerHostnameAuthenticatedOriginPullSettingsOptions successfully`, func() {
+				// Construct an instance of the ListAllPerHostnameAuthenticatedOriginPullSettingsOptions model
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel := authenticatedOriginPullApiService.NewListAllPerHostnameAuthenticatedOriginPullSettingsOptions()
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.SetXCorrelationID("testString")
+				listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel).ToNot(BeNil())
+				Expect(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.XCorrelationID).To(Equal(core.StringPtr("testString")))
+				Expect(listAllPerHostnameAuthenticatedOriginPullSettingsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
 			It(`Invoke NewListZoneOriginPullCertificatesOptions successfully`, func() {
 				// Construct an instance of the ListZoneOriginPullCertificatesOptions model
 				listZoneOriginPullCertificatesOptionsModel := authenticatedOriginPullApiService.NewListZoneOriginPullCertificatesOptions()
@@ -3034,26 +3504,26 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			It(`Invoke NewUploadHostnameOriginPullCertificateOptions successfully`, func() {
 				// Construct an instance of the UploadHostnameOriginPullCertificateOptions model
 				uploadHostnameOriginPullCertificateOptionsModel := authenticatedOriginPullApiService.NewUploadHostnameOriginPullCertificateOptions()
-				uploadHostnameOriginPullCertificateOptionsModel.SetCertificate("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadHostnameOriginPullCertificateOptionsModel.SetPrivateKey("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadHostnameOriginPullCertificateOptionsModel.SetCertificate("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadHostnameOriginPullCertificateOptionsModel.SetPrivateKey("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadHostnameOriginPullCertificateOptionsModel.SetXCorrelationID("testString")
 				uploadHostnameOriginPullCertificateOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(uploadHostnameOriginPullCertificateOptionsModel).ToNot(BeNil())
-				Expect(uploadHostnameOriginPullCertificateOptionsModel.Certificate).To(Equal(core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")))
-				Expect(uploadHostnameOriginPullCertificateOptionsModel.PrivateKey).To(Equal(core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")))
+				Expect(uploadHostnameOriginPullCertificateOptionsModel.Certificate).To(Equal(core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")))
+				Expect(uploadHostnameOriginPullCertificateOptionsModel.PrivateKey).To(Equal(core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")))
 				Expect(uploadHostnameOriginPullCertificateOptionsModel.XCorrelationID).To(Equal(core.StringPtr("testString")))
 				Expect(uploadHostnameOriginPullCertificateOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewUploadZoneOriginPullCertificateOptions successfully`, func() {
 				// Construct an instance of the UploadZoneOriginPullCertificateOptions model
 				uploadZoneOriginPullCertificateOptionsModel := authenticatedOriginPullApiService.NewUploadZoneOriginPullCertificateOptions()
-				uploadZoneOriginPullCertificateOptionsModel.SetCertificate("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")
-				uploadZoneOriginPullCertificateOptionsModel.SetPrivateKey("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")
+				uploadZoneOriginPullCertificateOptionsModel.SetCertificate("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")
+				uploadZoneOriginPullCertificateOptionsModel.SetPrivateKey("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")
 				uploadZoneOriginPullCertificateOptionsModel.SetXCorrelationID("testString")
 				uploadZoneOriginPullCertificateOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(uploadZoneOriginPullCertificateOptionsModel).ToNot(BeNil())
-				Expect(uploadZoneOriginPullCertificateOptionsModel.Certificate).To(Equal(core.StringPtr("-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n")))
-				Expect(uploadZoneOriginPullCertificateOptionsModel.PrivateKey).To(Equal(core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\n......\n-----END RSA PRIVATE KEY-----\n")))
+				Expect(uploadZoneOriginPullCertificateOptionsModel.Certificate).To(Equal(core.StringPtr("-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n")))
+				Expect(uploadZoneOriginPullCertificateOptionsModel.PrivateKey).To(Equal(core.StringPtr("-----BEGIN RSA PRIVATE KEY-----\\n......\\n-----END RSA PRIVATE KEY-----\\n")))
 				Expect(uploadZoneOriginPullCertificateOptionsModel.XCorrelationID).To(Equal(core.StringPtr("testString")))
 				Expect(uploadZoneOriginPullCertificateOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
@@ -3067,9 +3537,31 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 			})
 		})
 	})
+	Describe(`Model unmarshaling tests`, func() {
+		It(`Invoke UnmarshalHostnameOriginPullSettings successfully`, func() {
+			// Construct an instance of the model.
+			model := new(authenticatedoriginpullapiv1.HostnameOriginPullSettings)
+			model.Hostname = core.StringPtr("app.example.com")
+			model.CertID = core.StringPtr("2458ce5a-0c35-4c7f-82c7-8e9487d3ff60")
+			model.Enabled = core.BoolPtr(true)
+
+			b, err := json.Marshal(model)
+			Expect(err).To(BeNil())
+
+			var raw map[string]json.RawMessage
+			err = json.Unmarshal(b, &raw)
+			Expect(err).To(BeNil())
+
+			var result *authenticatedoriginpullapiv1.HostnameOriginPullSettings
+			err = authenticatedoriginpullapiv1.UnmarshalHostnameOriginPullSettings(raw, &result)
+			Expect(err).To(BeNil())
+			Expect(result).ToNot(BeNil())
+			Expect(result).To(Equal(model))
+		})
+	})
 	Describe(`Utility function tests`, func() {
 		It(`Invoke CreateMockByteArray() successfully`, func() {
-			mockByteArray := CreateMockByteArray("This is a test")
+			mockByteArray := CreateMockByteArray("VGhpcyBpcyBhIHRlc3Qgb2YgdGhlIGVtZXJnZW5jeSBicm9hZGNhc3Qgc3lzdGVt")
 			Expect(mockByteArray).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockUUID() successfully`, func() {
@@ -3095,9 +3587,11 @@ var _ = Describe(`AuthenticatedOriginPullApiV1`, func() {
 // Utility functions used by the generated test code
 //
 
-func CreateMockByteArray(mockData string) *[]byte {
-	ba := make([]byte, 0)
-	ba = append(ba, mockData...)
+func CreateMockByteArray(encodedString string) *[]byte {
+	ba, err := base64.StdEncoding.DecodeString(encodedString)
+	if err != nil {
+		panic(err)
+	}
 	return &ba
 }
 
