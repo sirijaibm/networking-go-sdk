@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2023.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.69.0-370d6400-20230329-174648
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package botanalyticsv1 : Operations and models for the BotAnalyticsV1 service
@@ -27,7 +27,6 @@ import (
 	"fmt"
 	"net/http"
 	"reflect"
-	"strings"
 	"time"
 
 	"github.com/IBM/go-sdk-core/v5/core"
@@ -76,22 +75,26 @@ func NewBotAnalyticsV1UsingExternalConfig(options *BotAnalyticsV1Options) (botAn
 	if options.Authenticator == nil {
 		options.Authenticator, err = core.GetAuthenticatorFromEnvironment(options.ServiceName)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "env-auth-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	botAnalytics, err = NewBotAnalyticsV1(options)
+	err = core.RepurposeSDKProblem(err, "new-client-error")
 	if err != nil {
 		return
 	}
 
 	err = botAnalytics.Service.ConfigureService(options.ServiceName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "client-config-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = botAnalytics.Service.SetServiceURL(options.URL)
+		err = core.RepurposeSDKProblem(err, "url-set-error")
 	}
 	return
 }
@@ -105,24 +108,27 @@ func NewBotAnalyticsV1(options *BotAnalyticsV1Options) (service *BotAnalyticsV1,
 
 	err = core.ValidateStruct(options, "options")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "invalid-global-options", common.GetComponentInfo())
 		return
 	}
 
 	baseService, err := core.NewBaseService(serviceOptions)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "new-base-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = baseService.SetServiceURL(options.URL)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "set-url-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	service = &BotAnalyticsV1{
-		Service:        baseService,
-		Crn:            options.Crn,
+		Service: baseService,
+		Crn: options.Crn,
 		ZoneIdentifier: options.ZoneIdentifier,
 	}
 
@@ -131,7 +137,7 @@ func NewBotAnalyticsV1(options *BotAnalyticsV1Options) (service *BotAnalyticsV1,
 
 // GetServiceURLForRegion returns the service URL to be used for the specified region
 func GetServiceURLForRegion(region string) (string, error) {
-	return "", fmt.Errorf("service does not support regional URLs")
+	return "", core.SDKErrorf(nil, "service does not support regional URLs", "no-regional-support", common.GetComponentInfo())
 }
 
 // Clone makes a copy of "botAnalytics" suitable for processing requests.
@@ -146,7 +152,11 @@ func (botAnalytics *BotAnalyticsV1) Clone() *BotAnalyticsV1 {
 
 // SetServiceURL sets the service URL
 func (botAnalytics *BotAnalyticsV1) SetServiceURL(url string) error {
-	return botAnalytics.Service.SetServiceURL(url)
+	err := botAnalytics.Service.SetServiceURL(url)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-set-error", common.GetComponentInfo())
+	}
+	return err
 }
 
 // GetServiceURL returns the service URL
@@ -184,22 +194,26 @@ func (botAnalytics *BotAnalyticsV1) DisableRetries() {
 // Get Bot Analytics score source for a given zone. Use this to identify the most common detection engines used to score
 // your traffic.
 func (botAnalytics *BotAnalyticsV1) GetBotScore(getBotScoreOptions *GetBotScoreOptions) (result *BotScoreResp, response *core.DetailedResponse, err error) {
-	return botAnalytics.GetBotScoreWithContext(context.Background(), getBotScoreOptions)
+	result, response, err = botAnalytics.GetBotScoreWithContext(context.Background(), getBotScoreOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetBotScoreWithContext is an alternate form of the GetBotScore method which supports a Context parameter
 func (botAnalytics *BotAnalyticsV1) GetBotScoreWithContext(ctx context.Context, getBotScoreOptions *GetBotScoreOptions) (result *BotScoreResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getBotScoreOptions, "getBotScoreOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getBotScoreOptions, "getBotScoreOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *botAnalytics.Crn,
+		"crn": *botAnalytics.Crn,
 		"zone_identifier": *botAnalytics.ZoneIdentifier,
 	}
 
@@ -208,38 +222,40 @@ func (botAnalytics *BotAnalyticsV1) GetBotScoreWithContext(ctx context.Context, 
 	builder.EnableGzipCompression = botAnalytics.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(botAnalytics.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/bot_analytics/score_source`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getBotScoreOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("bot_analytics", "V1", "GetBotScore")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getBotScoreOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
-	sinceVal := strings.Split(fmt.Sprint(*getBotScoreOptions.Since), ".")
-	untilVal := strings.Split(fmt.Sprint(*getBotScoreOptions.Until), ".")
-
-	builder.AddQuery("since", sinceVal[0]+"Z")
-	builder.AddQuery("until", untilVal[0]+"Z")
+	builder.AddQuery("since", fmt.Sprint(*getBotScoreOptions.Since))
+	builder.AddQuery("until", fmt.Sprint(*getBotScoreOptions.Until))
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = botAnalytics.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_bot_score", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalBotScoreResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -251,22 +267,26 @@ func (botAnalytics *BotAnalyticsV1) GetBotScoreWithContext(ctx context.Context, 
 // GetBotTimeseries : Get Bot Analytics timeseries
 // Get Bot Analytics timeseries for a given zone.
 func (botAnalytics *BotAnalyticsV1) GetBotTimeseries(getBotTimeseriesOptions *GetBotTimeseriesOptions) (result *BotTimeseriesResp, response *core.DetailedResponse, err error) {
-	return botAnalytics.GetBotTimeseriesWithContext(context.Background(), getBotTimeseriesOptions)
+	result, response, err = botAnalytics.GetBotTimeseriesWithContext(context.Background(), getBotTimeseriesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetBotTimeseriesWithContext is an alternate form of the GetBotTimeseries method which supports a Context parameter
 func (botAnalytics *BotAnalyticsV1) GetBotTimeseriesWithContext(ctx context.Context, getBotTimeseriesOptions *GetBotTimeseriesOptions) (result *BotTimeseriesResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getBotTimeseriesOptions, "getBotTimeseriesOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getBotTimeseriesOptions, "getBotTimeseriesOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *botAnalytics.Crn,
+		"crn": *botAnalytics.Crn,
 		"zone_identifier": *botAnalytics.ZoneIdentifier,
 	}
 
@@ -275,38 +295,40 @@ func (botAnalytics *BotAnalyticsV1) GetBotTimeseriesWithContext(ctx context.Cont
 	builder.EnableGzipCompression = botAnalytics.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(botAnalytics.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/bot_analytics/timeseries`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getBotTimeseriesOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("bot_analytics", "V1", "GetBotTimeseries")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getBotTimeseriesOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
-	sinceVal := strings.Split(fmt.Sprint(*getBotTimeseriesOptions.Since), ".")
-	untilVal := strings.Split(fmt.Sprint(*getBotTimeseriesOptions.Until), ".")
-
-	builder.AddQuery("since", sinceVal[0]+"Z")
-	builder.AddQuery("until", untilVal[0]+"Z")
+	builder.AddQuery("since", fmt.Sprint(*getBotTimeseriesOptions.Since))
+	builder.AddQuery("until", fmt.Sprint(*getBotTimeseriesOptions.Until))
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = botAnalytics.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_bot_timeseries", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalBotTimeseriesResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -319,22 +341,26 @@ func (botAnalytics *BotAnalyticsV1) GetBotTimeseriesWithContext(ctx context.Cont
 // Get Bot Analytics top attributes for a given zone. Use this to view more detailed information on specific IP
 // addresses and other characteristics.
 func (botAnalytics *BotAnalyticsV1) GetBotTopns(getBotTopnsOptions *GetBotTopnsOptions) (result *BotTopnsResp, response *core.DetailedResponse, err error) {
-	return botAnalytics.GetBotTopnsWithContext(context.Background(), getBotTopnsOptions)
+	result, response, err = botAnalytics.GetBotTopnsWithContext(context.Background(), getBotTopnsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetBotTopnsWithContext is an alternate form of the GetBotTopns method which supports a Context parameter
 func (botAnalytics *BotAnalyticsV1) GetBotTopnsWithContext(ctx context.Context, getBotTopnsOptions *GetBotTopnsOptions) (result *BotTopnsResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getBotTopnsOptions, "getBotTopnsOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getBotTopnsOptions, "getBotTopnsOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *botAnalytics.Crn,
+		"crn": *botAnalytics.Crn,
 		"zone_identifier": *botAnalytics.ZoneIdentifier,
 	}
 
@@ -343,44 +369,49 @@ func (botAnalytics *BotAnalyticsV1) GetBotTopnsWithContext(ctx context.Context, 
 	builder.EnableGzipCompression = botAnalytics.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(botAnalytics.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/bot_analytics/top_ns`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getBotTopnsOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("bot_analytics", "V1", "GetBotTopns")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getBotTopnsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
-	sinceVal := strings.Split(fmt.Sprint(*getBotTopnsOptions.Since), ".")
-	untilVal := strings.Split(fmt.Sprint(*getBotTopnsOptions.Until), ".")
-
-	builder.AddQuery("since", sinceVal[0]+"Z")
-	builder.AddQuery("until", untilVal[0]+"Z")
+	builder.AddQuery("since", fmt.Sprint(*getBotTopnsOptions.Since))
+	builder.AddQuery("until", fmt.Sprint(*getBotTopnsOptions.Until))
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = botAnalytics.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_bot_topns", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalBotTopnsResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
 	}
 
 	return
+}
+func getServiceComponentInfo() *core.ProblemComponent {
+	return core.NewProblemComponent(DefaultServiceName, "1.0.1")
 }
 
 // BotScoreRespResultItem : BotScoreRespResultItem struct
@@ -393,6 +424,7 @@ func UnmarshalBotScoreRespResultItem(m map[string]json.RawMessage, result interf
 	obj := new(BotScoreRespResultItem)
 	err = core.UnmarshalModel(m, "botScore", &obj.BotScore, UnmarshalBotScoreRespResultItemBotScoreItem)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "botScore-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -413,14 +445,17 @@ func UnmarshalBotScoreRespResultItemBotScoreItem(m map[string]json.RawMessage, r
 	obj := new(BotScoreRespResultItemBotScoreItem)
 	err = core.UnmarshalModel(m, "avg", &obj.Avg, UnmarshalBotScoreRespResultItemBotScoreItemAvg)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "avg-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "count", &obj.Count)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "count-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "dimensions", &obj.Dimensions, UnmarshalBotScoreRespResultItemBotScoreItemDimensions)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "dimensions-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -437,6 +472,7 @@ func UnmarshalBotScoreRespResultItemBotScoreItemAvg(m map[string]json.RawMessage
 	obj := new(BotScoreRespResultItemBotScoreItemAvg)
 	err = core.UnmarshalPrimitive(m, "sampleInterval", &obj.SampleInterval)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "sampleInterval-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -453,6 +489,7 @@ func UnmarshalBotScoreRespResultItemBotScoreItemDimensions(m map[string]json.Raw
 	obj := new(BotScoreRespResultItemBotScoreItemDimensions)
 	err = core.UnmarshalPrimitive(m, "botScoreSrcName", &obj.BotScoreSrcName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "botScoreSrcName-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -469,6 +506,7 @@ func UnmarshalBotTimeseriesRespResultItem(m map[string]json.RawMessage, result i
 	obj := new(BotTimeseriesRespResultItem)
 	err = core.UnmarshalPrimitive(m, "botScore", &obj.BotScore)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "botScore-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -483,7 +521,7 @@ type GetBotScoreOptions struct {
 	// UTC datetime for end of query.
 	Until *strfmt.DateTime `json:"until" validate:"required"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -521,7 +559,7 @@ type GetBotTimeseriesOptions struct {
 	// UTC datetime for end of query.
 	Until *strfmt.DateTime `json:"until" validate:"required"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -559,7 +597,7 @@ type GetBotTopnsOptions struct {
 	// UTC datetime for end of query.
 	Until *strfmt.DateTime `json:"until" validate:"required"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -609,18 +647,22 @@ func UnmarshalBotScoreResp(m map[string]json.RawMessage, result interface{}) (er
 	obj := new(BotScoreResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalBotScoreRespResultItem)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -639,7 +681,7 @@ type BotTimeseriesResp struct {
 	Messages [][]string `json:"messages" validate:"required"`
 
 	// Container for response information.
-	Result []map[string]interface{} `json:"result" validate:"required"`
+	Result []BotTimeseriesRespResultItem `json:"result" validate:"required"`
 }
 
 // UnmarshalBotTimeseriesResp unmarshals an instance of BotTimeseriesResp from the specified map of raw messages.
@@ -647,18 +689,22 @@ func UnmarshalBotTimeseriesResp(m map[string]json.RawMessage, result interface{}
 	obj := new(BotTimeseriesResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalPrimitive(m, "result", &obj.Result)
+	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalBotTimeseriesRespResultItem)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -685,18 +731,22 @@ func UnmarshalBotTopnsResp(m map[string]json.RawMessage, result interface{}) (er
 	obj := new(BotTopnsResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "result", &obj.Result)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
