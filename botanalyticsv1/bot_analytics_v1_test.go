@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2023.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,7 @@ package botanalyticsv1_test
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"fmt"
 	"io"
 	"net/http"
@@ -40,8 +41,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 		zoneIdentifier := "testString"
 		It(`Instantiate service client`, func() {
 			botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(botAnalyticsService).ToNot(BeNil())
@@ -49,8 +50,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid URL`, func() {
 			botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(botAnalyticsService).To(BeNil())
@@ -58,8 +59,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid Auth`, func() {
 			botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-				URL:            "https://botanalyticsv1/api",
-				Crn:            core.StringPtr(crn),
+				URL: "https://botanalyticsv1/api",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				Authenticator: &core.BasicAuthenticator{
 					Username: "",
@@ -81,14 +82,14 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"BOT_ANALYTICS_URL":       "https://botanalyticsv1/api",
+				"BOT_ANALYTICS_URL": "https://botanalyticsv1/api",
 				"BOT_ANALYTICS_AUTH_TYPE": "noauth",
 			}
 
 			It(`Create service client using external config successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1UsingExternalConfig(&botanalyticsv1.BotAnalyticsV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(botAnalyticsService).ToNot(BeNil())
@@ -104,8 +105,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			It(`Create service client using external config and set url from constructor successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1UsingExternalConfig(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            "https://testService/api",
-					Crn:            core.StringPtr(crn),
+					URL: "https://testService/api",
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(botAnalyticsService).ToNot(BeNil())
@@ -122,7 +123,7 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			It(`Create service client using external config and set url programatically successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1UsingExternalConfig(&botanalyticsv1.BotAnalyticsV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				err := botAnalyticsService.SetServiceURL("https://testService/api")
@@ -142,13 +143,13 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"BOT_ANALYTICS_URL":       "https://botanalyticsv1/api",
+				"BOT_ANALYTICS_URL": "https://botanalyticsv1/api",
 				"BOT_ANALYTICS_AUTH_TYPE": "someOtherAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1UsingExternalConfig(&botanalyticsv1.BotAnalyticsV1Options{
-				Crn:            core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -161,13 +162,13 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"BOT_ANALYTICS_AUTH_TYPE": "NOAuth",
+				"BOT_ANALYTICS_AUTH_TYPE":   "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1UsingExternalConfig(&botanalyticsv1.BotAnalyticsV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -209,9 +210,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotScore with error: Operation response processing error`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -219,8 +220,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotScoreOptions model
 				getBotScoreOptionsModel := new(botanalyticsv1.GetBotScoreOptions)
-				getBotScoreOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotScoreOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotScoreOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotScoreOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotScoreOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := botAnalyticsService.GetBotScore(getBotScoreOptionsModel)
@@ -266,9 +267,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotScore successfully with retries`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -277,8 +278,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotScoreOptions model
 				getBotScoreOptionsModel := new(botanalyticsv1.GetBotScoreOptions)
-				getBotScoreOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotScoreOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotScoreOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotScoreOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotScoreOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -325,9 +326,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotScore successfully`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -341,8 +342,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotScoreOptions model
 				getBotScoreOptionsModel := new(botanalyticsv1.GetBotScoreOptions)
-				getBotScoreOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotScoreOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotScoreOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotScoreOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotScoreOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -354,9 +355,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotScore with error: Operation validation and request error`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -364,8 +365,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotScoreOptions model
 				getBotScoreOptionsModel := new(botanalyticsv1.GetBotScoreOptions)
-				getBotScoreOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotScoreOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotScoreOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotScoreOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotScoreOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := botAnalyticsService.SetServiceURL("")
@@ -398,9 +399,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotScore successfully`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -408,8 +409,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotScoreOptions model
 				getBotScoreOptionsModel := new(botanalyticsv1.GetBotScoreOptions)
-				getBotScoreOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotScoreOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotScoreOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotScoreOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotScoreOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -446,9 +447,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTimeseries with error: Operation response processing error`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -456,8 +457,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTimeseriesOptions model
 				getBotTimeseriesOptionsModel := new(botanalyticsv1.GetBotTimeseriesOptions)
-				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTimeseriesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := botAnalyticsService.GetBotTimeseries(getBotTimeseriesOptionsModel)
@@ -503,9 +504,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTimeseries successfully with retries`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -514,8 +515,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTimeseriesOptions model
 				getBotTimeseriesOptionsModel := new(botanalyticsv1.GetBotTimeseriesOptions)
-				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTimeseriesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -562,9 +563,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTimeseries successfully`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -578,8 +579,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTimeseriesOptions model
 				getBotTimeseriesOptionsModel := new(botanalyticsv1.GetBotTimeseriesOptions)
-				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTimeseriesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -591,9 +592,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTimeseries with error: Operation validation and request error`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -601,8 +602,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTimeseriesOptions model
 				getBotTimeseriesOptionsModel := new(botanalyticsv1.GetBotTimeseriesOptions)
-				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTimeseriesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := botAnalyticsService.SetServiceURL("")
@@ -635,9 +636,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTimeseries successfully`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -645,8 +646,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTimeseriesOptions model
 				getBotTimeseriesOptionsModel := new(botanalyticsv1.GetBotTimeseriesOptions)
-				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTimeseriesOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTimeseriesOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTimeseriesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -683,9 +684,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTopns with error: Operation response processing error`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -693,8 +694,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTopnsOptions model
 				getBotTopnsOptionsModel := new(botanalyticsv1.GetBotTopnsOptions)
-				getBotTopnsOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTopnsOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTopnsOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTopnsOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTopnsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := botAnalyticsService.GetBotTopns(getBotTopnsOptionsModel)
@@ -740,9 +741,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTopns successfully with retries`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -751,8 +752,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTopnsOptions model
 				getBotTopnsOptionsModel := new(botanalyticsv1.GetBotTopnsOptions)
-				getBotTopnsOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTopnsOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTopnsOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTopnsOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTopnsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -799,9 +800,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTopns successfully`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -815,8 +816,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTopnsOptions model
 				getBotTopnsOptionsModel := new(botanalyticsv1.GetBotTopnsOptions)
-				getBotTopnsOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTopnsOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTopnsOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTopnsOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTopnsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -828,9 +829,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTopns with error: Operation validation and request error`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -838,8 +839,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTopnsOptions model
 				getBotTopnsOptionsModel := new(botanalyticsv1.GetBotTopnsOptions)
-				getBotTopnsOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTopnsOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTopnsOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTopnsOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTopnsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := botAnalyticsService.SetServiceURL("")
@@ -872,9 +873,9 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			})
 			It(`Invoke GetBotTopns successfully`, func() {
 				botAnalyticsService, serviceErr := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -882,8 +883,8 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 
 				// Construct an instance of the GetBotTopnsOptions model
 				getBotTopnsOptionsModel := new(botanalyticsv1.GetBotTopnsOptions)
-				getBotTopnsOptionsModel.Since = CreateMockDateTime("2021-06-10T00:00:00Z")
-				getBotTopnsOptionsModel.Until = CreateMockDateTime("2021-06-11T00:00:00Z")
+				getBotTopnsOptionsModel.Since = CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				getBotTopnsOptionsModel.Until = CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTopnsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -904,55 +905,55 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 			crn := "testString"
 			zoneIdentifier := "testString"
 			botAnalyticsService, _ := botanalyticsv1.NewBotAnalyticsV1(&botanalyticsv1.BotAnalyticsV1Options{
-				URL:            "http://botanalyticsv1modelgenerator.com",
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				URL:           "http://botanalyticsv1modelgenerator.com",
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			It(`Invoke NewGetBotScoreOptions successfully`, func() {
 				// Construct an instance of the GetBotScoreOptions model
-				since := CreateMockDateTime("2021-06-10T00:00:00Z")
-				until := CreateMockDateTime("2021-06-11T00:00:00Z")
+				since := CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				until := CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotScoreOptionsModel := botAnalyticsService.NewGetBotScoreOptions(since, until)
-				getBotScoreOptionsModel.SetSince(CreateMockDateTime("2021-06-10T00:00:00Z"))
-				getBotScoreOptionsModel.SetUntil(CreateMockDateTime("2021-06-11T00:00:00Z"))
+				getBotScoreOptionsModel.SetSince(CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}"))
+				getBotScoreOptionsModel.SetUntil(CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}"))
 				getBotScoreOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(getBotScoreOptionsModel).ToNot(BeNil())
-				Expect(getBotScoreOptionsModel.Since).To(Equal(CreateMockDateTime("2021-06-10T00:00:00Z")))
-				Expect(getBotScoreOptionsModel.Until).To(Equal(CreateMockDateTime("2021-06-11T00:00:00Z")))
+				Expect(getBotScoreOptionsModel.Since).To(Equal(CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")))
+				Expect(getBotScoreOptionsModel.Until).To(Equal(CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")))
 				Expect(getBotScoreOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewGetBotTimeseriesOptions successfully`, func() {
 				// Construct an instance of the GetBotTimeseriesOptions model
-				since := CreateMockDateTime("2021-06-10T00:00:00Z")
-				until := CreateMockDateTime("2021-06-11T00:00:00Z")
+				since := CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				until := CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTimeseriesOptionsModel := botAnalyticsService.NewGetBotTimeseriesOptions(since, until)
-				getBotTimeseriesOptionsModel.SetSince(CreateMockDateTime("2021-06-10T00:00:00Z"))
-				getBotTimeseriesOptionsModel.SetUntil(CreateMockDateTime("2021-06-11T00:00:00Z"))
+				getBotTimeseriesOptionsModel.SetSince(CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}"))
+				getBotTimeseriesOptionsModel.SetUntil(CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}"))
 				getBotTimeseriesOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(getBotTimeseriesOptionsModel).ToNot(BeNil())
-				Expect(getBotTimeseriesOptionsModel.Since).To(Equal(CreateMockDateTime("2021-06-10T00:00:00Z")))
-				Expect(getBotTimeseriesOptionsModel.Until).To(Equal(CreateMockDateTime("2021-06-11T00:00:00Z")))
+				Expect(getBotTimeseriesOptionsModel.Since).To(Equal(CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")))
+				Expect(getBotTimeseriesOptionsModel.Until).To(Equal(CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")))
 				Expect(getBotTimeseriesOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewGetBotTopnsOptions successfully`, func() {
 				// Construct an instance of the GetBotTopnsOptions model
-				since := CreateMockDateTime("2021-06-10T00:00:00Z")
-				until := CreateMockDateTime("2021-06-11T00:00:00Z")
+				since := CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")
+				until := CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")
 				getBotTopnsOptionsModel := botAnalyticsService.NewGetBotTopnsOptions(since, until)
-				getBotTopnsOptionsModel.SetSince(CreateMockDateTime("2021-06-10T00:00:00Z"))
-				getBotTopnsOptionsModel.SetUntil(CreateMockDateTime("2021-06-11T00:00:00Z"))
+				getBotTopnsOptionsModel.SetSince(CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}"))
+				getBotTopnsOptionsModel.SetUntil(CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}"))
 				getBotTopnsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(getBotTopnsOptionsModel).ToNot(BeNil())
-				Expect(getBotTopnsOptionsModel.Since).To(Equal(CreateMockDateTime("2021-06-10T00:00:00Z")))
-				Expect(getBotTopnsOptionsModel.Until).To(Equal(CreateMockDateTime("2021-06-11T00:00:00Z")))
+				Expect(getBotTopnsOptionsModel.Since).To(Equal(CreateMockDateTime("{"value":"2021-06-10T00:00:00Z","summmary":"Example of since parameter"}")))
+				Expect(getBotTopnsOptionsModel.Until).To(Equal(CreateMockDateTime("{"value":"2021-06-11T00:00:00Z","summmary":"Example of until parameter"}")))
 				Expect(getBotTopnsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 		})
 	})
 	Describe(`Utility function tests`, func() {
 		It(`Invoke CreateMockByteArray() successfully`, func() {
-			mockByteArray := CreateMockByteArray("This is a test")
+			mockByteArray := CreateMockByteArray("VGhpcyBpcyBhIHRlc3Qgb2YgdGhlIGVtZXJnZW5jeSBicm9hZGNhc3Qgc3lzdGVt")
 			Expect(mockByteArray).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockUUID() successfully`, func() {
@@ -978,9 +979,11 @@ var _ = Describe(`BotAnalyticsV1`, func() {
 // Utility functions used by the generated test code
 //
 
-func CreateMockByteArray(mockData string) *[]byte {
-	ba := make([]byte, 0)
-	ba = append(ba, mockData...)
+func CreateMockByteArray(encodedString string) *[]byte {
+	ba, err := base64.StdEncoding.DecodeString(encodedString)
+	if err != nil {
+		panic(err)
+	}
 	return &ba
 }
 
