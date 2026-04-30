@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2020.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.20.0-debb9f29-20201203-202043
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package custompagesv1 : Operations and models for the CustomPagesV1 service
@@ -24,7 +24,6 @@ package custompagesv1
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"reflect"
 	"time"
@@ -36,7 +35,7 @@ import (
 
 // CustomPagesV1 : Custom Pages
 //
-// Version: 1.0.0
+// API Version: 1.0.0
 type CustomPagesV1 struct {
 	Service *core.BaseService
 
@@ -75,22 +74,26 @@ func NewCustomPagesV1UsingExternalConfig(options *CustomPagesV1Options) (customP
 	if options.Authenticator == nil {
 		options.Authenticator, err = core.GetAuthenticatorFromEnvironment(options.ServiceName)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "env-auth-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	customPages, err = NewCustomPagesV1(options)
+	err = core.RepurposeSDKProblem(err, "new-client-error")
 	if err != nil {
 		return
 	}
 
 	err = customPages.Service.ConfigureService(options.ServiceName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "client-config-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = customPages.Service.SetServiceURL(options.URL)
+		err = core.RepurposeSDKProblem(err, "url-set-error")
 	}
 	return
 }
@@ -104,24 +107,27 @@ func NewCustomPagesV1(options *CustomPagesV1Options) (service *CustomPagesV1, er
 
 	err = core.ValidateStruct(options, "options")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "invalid-global-options", common.GetComponentInfo())
 		return
 	}
 
 	baseService, err := core.NewBaseService(serviceOptions)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "new-base-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = baseService.SetServiceURL(options.URL)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "set-url-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	service = &CustomPagesV1{
-		Service:        baseService,
-		Crn:            options.Crn,
+		Service: baseService,
+		Crn: options.Crn,
 		ZoneIdentifier: options.ZoneIdentifier,
 	}
 
@@ -130,7 +136,7 @@ func NewCustomPagesV1(options *CustomPagesV1Options) (service *CustomPagesV1, er
 
 // GetServiceURLForRegion returns the service URL to be used for the specified region
 func GetServiceURLForRegion(region string) (string, error) {
-	return "", fmt.Errorf("service does not support regional URLs")
+	return "", core.SDKErrorf(nil, "service does not support regional URLs", "no-regional-support", common.GetComponentInfo())
 }
 
 // Clone makes a copy of "customPages" suitable for processing requests.
@@ -145,7 +151,11 @@ func (customPages *CustomPagesV1) Clone() *CustomPagesV1 {
 
 // SetServiceURL sets the service URL
 func (customPages *CustomPagesV1) SetServiceURL(url string) error {
-	return customPages.Service.SetServiceURL(url)
+	err := customPages.Service.SetServiceURL(url)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-set-error", common.GetComponentInfo())
+	}
+	return err
 }
 
 // GetServiceURL returns the service URL
@@ -182,13 +192,16 @@ func (customPages *CustomPagesV1) DisableRetries() {
 // ListInstanceCustomPages : List all custom pages for a given instance
 // List all custom pages for a given instance.
 func (customPages *CustomPagesV1) ListInstanceCustomPages(listInstanceCustomPagesOptions *ListInstanceCustomPagesOptions) (result *ListCustomPagesResp, response *core.DetailedResponse, err error) {
-	return customPages.ListInstanceCustomPagesWithContext(context.Background(), listInstanceCustomPagesOptions)
+	result, response, err = customPages.ListInstanceCustomPagesWithContext(context.Background(), listInstanceCustomPagesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ListInstanceCustomPagesWithContext is an alternate form of the ListInstanceCustomPages method which supports a Context parameter
 func (customPages *CustomPagesV1) ListInstanceCustomPagesWithContext(ctx context.Context, listInstanceCustomPagesOptions *ListInstanceCustomPagesOptions) (result *ListCustomPagesResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(listInstanceCustomPagesOptions, "listInstanceCustomPagesOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
@@ -201,34 +214,41 @@ func (customPages *CustomPagesV1) ListInstanceCustomPagesWithContext(ctx context
 	builder.EnableGzipCompression = customPages.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(customPages.Service.Options.URL, `/v1/{crn}/custom_pages`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range listInstanceCustomPagesOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("custom_pages", "V1", "ListInstanceCustomPages")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range listInstanceCustomPagesOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = customPages.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "list_instance_custom_pages", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListCustomPagesResp)
-	if err != nil {
-		return
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListCustomPagesResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
 	}
-	response.Result = result
 
 	return
 }
@@ -236,22 +256,26 @@ func (customPages *CustomPagesV1) ListInstanceCustomPagesWithContext(ctx context
 // GetInstanceCustomPage : Get a custom page for a given instance
 // Get a specific custom page for a given instance.
 func (customPages *CustomPagesV1) GetInstanceCustomPage(getInstanceCustomPageOptions *GetInstanceCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
-	return customPages.GetInstanceCustomPageWithContext(context.Background(), getInstanceCustomPageOptions)
+	result, response, err = customPages.GetInstanceCustomPageWithContext(context.Background(), getInstanceCustomPageOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetInstanceCustomPageWithContext is an alternate form of the GetInstanceCustomPage method which supports a Context parameter
 func (customPages *CustomPagesV1) GetInstanceCustomPageWithContext(ctx context.Context, getInstanceCustomPageOptions *GetInstanceCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getInstanceCustomPageOptions, "getInstanceCustomPageOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getInstanceCustomPageOptions, "getInstanceCustomPageOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *customPages.Crn,
+		"crn": *customPages.Crn,
 		"page_identifier": *getInstanceCustomPageOptions.PageIdentifier,
 	}
 
@@ -260,34 +284,41 @@ func (customPages *CustomPagesV1) GetInstanceCustomPageWithContext(ctx context.C
 	builder.EnableGzipCompression = customPages.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(customPages.Service.Options.URL, `/v1/{crn}/custom_pages/{page_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getInstanceCustomPageOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("custom_pages", "V1", "GetInstanceCustomPage")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getInstanceCustomPageOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = customPages.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_instance_custom_page", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
-	if err != nil {
-		return
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
 	}
-	response.Result = result
 
 	return
 }
@@ -295,22 +326,26 @@ func (customPages *CustomPagesV1) GetInstanceCustomPageWithContext(ctx context.C
 // UpdateInstanceCustomPage : Update a custom page for a given instance
 // Update a specific custom page for a given instance.
 func (customPages *CustomPagesV1) UpdateInstanceCustomPage(updateInstanceCustomPageOptions *UpdateInstanceCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
-	return customPages.UpdateInstanceCustomPageWithContext(context.Background(), updateInstanceCustomPageOptions)
+	result, response, err = customPages.UpdateInstanceCustomPageWithContext(context.Background(), updateInstanceCustomPageOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UpdateInstanceCustomPageWithContext is an alternate form of the UpdateInstanceCustomPage method which supports a Context parameter
 func (customPages *CustomPagesV1) UpdateInstanceCustomPageWithContext(ctx context.Context, updateInstanceCustomPageOptions *UpdateInstanceCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(updateInstanceCustomPageOptions, "updateInstanceCustomPageOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(updateInstanceCustomPageOptions, "updateInstanceCustomPageOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *customPages.Crn,
+		"crn": *customPages.Crn,
 		"page_identifier": *updateInstanceCustomPageOptions.PageIdentifier,
 	}
 
@@ -319,15 +354,16 @@ func (customPages *CustomPagesV1) UpdateInstanceCustomPageWithContext(ctx contex
 	builder.EnableGzipCompression = customPages.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(customPages.Service.Options.URL, `/v1/{crn}/custom_pages/{page_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range updateInstanceCustomPageOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("custom_pages", "V1", "UpdateInstanceCustomPage")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateInstanceCustomPageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -342,24 +378,31 @@ func (customPages *CustomPagesV1) UpdateInstanceCustomPageWithContext(ctx contex
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = customPages.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "update_instance_custom_page", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
-	if err != nil {
-		return
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
 	}
-	response.Result = result
 
 	return
 }
@@ -367,18 +410,21 @@ func (customPages *CustomPagesV1) UpdateInstanceCustomPageWithContext(ctx contex
 // ListZoneCustomPages : List all custom pages for a given zone
 // List all custom pages for a given zone.
 func (customPages *CustomPagesV1) ListZoneCustomPages(listZoneCustomPagesOptions *ListZoneCustomPagesOptions) (result *ListCustomPagesResp, response *core.DetailedResponse, err error) {
-	return customPages.ListZoneCustomPagesWithContext(context.Background(), listZoneCustomPagesOptions)
+	result, response, err = customPages.ListZoneCustomPagesWithContext(context.Background(), listZoneCustomPagesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ListZoneCustomPagesWithContext is an alternate form of the ListZoneCustomPages method which supports a Context parameter
 func (customPages *CustomPagesV1) ListZoneCustomPagesWithContext(ctx context.Context, listZoneCustomPagesOptions *ListZoneCustomPagesOptions) (result *ListCustomPagesResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(listZoneCustomPagesOptions, "listZoneCustomPagesOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *customPages.Crn,
+		"crn": *customPages.Crn,
 		"zone_identifier": *customPages.ZoneIdentifier,
 	}
 
@@ -387,34 +433,41 @@ func (customPages *CustomPagesV1) ListZoneCustomPagesWithContext(ctx context.Con
 	builder.EnableGzipCompression = customPages.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(customPages.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/custom_pages`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range listZoneCustomPagesOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("custom_pages", "V1", "ListZoneCustomPages")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range listZoneCustomPagesOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = customPages.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "list_zone_custom_pages", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListCustomPagesResp)
-	if err != nil {
-		return
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListCustomPagesResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
 	}
-	response.Result = result
 
 	return
 }
@@ -422,22 +475,26 @@ func (customPages *CustomPagesV1) ListZoneCustomPagesWithContext(ctx context.Con
 // GetZoneCustomPage : Get a custom page for a given zone
 // Get a specific custom page for a given zone.
 func (customPages *CustomPagesV1) GetZoneCustomPage(getZoneCustomPageOptions *GetZoneCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
-	return customPages.GetZoneCustomPageWithContext(context.Background(), getZoneCustomPageOptions)
+	result, response, err = customPages.GetZoneCustomPageWithContext(context.Background(), getZoneCustomPageOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetZoneCustomPageWithContext is an alternate form of the GetZoneCustomPage method which supports a Context parameter
 func (customPages *CustomPagesV1) GetZoneCustomPageWithContext(ctx context.Context, getZoneCustomPageOptions *GetZoneCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getZoneCustomPageOptions, "getZoneCustomPageOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getZoneCustomPageOptions, "getZoneCustomPageOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *customPages.Crn,
+		"crn": *customPages.Crn,
 		"zone_identifier": *customPages.ZoneIdentifier,
 		"page_identifier": *getZoneCustomPageOptions.PageIdentifier,
 	}
@@ -447,34 +504,41 @@ func (customPages *CustomPagesV1) GetZoneCustomPageWithContext(ctx context.Conte
 	builder.EnableGzipCompression = customPages.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(customPages.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/custom_pages/{page_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getZoneCustomPageOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("custom_pages", "V1", "GetZoneCustomPage")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getZoneCustomPageOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = customPages.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_zone_custom_page", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
-	if err != nil {
-		return
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
 	}
-	response.Result = result
 
 	return
 }
@@ -482,22 +546,26 @@ func (customPages *CustomPagesV1) GetZoneCustomPageWithContext(ctx context.Conte
 // UpdateZoneCustomPage : Update a custom page for a given zone
 // Update a specific custom page for a given zone.
 func (customPages *CustomPagesV1) UpdateZoneCustomPage(updateZoneCustomPageOptions *UpdateZoneCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
-	return customPages.UpdateZoneCustomPageWithContext(context.Background(), updateZoneCustomPageOptions)
+	result, response, err = customPages.UpdateZoneCustomPageWithContext(context.Background(), updateZoneCustomPageOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UpdateZoneCustomPageWithContext is an alternate form of the UpdateZoneCustomPage method which supports a Context parameter
 func (customPages *CustomPagesV1) UpdateZoneCustomPageWithContext(ctx context.Context, updateZoneCustomPageOptions *UpdateZoneCustomPageOptions) (result *CustomPageSpecificResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(updateZoneCustomPageOptions, "updateZoneCustomPageOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(updateZoneCustomPageOptions, "updateZoneCustomPageOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *customPages.Crn,
+		"crn": *customPages.Crn,
 		"zone_identifier": *customPages.ZoneIdentifier,
 		"page_identifier": *updateZoneCustomPageOptions.PageIdentifier,
 	}
@@ -507,15 +575,16 @@ func (customPages *CustomPagesV1) UpdateZoneCustomPageWithContext(ctx context.Co
 	builder.EnableGzipCompression = customPages.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(customPages.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/custom_pages/{page_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range updateZoneCustomPageOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("custom_pages", "V1", "UpdateZoneCustomPage")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateZoneCustomPageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -530,26 +599,36 @@ func (customPages *CustomPagesV1) UpdateZoneCustomPageWithContext(ctx context.Co
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = customPages.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "update_zone_custom_page", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
-	if err != nil {
-		return
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalCustomPageSpecificResp)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
 	}
-	response.Result = result
 
 	return
+}
+func getServiceComponentInfo() *core.ProblemComponent {
+	return core.NewProblemComponent(DefaultServiceName, "1.0.0")
 }
 
 // GetInstanceCustomPageOptions : The GetInstanceCustomPage options.
@@ -557,21 +636,21 @@ type GetInstanceCustomPageOptions struct {
 	// Custom page identifier.
 	PageIdentifier *string `json:"page_identifier" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
 // Constants associated with the GetInstanceCustomPageOptions.PageIdentifier property.
 // Custom page identifier.
 const (
-	GetInstanceCustomPageOptions_PageIdentifier_AlwaysOnline     = "always_online"
-	GetInstanceCustomPageOptions_PageIdentifier_BasicChallenge   = "basic_challenge"
+	GetInstanceCustomPageOptions_PageIdentifier_AlwaysOnline = "always_online"
+	GetInstanceCustomPageOptions_PageIdentifier_BasicChallenge = "basic_challenge"
 	GetInstanceCustomPageOptions_PageIdentifier_CountryChallenge = "country_challenge"
-	GetInstanceCustomPageOptions_PageIdentifier_IpBlock          = "ip_block"
-	GetInstanceCustomPageOptions_PageIdentifier_RatelimitBlock   = "ratelimit_block"
-	GetInstanceCustomPageOptions_PageIdentifier_UnderAttack      = "under_attack"
-	GetInstanceCustomPageOptions_PageIdentifier_WafBlock         = "waf_block"
-	GetInstanceCustomPageOptions_PageIdentifier_WafChallenge     = "waf_challenge"
+	GetInstanceCustomPageOptions_PageIdentifier_IpBlock = "ip_block"
+	GetInstanceCustomPageOptions_PageIdentifier_RatelimitBlock = "ratelimit_block"
+	GetInstanceCustomPageOptions_PageIdentifier_UnderAttack = "under_attack"
+	GetInstanceCustomPageOptions_PageIdentifier_WafBlock = "waf_block"
+	GetInstanceCustomPageOptions_PageIdentifier_WafChallenge = "waf_challenge"
 )
 
 // NewGetInstanceCustomPageOptions : Instantiate GetInstanceCustomPageOptions
@@ -582,9 +661,9 @@ func (*CustomPagesV1) NewGetInstanceCustomPageOptions(pageIdentifier string) *Ge
 }
 
 // SetPageIdentifier : Allow user to set PageIdentifier
-func (options *GetInstanceCustomPageOptions) SetPageIdentifier(pageIdentifier string) *GetInstanceCustomPageOptions {
-	options.PageIdentifier = core.StringPtr(pageIdentifier)
-	return options
+func (_options *GetInstanceCustomPageOptions) SetPageIdentifier(pageIdentifier string) *GetInstanceCustomPageOptions {
+	_options.PageIdentifier = core.StringPtr(pageIdentifier)
+	return _options
 }
 
 // SetHeaders : Allow user to set Headers
@@ -598,21 +677,21 @@ type GetZoneCustomPageOptions struct {
 	// Custom page identifier.
 	PageIdentifier *string `json:"page_identifier" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
 // Constants associated with the GetZoneCustomPageOptions.PageIdentifier property.
 // Custom page identifier.
 const (
-	GetZoneCustomPageOptions_PageIdentifier_AlwaysOnline     = "always_online"
-	GetZoneCustomPageOptions_PageIdentifier_BasicChallenge   = "basic_challenge"
+	GetZoneCustomPageOptions_PageIdentifier_AlwaysOnline = "always_online"
+	GetZoneCustomPageOptions_PageIdentifier_BasicChallenge = "basic_challenge"
 	GetZoneCustomPageOptions_PageIdentifier_CountryChallenge = "country_challenge"
-	GetZoneCustomPageOptions_PageIdentifier_IpBlock          = "ip_block"
-	GetZoneCustomPageOptions_PageIdentifier_RatelimitBlock   = "ratelimit_block"
-	GetZoneCustomPageOptions_PageIdentifier_UnderAttack      = "under_attack"
-	GetZoneCustomPageOptions_PageIdentifier_WafBlock         = "waf_block"
-	GetZoneCustomPageOptions_PageIdentifier_WafChallenge     = "waf_challenge"
+	GetZoneCustomPageOptions_PageIdentifier_IpBlock = "ip_block"
+	GetZoneCustomPageOptions_PageIdentifier_RatelimitBlock = "ratelimit_block"
+	GetZoneCustomPageOptions_PageIdentifier_UnderAttack = "under_attack"
+	GetZoneCustomPageOptions_PageIdentifier_WafBlock = "waf_block"
+	GetZoneCustomPageOptions_PageIdentifier_WafChallenge = "waf_challenge"
 )
 
 // NewGetZoneCustomPageOptions : Instantiate GetZoneCustomPageOptions
@@ -623,9 +702,9 @@ func (*CustomPagesV1) NewGetZoneCustomPageOptions(pageIdentifier string) *GetZon
 }
 
 // SetPageIdentifier : Allow user to set PageIdentifier
-func (options *GetZoneCustomPageOptions) SetPageIdentifier(pageIdentifier string) *GetZoneCustomPageOptions {
-	options.PageIdentifier = core.StringPtr(pageIdentifier)
-	return options
+func (_options *GetZoneCustomPageOptions) SetPageIdentifier(pageIdentifier string) *GetZoneCustomPageOptions {
+	_options.PageIdentifier = core.StringPtr(pageIdentifier)
+	return _options
 }
 
 // SetHeaders : Allow user to set Headers
@@ -657,22 +736,27 @@ func UnmarshalListCustomPagesRespResultInfo(m map[string]json.RawMessage, result
 	obj := new(ListCustomPagesRespResultInfo)
 	err = core.UnmarshalPrimitive(m, "page", &obj.Page)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "page-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "per_page", &obj.PerPage)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "per_page-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "total_pages", &obj.TotalPages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "total_pages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "count", &obj.Count)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "count-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "total_count", &obj.TotalCount)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "total_count-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -682,7 +766,7 @@ func UnmarshalListCustomPagesRespResultInfo(m map[string]json.RawMessage, result
 // ListInstanceCustomPagesOptions : The ListInstanceCustomPages options.
 type ListInstanceCustomPagesOptions struct {
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -700,7 +784,7 @@ func (options *ListInstanceCustomPagesOptions) SetHeaders(param map[string]strin
 // ListZoneCustomPagesOptions : The ListZoneCustomPages options.
 type ListZoneCustomPagesOptions struct {
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -726,28 +810,28 @@ type UpdateInstanceCustomPageOptions struct {
 	// The Custom Page state.
 	State *string `json:"state,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
 // Constants associated with the UpdateInstanceCustomPageOptions.PageIdentifier property.
 // Custom page identifier.
 const (
-	UpdateInstanceCustomPageOptions_PageIdentifier_AlwaysOnline     = "always_online"
-	UpdateInstanceCustomPageOptions_PageIdentifier_BasicChallenge   = "basic_challenge"
+	UpdateInstanceCustomPageOptions_PageIdentifier_AlwaysOnline = "always_online"
+	UpdateInstanceCustomPageOptions_PageIdentifier_BasicChallenge = "basic_challenge"
 	UpdateInstanceCustomPageOptions_PageIdentifier_CountryChallenge = "country_challenge"
-	UpdateInstanceCustomPageOptions_PageIdentifier_IpBlock          = "ip_block"
-	UpdateInstanceCustomPageOptions_PageIdentifier_RatelimitBlock   = "ratelimit_block"
-	UpdateInstanceCustomPageOptions_PageIdentifier_UnderAttack      = "under_attack"
-	UpdateInstanceCustomPageOptions_PageIdentifier_WafBlock         = "waf_block"
-	UpdateInstanceCustomPageOptions_PageIdentifier_WafChallenge     = "waf_challenge"
+	UpdateInstanceCustomPageOptions_PageIdentifier_IpBlock = "ip_block"
+	UpdateInstanceCustomPageOptions_PageIdentifier_RatelimitBlock = "ratelimit_block"
+	UpdateInstanceCustomPageOptions_PageIdentifier_UnderAttack = "under_attack"
+	UpdateInstanceCustomPageOptions_PageIdentifier_WafBlock = "waf_block"
+	UpdateInstanceCustomPageOptions_PageIdentifier_WafChallenge = "waf_challenge"
 )
 
 // Constants associated with the UpdateInstanceCustomPageOptions.State property.
 // The Custom Page state.
 const (
 	UpdateInstanceCustomPageOptions_State_Customized = "customized"
-	UpdateInstanceCustomPageOptions_State_Default    = "default"
+	UpdateInstanceCustomPageOptions_State_Default = "default"
 )
 
 // NewUpdateInstanceCustomPageOptions : Instantiate UpdateInstanceCustomPageOptions
@@ -758,21 +842,21 @@ func (*CustomPagesV1) NewUpdateInstanceCustomPageOptions(pageIdentifier string) 
 }
 
 // SetPageIdentifier : Allow user to set PageIdentifier
-func (options *UpdateInstanceCustomPageOptions) SetPageIdentifier(pageIdentifier string) *UpdateInstanceCustomPageOptions {
-	options.PageIdentifier = core.StringPtr(pageIdentifier)
-	return options
+func (_options *UpdateInstanceCustomPageOptions) SetPageIdentifier(pageIdentifier string) *UpdateInstanceCustomPageOptions {
+	_options.PageIdentifier = core.StringPtr(pageIdentifier)
+	return _options
 }
 
 // SetURL : Allow user to set URL
-func (options *UpdateInstanceCustomPageOptions) SetURL(url string) *UpdateInstanceCustomPageOptions {
-	options.URL = core.StringPtr(url)
-	return options
+func (_options *UpdateInstanceCustomPageOptions) SetURL(url string) *UpdateInstanceCustomPageOptions {
+	_options.URL = core.StringPtr(url)
+	return _options
 }
 
 // SetState : Allow user to set State
-func (options *UpdateInstanceCustomPageOptions) SetState(state string) *UpdateInstanceCustomPageOptions {
-	options.State = core.StringPtr(state)
-	return options
+func (_options *UpdateInstanceCustomPageOptions) SetState(state string) *UpdateInstanceCustomPageOptions {
+	_options.State = core.StringPtr(state)
+	return _options
 }
 
 // SetHeaders : Allow user to set Headers
@@ -792,28 +876,28 @@ type UpdateZoneCustomPageOptions struct {
 	// The Custom Page state.
 	State *string `json:"state,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
 // Constants associated with the UpdateZoneCustomPageOptions.PageIdentifier property.
 // Custom page identifier.
 const (
-	UpdateZoneCustomPageOptions_PageIdentifier_AlwaysOnline     = "always_online"
-	UpdateZoneCustomPageOptions_PageIdentifier_BasicChallenge   = "basic_challenge"
+	UpdateZoneCustomPageOptions_PageIdentifier_AlwaysOnline = "always_online"
+	UpdateZoneCustomPageOptions_PageIdentifier_BasicChallenge = "basic_challenge"
 	UpdateZoneCustomPageOptions_PageIdentifier_CountryChallenge = "country_challenge"
-	UpdateZoneCustomPageOptions_PageIdentifier_IpBlock          = "ip_block"
-	UpdateZoneCustomPageOptions_PageIdentifier_RatelimitBlock   = "ratelimit_block"
-	UpdateZoneCustomPageOptions_PageIdentifier_UnderAttack      = "under_attack"
-	UpdateZoneCustomPageOptions_PageIdentifier_WafBlock         = "waf_block"
-	UpdateZoneCustomPageOptions_PageIdentifier_WafChallenge     = "waf_challenge"
+	UpdateZoneCustomPageOptions_PageIdentifier_IpBlock = "ip_block"
+	UpdateZoneCustomPageOptions_PageIdentifier_RatelimitBlock = "ratelimit_block"
+	UpdateZoneCustomPageOptions_PageIdentifier_UnderAttack = "under_attack"
+	UpdateZoneCustomPageOptions_PageIdentifier_WafBlock = "waf_block"
+	UpdateZoneCustomPageOptions_PageIdentifier_WafChallenge = "waf_challenge"
 )
 
 // Constants associated with the UpdateZoneCustomPageOptions.State property.
 // The Custom Page state.
 const (
 	UpdateZoneCustomPageOptions_State_Customized = "customized"
-	UpdateZoneCustomPageOptions_State_Default    = "default"
+	UpdateZoneCustomPageOptions_State_Default = "default"
 )
 
 // NewUpdateZoneCustomPageOptions : Instantiate UpdateZoneCustomPageOptions
@@ -824,21 +908,21 @@ func (*CustomPagesV1) NewUpdateZoneCustomPageOptions(pageIdentifier string) *Upd
 }
 
 // SetPageIdentifier : Allow user to set PageIdentifier
-func (options *UpdateZoneCustomPageOptions) SetPageIdentifier(pageIdentifier string) *UpdateZoneCustomPageOptions {
-	options.PageIdentifier = core.StringPtr(pageIdentifier)
-	return options
+func (_options *UpdateZoneCustomPageOptions) SetPageIdentifier(pageIdentifier string) *UpdateZoneCustomPageOptions {
+	_options.PageIdentifier = core.StringPtr(pageIdentifier)
+	return _options
 }
 
 // SetURL : Allow user to set URL
-func (options *UpdateZoneCustomPageOptions) SetURL(url string) *UpdateZoneCustomPageOptions {
-	options.URL = core.StringPtr(url)
-	return options
+func (_options *UpdateZoneCustomPageOptions) SetURL(url string) *UpdateZoneCustomPageOptions {
+	_options.URL = core.StringPtr(url)
+	return _options
 }
 
 // SetState : Allow user to set State
-func (options *UpdateZoneCustomPageOptions) SetState(state string) *UpdateZoneCustomPageOptions {
-	options.State = core.StringPtr(state)
-	return options
+func (_options *UpdateZoneCustomPageOptions) SetState(state string) *UpdateZoneCustomPageOptions {
+	_options.State = core.StringPtr(state)
+	return _options
 }
 
 // SetHeaders : Allow user to set Headers
@@ -877,30 +961,30 @@ type CustomPageObject struct {
 // Constants associated with the CustomPageObject.ID property.
 // Custom page identifier.
 const (
-	CustomPageObject_ID_AlwaysOnline     = "always_online"
-	CustomPageObject_ID_BasicChallenge   = "basic_challenge"
+	CustomPageObject_ID_AlwaysOnline = "always_online"
+	CustomPageObject_ID_BasicChallenge = "basic_challenge"
 	CustomPageObject_ID_CountryChallenge = "country_challenge"
-	CustomPageObject_ID_IpBlock          = "ip_block"
-	CustomPageObject_ID_RatelimitBlock   = "ratelimit_block"
-	CustomPageObject_ID_UnderAttack      = "under_attack"
-	CustomPageObject_ID_WafBlock         = "waf_block"
-	CustomPageObject_ID_WafChallenge     = "waf_challenge"
+	CustomPageObject_ID_IpBlock = "ip_block"
+	CustomPageObject_ID_RatelimitBlock = "ratelimit_block"
+	CustomPageObject_ID_UnderAttack = "under_attack"
+	CustomPageObject_ID_WafBlock = "waf_block"
+	CustomPageObject_ID_WafChallenge = "waf_challenge"
 )
 
 // Constants associated with the CustomPageObject.RequiredTokens property.
 const (
-	CustomPageObject_RequiredTokens_AlwaysOnlineNoCopyBox   = "::ALWAYS_ONLINE_NO_COPY_BOX::"
-	CustomPageObject_RequiredTokens_CaptchaBox              = "::CAPTCHA_BOX::"
+	CustomPageObject_RequiredTokens_AlwaysOnlineNoCopyBox = "::ALWAYS_ONLINE_NO_COPY_BOX::"
+	CustomPageObject_RequiredTokens_CaptchaBox = "::CAPTCHA_BOX::"
 	CustomPageObject_RequiredTokens_CloudflareError1000sBox = "::CLOUDFLARE_ERROR_1000S_BOX::"
-	CustomPageObject_RequiredTokens_CloudflareError500sBox  = "::CLOUDFLARE_ERROR_500S_BOX::"
-	CustomPageObject_RequiredTokens_ImUnderAttackBox        = "::IM_UNDER_ATTACK_BOX::"
+	CustomPageObject_RequiredTokens_CloudflareError500sBox = "::CLOUDFLARE_ERROR_500S_BOX::"
+	CustomPageObject_RequiredTokens_ImUnderAttackBox = "::IM_UNDER_ATTACK_BOX::"
 )
 
 // Constants associated with the CustomPageObject.State property.
 // The Custom Page state.
 const (
 	CustomPageObject_State_Customized = "customized"
-	CustomPageObject_State_Default    = "default"
+	CustomPageObject_State_Default = "default"
 )
 
 // UnmarshalCustomPageObject unmarshals an instance of CustomPageObject from the specified map of raw messages.
@@ -908,34 +992,42 @@ func UnmarshalCustomPageObject(m map[string]json.RawMessage, result interface{})
 	obj := new(CustomPageObject)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "description", &obj.Description)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "description-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "required_tokens", &obj.RequiredTokens)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "required_tokens-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "preview_target", &obj.PreviewTarget)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "preview_target-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_on", &obj.CreatedOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_on-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "modified_on", &obj.ModifiedOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "modified_on-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "url", &obj.URL)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "state", &obj.State)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "state-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -962,18 +1054,22 @@ func UnmarshalCustomPageSpecificResp(m map[string]json.RawMessage, result interf
 	obj := new(CustomPageSpecificResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCustomPageObject)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1003,22 +1099,27 @@ func UnmarshalListCustomPagesResp(m map[string]json.RawMessage, result interface
 	obj := new(ListCustomPagesResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalCustomPageObject)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result_info", &obj.ResultInfo, UnmarshalListCustomPagesRespResultInfo)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result_info-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))

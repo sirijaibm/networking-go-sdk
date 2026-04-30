@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2020.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,7 @@ package custompagesv1_test
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"fmt"
 	"io"
 	"net/http"
@@ -40,8 +41,8 @@ var _ = Describe(`CustomPagesV1`, func() {
 		zoneIdentifier := "testString"
 		It(`Instantiate service client`, func() {
 			customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(customPagesService).ToNot(BeNil())
@@ -49,8 +50,8 @@ var _ = Describe(`CustomPagesV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid URL`, func() {
 			customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(customPagesService).To(BeNil())
@@ -58,8 +59,8 @@ var _ = Describe(`CustomPagesV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid Auth`, func() {
 			customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-				URL:            "https://custompagesv1/api",
-				Crn:            core.StringPtr(crn),
+				URL: "https://custompagesv1/api",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				Authenticator: &core.BasicAuthenticator{
 					Username: "",
@@ -81,14 +82,14 @@ var _ = Describe(`CustomPagesV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"CUSTOM_PAGES_URL":       "https://custompagesv1/api",
+				"CUSTOM_PAGES_URL": "https://custompagesv1/api",
 				"CUSTOM_PAGES_AUTH_TYPE": "noauth",
 			}
 
 			It(`Create service client using external config successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1UsingExternalConfig(&custompagesv1.CustomPagesV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(customPagesService).ToNot(BeNil())
@@ -104,8 +105,8 @@ var _ = Describe(`CustomPagesV1`, func() {
 			It(`Create service client using external config and set url from constructor successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1UsingExternalConfig(&custompagesv1.CustomPagesV1Options{
-					URL:            "https://testService/api",
-					Crn:            core.StringPtr(crn),
+					URL: "https://testService/api",
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(customPagesService).ToNot(BeNil())
@@ -122,7 +123,7 @@ var _ = Describe(`CustomPagesV1`, func() {
 			It(`Create service client using external config and set url programatically successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1UsingExternalConfig(&custompagesv1.CustomPagesV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				err := customPagesService.SetServiceURL("https://testService/api")
@@ -142,13 +143,13 @@ var _ = Describe(`CustomPagesV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"CUSTOM_PAGES_URL":       "https://custompagesv1/api",
+				"CUSTOM_PAGES_URL": "https://custompagesv1/api",
 				"CUSTOM_PAGES_AUTH_TYPE": "someOtherAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			customPagesService, serviceErr := custompagesv1.NewCustomPagesV1UsingExternalConfig(&custompagesv1.CustomPagesV1Options{
-				Crn:            core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -161,13 +162,13 @@ var _ = Describe(`CustomPagesV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"CUSTOM_PAGES_AUTH_TYPE": "NOAuth",
+				"CUSTOM_PAGES_AUTH_TYPE":   "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			customPagesService, serviceErr := custompagesv1.NewCustomPagesV1UsingExternalConfig(&custompagesv1.CustomPagesV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -192,7 +193,7 @@ var _ = Describe(`CustomPagesV1`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		listInstanceCustomPagesPath := "/v1/testString/custom_pages"
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
 			BeforeEach(func() {
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
@@ -202,14 +203,14 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke ListInstanceCustomPages with error: Operation response processing error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -236,15 +237,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 			})
 		})
 	})
-
 	Describe(`ListInstanceCustomPages(listInstanceCustomPagesOptions *ListInstanceCustomPagesOptions)`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		listInstanceCustomPagesPath := "/v1/testString/custom_pages"
-		var serverSleepTime time.Duration
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with timeout`, func() {
 			BeforeEach(func() {
-				serverSleepTime = 0
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
 
@@ -253,24 +251,78 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 
 					// Sleep a short time to support a timeout test
-					time.Sleep(serverSleepTime)
+					time.Sleep(100 * time.Millisecond)
 
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": [{"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-01-01T12:00:00", "modified_on": "2019-01-01T12:00:00", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}], "result_info": {"page": 1, "per_page": 20, "total_pages": 1, "count": 10, "total_count": 10}}`)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": [{"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}], "result_info": {"page": 1, "per_page": 20, "total_pages": 1, "count": 10, "total_count": 10}}`)
 				}))
 			})
-			It(`Invoke ListInstanceCustomPages successfully`, func() {
+			It(`Invoke ListInstanceCustomPages successfully with retries`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(customPagesService).ToNot(BeNil())
 				customPagesService.EnableRetries(0, 0)
+
+				// Construct an instance of the ListInstanceCustomPagesOptions model
+				listInstanceCustomPagesOptionsModel := new(custompagesv1.ListInstanceCustomPagesOptions)
+				listInstanceCustomPagesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := customPagesService.ListInstanceCustomPagesWithContext(ctx, listInstanceCustomPagesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				customPagesService.DisableRetries()
+				result, response, operationErr := customPagesService.ListInstanceCustomPages(listInstanceCustomPagesOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = customPagesService.ListInstanceCustomPagesWithContext(ctx, listInstanceCustomPagesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listInstanceCustomPagesPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": [{"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}], "result_info": {"page": 1, "per_page": 20, "total_pages": 1, "count": 10, "total_count": 10}}`)
+				}))
+			})
+			It(`Invoke ListInstanceCustomPages successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
 
 				// Invoke operation with nil options model (negative test)
 				result, response, operationErr := customPagesService.ListInstanceCustomPages(nil)
@@ -288,36 +340,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 				Expect(response).ToNot(BeNil())
 				Expect(result).ToNot(BeNil())
 
-				// Invoke operation with a Context to test a timeout error
-				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.ListInstanceCustomPagesWithContext(ctx, listInstanceCustomPagesOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
-
-				// Disable retries and test again
-				customPagesService.DisableRetries()
-				result, response, operationErr = customPagesService.ListInstanceCustomPages(listInstanceCustomPagesOptionsModel)
-				Expect(operationErr).To(BeNil())
-				Expect(response).ToNot(BeNil())
-				Expect(result).ToNot(BeNil())
-
-				// Re-test the timeout error with retries disabled
-				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc2()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.ListInstanceCustomPagesWithContext(ctx, listInstanceCustomPagesOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
 			})
 			It(`Invoke ListInstanceCustomPages with error: Operation request error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -339,12 +367,47 @@ var _ = Describe(`CustomPagesV1`, func() {
 				testServer.Close()
 			})
 		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke ListInstanceCustomPages successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
+
+				// Construct an instance of the ListInstanceCustomPagesOptions model
+				listInstanceCustomPagesOptionsModel := new(custompagesv1.ListInstanceCustomPagesOptions)
+				listInstanceCustomPagesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := customPagesService.ListInstanceCustomPages(listInstanceCustomPagesOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
 	})
 	Describe(`GetInstanceCustomPage(getInstanceCustomPageOptions *GetInstanceCustomPageOptions) - Operation response error`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		getInstanceCustomPagePath := "/v1/testString/custom_pages/basic_challenge"
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
 			BeforeEach(func() {
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
@@ -354,14 +417,14 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke GetInstanceCustomPage with error: Operation response processing error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -389,15 +452,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 			})
 		})
 	})
-
 	Describe(`GetInstanceCustomPage(getInstanceCustomPageOptions *GetInstanceCustomPageOptions)`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		getInstanceCustomPagePath := "/v1/testString/custom_pages/basic_challenge"
-		var serverSleepTime time.Duration
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with timeout`, func() {
 			BeforeEach(func() {
-				serverSleepTime = 0
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
 
@@ -406,24 +466,79 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 
 					// Sleep a short time to support a timeout test
-					time.Sleep(serverSleepTime)
+					time.Sleep(100 * time.Millisecond)
 
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-01-01T12:00:00", "modified_on": "2019-01-01T12:00:00", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
 				}))
 			})
-			It(`Invoke GetInstanceCustomPage successfully`, func() {
+			It(`Invoke GetInstanceCustomPage successfully with retries`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(customPagesService).ToNot(BeNil())
 				customPagesService.EnableRetries(0, 0)
+
+				// Construct an instance of the GetInstanceCustomPageOptions model
+				getInstanceCustomPageOptionsModel := new(custompagesv1.GetInstanceCustomPageOptions)
+				getInstanceCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				getInstanceCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := customPagesService.GetInstanceCustomPageWithContext(ctx, getInstanceCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				customPagesService.DisableRetries()
+				result, response, operationErr := customPagesService.GetInstanceCustomPage(getInstanceCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = customPagesService.GetInstanceCustomPageWithContext(ctx, getInstanceCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getInstanceCustomPagePath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+				}))
+			})
+			It(`Invoke GetInstanceCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
 
 				// Invoke operation with nil options model (negative test)
 				result, response, operationErr := customPagesService.GetInstanceCustomPage(nil)
@@ -442,36 +557,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 				Expect(response).ToNot(BeNil())
 				Expect(result).ToNot(BeNil())
 
-				// Invoke operation with a Context to test a timeout error
-				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.GetInstanceCustomPageWithContext(ctx, getInstanceCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
-
-				// Disable retries and test again
-				customPagesService.DisableRetries()
-				result, response, operationErr = customPagesService.GetInstanceCustomPage(getInstanceCustomPageOptionsModel)
-				Expect(operationErr).To(BeNil())
-				Expect(response).ToNot(BeNil())
-				Expect(result).ToNot(BeNil())
-
-				// Re-test the timeout error with retries disabled
-				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc2()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.GetInstanceCustomPageWithContext(ctx, getInstanceCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
 			})
 			It(`Invoke GetInstanceCustomPage with error: Operation validation and request error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -501,12 +592,48 @@ var _ = Describe(`CustomPagesV1`, func() {
 				testServer.Close()
 			})
 		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke GetInstanceCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
+
+				// Construct an instance of the GetInstanceCustomPageOptions model
+				getInstanceCustomPageOptionsModel := new(custompagesv1.GetInstanceCustomPageOptions)
+				getInstanceCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				getInstanceCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := customPagesService.GetInstanceCustomPage(getInstanceCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
 	})
 	Describe(`UpdateInstanceCustomPage(updateInstanceCustomPageOptions *UpdateInstanceCustomPageOptions) - Operation response error`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		updateInstanceCustomPagePath := "/v1/testString/custom_pages/basic_challenge"
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
 			BeforeEach(func() {
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
@@ -516,14 +643,14 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("PUT"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke UpdateInstanceCustomPage with error: Operation response processing error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -553,15 +680,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 			})
 		})
 	})
-
 	Describe(`UpdateInstanceCustomPage(updateInstanceCustomPageOptions *UpdateInstanceCustomPageOptions)`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		updateInstanceCustomPagePath := "/v1/testString/custom_pages/basic_challenge"
-		var serverSleepTime time.Duration
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with timeout`, func() {
 			BeforeEach(func() {
-				serverSleepTime = 0
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
 
@@ -586,24 +710,97 @@ var _ = Describe(`CustomPagesV1`, func() {
 					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
 
 					// Sleep a short time to support a timeout test
-					time.Sleep(serverSleepTime)
+					time.Sleep(100 * time.Millisecond)
 
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-01-01T12:00:00", "modified_on": "2019-01-01T12:00:00", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
 				}))
 			})
-			It(`Invoke UpdateInstanceCustomPage successfully`, func() {
+			It(`Invoke UpdateInstanceCustomPage successfully with retries`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(customPagesService).ToNot(BeNil())
 				customPagesService.EnableRetries(0, 0)
+
+				// Construct an instance of the UpdateInstanceCustomPageOptions model
+				updateInstanceCustomPageOptionsModel := new(custompagesv1.UpdateInstanceCustomPageOptions)
+				updateInstanceCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				updateInstanceCustomPageOptionsModel.URL = core.StringPtr("https://www.example.com/basic_challenge_error.html")
+				updateInstanceCustomPageOptionsModel.State = core.StringPtr("customized")
+				updateInstanceCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := customPagesService.UpdateInstanceCustomPageWithContext(ctx, updateInstanceCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				customPagesService.DisableRetries()
+				result, response, operationErr := customPagesService.UpdateInstanceCustomPage(updateInstanceCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = customPagesService.UpdateInstanceCustomPageWithContext(ctx, updateInstanceCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateInstanceCustomPagePath))
+					Expect(req.Method).To(Equal("PUT"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+				}))
+			})
+			It(`Invoke UpdateInstanceCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
 
 				// Invoke operation with nil options model (negative test)
 				result, response, operationErr := customPagesService.UpdateInstanceCustomPage(nil)
@@ -624,36 +821,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 				Expect(response).ToNot(BeNil())
 				Expect(result).ToNot(BeNil())
 
-				// Invoke operation with a Context to test a timeout error
-				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.UpdateInstanceCustomPageWithContext(ctx, updateInstanceCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
-
-				// Disable retries and test again
-				customPagesService.DisableRetries()
-				result, response, operationErr = customPagesService.UpdateInstanceCustomPage(updateInstanceCustomPageOptionsModel)
-				Expect(operationErr).To(BeNil())
-				Expect(response).ToNot(BeNil())
-				Expect(result).ToNot(BeNil())
-
-				// Re-test the timeout error with retries disabled
-				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc2()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.UpdateInstanceCustomPageWithContext(ctx, updateInstanceCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
 			})
 			It(`Invoke UpdateInstanceCustomPage with error: Operation validation and request error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -685,12 +858,50 @@ var _ = Describe(`CustomPagesV1`, func() {
 				testServer.Close()
 			})
 		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke UpdateInstanceCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateInstanceCustomPageOptions model
+				updateInstanceCustomPageOptionsModel := new(custompagesv1.UpdateInstanceCustomPageOptions)
+				updateInstanceCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				updateInstanceCustomPageOptionsModel.URL = core.StringPtr("https://www.example.com/basic_challenge_error.html")
+				updateInstanceCustomPageOptionsModel.State = core.StringPtr("customized")
+				updateInstanceCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := customPagesService.UpdateInstanceCustomPage(updateInstanceCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
 	})
 	Describe(`ListZoneCustomPages(listZoneCustomPagesOptions *ListZoneCustomPagesOptions) - Operation response error`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		listZoneCustomPagesPath := "/v1/testString/zones/testString/custom_pages"
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
 			BeforeEach(func() {
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
@@ -700,14 +911,14 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke ListZoneCustomPages with error: Operation response processing error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -734,15 +945,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 			})
 		})
 	})
-
 	Describe(`ListZoneCustomPages(listZoneCustomPagesOptions *ListZoneCustomPagesOptions)`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		listZoneCustomPagesPath := "/v1/testString/zones/testString/custom_pages"
-		var serverSleepTime time.Duration
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with timeout`, func() {
 			BeforeEach(func() {
-				serverSleepTime = 0
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
 
@@ -751,24 +959,78 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 
 					// Sleep a short time to support a timeout test
-					time.Sleep(serverSleepTime)
+					time.Sleep(100 * time.Millisecond)
 
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": [{"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-01-01T12:00:00", "modified_on": "2019-01-01T12:00:00", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}], "result_info": {"page": 1, "per_page": 20, "total_pages": 1, "count": 10, "total_count": 10}}`)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": [{"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}], "result_info": {"page": 1, "per_page": 20, "total_pages": 1, "count": 10, "total_count": 10}}`)
 				}))
 			})
-			It(`Invoke ListZoneCustomPages successfully`, func() {
+			It(`Invoke ListZoneCustomPages successfully with retries`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(customPagesService).ToNot(BeNil())
 				customPagesService.EnableRetries(0, 0)
+
+				// Construct an instance of the ListZoneCustomPagesOptions model
+				listZoneCustomPagesOptionsModel := new(custompagesv1.ListZoneCustomPagesOptions)
+				listZoneCustomPagesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := customPagesService.ListZoneCustomPagesWithContext(ctx, listZoneCustomPagesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				customPagesService.DisableRetries()
+				result, response, operationErr := customPagesService.ListZoneCustomPages(listZoneCustomPagesOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = customPagesService.ListZoneCustomPagesWithContext(ctx, listZoneCustomPagesOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listZoneCustomPagesPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": [{"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}], "result_info": {"page": 1, "per_page": 20, "total_pages": 1, "count": 10, "total_count": 10}}`)
+				}))
+			})
+			It(`Invoke ListZoneCustomPages successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
 
 				// Invoke operation with nil options model (negative test)
 				result, response, operationErr := customPagesService.ListZoneCustomPages(nil)
@@ -786,36 +1048,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 				Expect(response).ToNot(BeNil())
 				Expect(result).ToNot(BeNil())
 
-				// Invoke operation with a Context to test a timeout error
-				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.ListZoneCustomPagesWithContext(ctx, listZoneCustomPagesOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
-
-				// Disable retries and test again
-				customPagesService.DisableRetries()
-				result, response, operationErr = customPagesService.ListZoneCustomPages(listZoneCustomPagesOptionsModel)
-				Expect(operationErr).To(BeNil())
-				Expect(response).ToNot(BeNil())
-				Expect(result).ToNot(BeNil())
-
-				// Re-test the timeout error with retries disabled
-				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc2()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.ListZoneCustomPagesWithContext(ctx, listZoneCustomPagesOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
 			})
 			It(`Invoke ListZoneCustomPages with error: Operation request error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -837,12 +1075,47 @@ var _ = Describe(`CustomPagesV1`, func() {
 				testServer.Close()
 			})
 		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke ListZoneCustomPages successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
+
+				// Construct an instance of the ListZoneCustomPagesOptions model
+				listZoneCustomPagesOptionsModel := new(custompagesv1.ListZoneCustomPagesOptions)
+				listZoneCustomPagesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := customPagesService.ListZoneCustomPages(listZoneCustomPagesOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
 	})
 	Describe(`GetZoneCustomPage(getZoneCustomPageOptions *GetZoneCustomPageOptions) - Operation response error`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		getZoneCustomPagePath := "/v1/testString/zones/testString/custom_pages/basic_challenge"
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
 			BeforeEach(func() {
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
@@ -852,14 +1125,14 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke GetZoneCustomPage with error: Operation response processing error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -887,15 +1160,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 			})
 		})
 	})
-
 	Describe(`GetZoneCustomPage(getZoneCustomPageOptions *GetZoneCustomPageOptions)`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		getZoneCustomPagePath := "/v1/testString/zones/testString/custom_pages/basic_challenge"
-		var serverSleepTime time.Duration
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with timeout`, func() {
 			BeforeEach(func() {
-				serverSleepTime = 0
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
 
@@ -904,24 +1174,79 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 
 					// Sleep a short time to support a timeout test
-					time.Sleep(serverSleepTime)
+					time.Sleep(100 * time.Millisecond)
 
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-01-01T12:00:00", "modified_on": "2019-01-01T12:00:00", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
 				}))
 			})
-			It(`Invoke GetZoneCustomPage successfully`, func() {
+			It(`Invoke GetZoneCustomPage successfully with retries`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(customPagesService).ToNot(BeNil())
 				customPagesService.EnableRetries(0, 0)
+
+				// Construct an instance of the GetZoneCustomPageOptions model
+				getZoneCustomPageOptionsModel := new(custompagesv1.GetZoneCustomPageOptions)
+				getZoneCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				getZoneCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := customPagesService.GetZoneCustomPageWithContext(ctx, getZoneCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				customPagesService.DisableRetries()
+				result, response, operationErr := customPagesService.GetZoneCustomPage(getZoneCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = customPagesService.GetZoneCustomPageWithContext(ctx, getZoneCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getZoneCustomPagePath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+				}))
+			})
+			It(`Invoke GetZoneCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
 
 				// Invoke operation with nil options model (negative test)
 				result, response, operationErr := customPagesService.GetZoneCustomPage(nil)
@@ -940,36 +1265,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 				Expect(response).ToNot(BeNil())
 				Expect(result).ToNot(BeNil())
 
-				// Invoke operation with a Context to test a timeout error
-				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.GetZoneCustomPageWithContext(ctx, getZoneCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
-
-				// Disable retries and test again
-				customPagesService.DisableRetries()
-				result, response, operationErr = customPagesService.GetZoneCustomPage(getZoneCustomPageOptionsModel)
-				Expect(operationErr).To(BeNil())
-				Expect(response).ToNot(BeNil())
-				Expect(result).ToNot(BeNil())
-
-				// Re-test the timeout error with retries disabled
-				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc2()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.GetZoneCustomPageWithContext(ctx, getZoneCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
 			})
 			It(`Invoke GetZoneCustomPage with error: Operation validation and request error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -999,12 +1300,48 @@ var _ = Describe(`CustomPagesV1`, func() {
 				testServer.Close()
 			})
 		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke GetZoneCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
+
+				// Construct an instance of the GetZoneCustomPageOptions model
+				getZoneCustomPageOptionsModel := new(custompagesv1.GetZoneCustomPageOptions)
+				getZoneCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				getZoneCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := customPagesService.GetZoneCustomPage(getZoneCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
 	})
 	Describe(`UpdateZoneCustomPage(updateZoneCustomPageOptions *UpdateZoneCustomPageOptions) - Operation response error`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		updateZoneCustomPagePath := "/v1/testString/zones/testString/custom_pages/basic_challenge"
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
 			BeforeEach(func() {
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
@@ -1014,14 +1351,14 @@ var _ = Describe(`CustomPagesV1`, func() {
 					Expect(req.Method).To(Equal("PUT"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, `} this is not valid json {`)
+					fmt.Fprint(res, `} this is not valid json {`)
 				}))
 			})
 			It(`Invoke UpdateZoneCustomPage with error: Operation response processing error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1051,15 +1388,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 			})
 		})
 	})
-
 	Describe(`UpdateZoneCustomPage(updateZoneCustomPageOptions *UpdateZoneCustomPageOptions)`, func() {
 		crn := "testString"
 		zoneIdentifier := "testString"
 		updateZoneCustomPagePath := "/v1/testString/zones/testString/custom_pages/basic_challenge"
-		var serverSleepTime time.Duration
-		Context(`Using mock server endpoint`, func() {
+		Context(`Using mock server endpoint with timeout`, func() {
 			BeforeEach(func() {
-				serverSleepTime = 0
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
 
@@ -1084,24 +1418,97 @@ var _ = Describe(`CustomPagesV1`, func() {
 					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
 
 					// Sleep a short time to support a timeout test
-					time.Sleep(serverSleepTime)
+					time.Sleep(100 * time.Millisecond)
 
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-01-01T12:00:00", "modified_on": "2019-01-01T12:00:00", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
 				}))
 			})
-			It(`Invoke UpdateZoneCustomPage successfully`, func() {
+			It(`Invoke UpdateZoneCustomPage successfully with retries`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(customPagesService).ToNot(BeNil())
 				customPagesService.EnableRetries(0, 0)
+
+				// Construct an instance of the UpdateZoneCustomPageOptions model
+				updateZoneCustomPageOptionsModel := new(custompagesv1.UpdateZoneCustomPageOptions)
+				updateZoneCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				updateZoneCustomPageOptionsModel.URL = core.StringPtr("https://www.example.com/basic_challenge_error.html")
+				updateZoneCustomPageOptionsModel.State = core.StringPtr("customized")
+				updateZoneCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := customPagesService.UpdateZoneCustomPageWithContext(ctx, updateZoneCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				customPagesService.DisableRetries()
+				result, response, operationErr := customPagesService.UpdateZoneCustomPage(updateZoneCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = customPagesService.UpdateZoneCustomPageWithContext(ctx, updateZoneCustomPageOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateZoneCustomPagePath))
+					Expect(req.Method).To(Equal("PUT"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"success": true, "errors": [["Errors"]], "messages": [["Messages"]], "result": {"id": "basic_challenge", "description": "Basic Challenge", "required_tokens": ["::CAPTCHA_BOX::"], "preview_target": "block:basic-sec-captcha", "created_on": "2019-03-28T02:39:06.656Z", "modified_on": "2019-04-01T07:17:18.358Z", "url": "https://www.example.com/basic_challenge_error.html", "state": "customized"}}`)
+				}))
+			})
+			It(`Invoke UpdateZoneCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
 
 				// Invoke operation with nil options model (negative test)
 				result, response, operationErr := customPagesService.UpdateZoneCustomPage(nil)
@@ -1122,36 +1529,12 @@ var _ = Describe(`CustomPagesV1`, func() {
 				Expect(response).ToNot(BeNil())
 				Expect(result).ToNot(BeNil())
 
-				// Invoke operation with a Context to test a timeout error
-				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.UpdateZoneCustomPageWithContext(ctx, updateZoneCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
-
-				// Disable retries and test again
-				customPagesService.DisableRetries()
-				result, response, operationErr = customPagesService.UpdateZoneCustomPage(updateZoneCustomPageOptionsModel)
-				Expect(operationErr).To(BeNil())
-				Expect(response).ToNot(BeNil())
-				Expect(result).ToNot(BeNil())
-
-				// Re-test the timeout error with retries disabled
-				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
-				defer cancelFunc2()
-				serverSleepTime = 100 * time.Millisecond
-				_, _, operationErr = customPagesService.UpdateZoneCustomPageWithContext(ctx, updateZoneCustomPageOptionsModel)
-				Expect(operationErr).ToNot(BeNil())
-				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
-				serverSleepTime = time.Duration(0)
 			})
 			It(`Invoke UpdateZoneCustomPage with error: Operation validation and request error`, func() {
 				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -1183,15 +1566,53 @@ var _ = Describe(`CustomPagesV1`, func() {
 				testServer.Close()
 			})
 		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke UpdateZoneCustomPage successfully`, func() {
+				customPagesService, serviceErr := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
+					ZoneIdentifier: core.StringPtr(zoneIdentifier),
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(customPagesService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateZoneCustomPageOptions model
+				updateZoneCustomPageOptionsModel := new(custompagesv1.UpdateZoneCustomPageOptions)
+				updateZoneCustomPageOptionsModel.PageIdentifier = core.StringPtr("basic_challenge")
+				updateZoneCustomPageOptionsModel.URL = core.StringPtr("https://www.example.com/basic_challenge_error.html")
+				updateZoneCustomPageOptionsModel.State = core.StringPtr("customized")
+				updateZoneCustomPageOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := customPagesService.UpdateZoneCustomPage(updateZoneCustomPageOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
 	})
 	Describe(`Model constructor tests`, func() {
 		Context(`Using a service client instance`, func() {
 			crn := "testString"
 			zoneIdentifier := "testString"
 			customPagesService, _ := custompagesv1.NewCustomPagesV1(&custompagesv1.CustomPagesV1Options{
-				URL:            "http://custompagesv1modelgenerator.com",
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				URL:           "http://custompagesv1modelgenerator.com",
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			It(`Invoke NewGetInstanceCustomPageOptions successfully`, func() {
@@ -1260,7 +1681,7 @@ var _ = Describe(`CustomPagesV1`, func() {
 	})
 	Describe(`Utility function tests`, func() {
 		It(`Invoke CreateMockByteArray() successfully`, func() {
-			mockByteArray := CreateMockByteArray("This is a test")
+			mockByteArray := CreateMockByteArray("VGhpcyBpcyBhIHRlc3Qgb2YgdGhlIGVtZXJnZW5jeSBicm9hZGNhc3Qgc3lzdGVt")
 			Expect(mockByteArray).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockUUID() successfully`, func() {
@@ -1272,11 +1693,11 @@ var _ = Describe(`CustomPagesV1`, func() {
 			Expect(mockReader).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockDate() successfully`, func() {
-			mockDate := CreateMockDate()
+			mockDate := CreateMockDate("2019-01-01")
 			Expect(mockDate).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockDateTime() successfully`, func() {
-			mockDateTime := CreateMockDateTime()
+			mockDateTime := CreateMockDateTime("2019-01-01T12:00:00.000Z")
 			Expect(mockDateTime).ToNot(BeNil())
 		})
 	})
@@ -1286,9 +1707,11 @@ var _ = Describe(`CustomPagesV1`, func() {
 // Utility functions used by the generated test code
 //
 
-func CreateMockByteArray(mockData string) *[]byte {
-	ba := make([]byte, 0)
-	ba = append(ba, mockData...)
+func CreateMockByteArray(encodedString string) *[]byte {
+	ba, err := base64.StdEncoding.DecodeString(encodedString)
+	if err != nil {
+		panic(err)
+	}
 	return &ba
 }
 
@@ -1301,13 +1724,19 @@ func CreateMockReader(mockData string) io.ReadCloser {
 	return io.NopCloser(bytes.NewReader([]byte(mockData)))
 }
 
-func CreateMockDate() *strfmt.Date {
-	d := strfmt.Date(time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC))
+func CreateMockDate(mockData string) *strfmt.Date {
+	d, err := core.ParseDate(mockData)
+	if err != nil {
+		return nil
+	}
 	return &d
 }
 
-func CreateMockDateTime() *strfmt.DateTime {
-	d := strfmt.DateTime(time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC))
+func CreateMockDateTime(mockData string) *strfmt.DateTime {
+	d, err := core.ParseDateTime(mockData)
+	if err != nil {
+		return nil
+	}
 	return &d
 }
 
