@@ -429,6 +429,28 @@ var _ = Describe(`LogpushJobsApiV1`, func() {
 				fmt.Println(jobsResult)
 			})
 
+			It(`Get/Update Logs Retention`, func() {
+				shouldSkipTest()
+
+				// Get current log retention setting
+				getRetentionOptions := testService.NewGetLogsRetentionOptions()
+				getRetentionResult, getRetentionResponse, getRetentionErr := testService.GetLogsRetention(getRetentionOptions)
+
+				Expect(getRetentionErr).To(BeNil())
+				Expect(getRetentionResponse).ToNot(BeNil())
+				Expect(getRetentionResult).ToNot(BeNil())
+
+				// Update log retention setting
+				createRetentionOptions := testService.NewCreateLogRetentionOptions()
+				createRetentionOptions.SetFlag(true)
+
+				createRetentionResult, createRetentionResponse, createRetentionErr := testService.CreateLogRetention(createRetentionOptions)
+
+				Expect(createRetentionErr).To(BeNil())
+				Expect(createRetentionResponse).ToNot(BeNil())
+				Expect(createRetentionResult).ToNot(BeNil())
+			})
+
 		})
 	})
 })
