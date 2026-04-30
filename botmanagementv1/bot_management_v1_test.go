@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2023.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,7 @@ package botmanagementv1_test
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"fmt"
 	"io"
 	"net/http"
@@ -40,8 +41,8 @@ var _ = Describe(`BotManagementV1`, func() {
 		zoneIdentifier := "testString"
 		It(`Instantiate service client`, func() {
 			botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(botManagementService).ToNot(BeNil())
@@ -49,8 +50,8 @@ var _ = Describe(`BotManagementV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid URL`, func() {
 			botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			Expect(botManagementService).To(BeNil())
@@ -58,8 +59,8 @@ var _ = Describe(`BotManagementV1`, func() {
 		})
 		It(`Instantiate service client with error: Invalid Auth`, func() {
 			botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-				URL:            "https://botmanagementv1/api",
-				Crn:            core.StringPtr(crn),
+				URL: "https://botmanagementv1/api",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				Authenticator: &core.BasicAuthenticator{
 					Username: "",
@@ -81,14 +82,14 @@ var _ = Describe(`BotManagementV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"BOT_MANAGEMENT_URL":       "https://botmanagementv1/api",
+				"BOT_MANAGEMENT_URL": "https://botmanagementv1/api",
 				"BOT_MANAGEMENT_AUTH_TYPE": "noauth",
 			}
 
 			It(`Create service client using external config successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1UsingExternalConfig(&botmanagementv1.BotManagementV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(botManagementService).ToNot(BeNil())
@@ -104,8 +105,8 @@ var _ = Describe(`BotManagementV1`, func() {
 			It(`Create service client using external config and set url from constructor successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1UsingExternalConfig(&botmanagementv1.BotManagementV1Options{
-					URL:            "https://testService/api",
-					Crn:            core.StringPtr(crn),
+					URL: "https://testService/api",
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(botManagementService).ToNot(BeNil())
@@ -122,7 +123,7 @@ var _ = Describe(`BotManagementV1`, func() {
 			It(`Create service client using external config and set url programatically successfully`, func() {
 				SetTestEnvironment(testEnvironment)
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1UsingExternalConfig(&botmanagementv1.BotManagementV1Options{
-					Crn:            core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				err := botManagementService.SetServiceURL("https://testService/api")
@@ -142,13 +143,13 @@ var _ = Describe(`BotManagementV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"BOT_MANAGEMENT_URL":       "https://botmanagementv1/api",
+				"BOT_MANAGEMENT_URL": "https://botmanagementv1/api",
 				"BOT_MANAGEMENT_AUTH_TYPE": "someOtherAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			botManagementService, serviceErr := botmanagementv1.NewBotManagementV1UsingExternalConfig(&botmanagementv1.BotManagementV1Options{
-				Crn:            core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -161,13 +162,13 @@ var _ = Describe(`BotManagementV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"BOT_MANAGEMENT_AUTH_TYPE": "NOAuth",
+				"BOT_MANAGEMENT_AUTH_TYPE":   "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
 			botManagementService, serviceErr := botmanagementv1.NewBotManagementV1UsingExternalConfig(&botmanagementv1.BotManagementV1Options{
-				URL:            "{BAD_URL_STRING",
-				Crn:            core.StringPtr(crn),
+				URL: "{BAD_URL_STRING",
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 
@@ -207,9 +208,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke GetBotManagement with error: Operation response processing error`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -260,9 +261,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke GetBotManagement successfully with retries`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -315,9 +316,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke GetBotManagement successfully`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -342,9 +343,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke GetBotManagement with error: Operation request error`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -377,9 +378,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke GetBotManagement successfully`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -421,9 +422,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke UpdateBotManagement with error: Operation response processing error`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -495,9 +496,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke UpdateBotManagement successfully with retries`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -571,9 +572,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke UpdateBotManagement successfully`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -603,9 +604,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke UpdateBotManagement with error: Operation request error`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -643,9 +644,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			})
 			It(`Invoke UpdateBotManagement successfully`, func() {
 				botManagementService, serviceErr := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-					URL:            testServer.URL,
-					Authenticator:  &core.NoAuthAuthenticator{},
-					Crn:            core.StringPtr(crn),
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+					Crn: core.StringPtr(crn),
 					ZoneIdentifier: core.StringPtr(zoneIdentifier),
 				})
 				Expect(serviceErr).To(BeNil())
@@ -678,9 +679,9 @@ var _ = Describe(`BotManagementV1`, func() {
 			crn := "testString"
 			zoneIdentifier := "testString"
 			botManagementService, _ := botmanagementv1.NewBotManagementV1(&botmanagementv1.BotManagementV1Options{
-				URL:            "http://botmanagementv1modelgenerator.com",
-				Authenticator:  &core.NoAuthAuthenticator{},
-				Crn:            core.StringPtr(crn),
+				URL:           "http://botmanagementv1modelgenerator.com",
+				Authenticator: &core.NoAuthAuthenticator{},
+				Crn: core.StringPtr(crn),
 				ZoneIdentifier: core.StringPtr(zoneIdentifier),
 			})
 			It(`Invoke NewGetBotManagementOptions successfully`, func() {
@@ -711,7 +712,7 @@ var _ = Describe(`BotManagementV1`, func() {
 	})
 	Describe(`Utility function tests`, func() {
 		It(`Invoke CreateMockByteArray() successfully`, func() {
-			mockByteArray := CreateMockByteArray("This is a test")
+			mockByteArray := CreateMockByteArray("VGhpcyBpcyBhIHRlc3Qgb2YgdGhlIGVtZXJnZW5jeSBicm9hZGNhc3Qgc3lzdGVt")
 			Expect(mockByteArray).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockUUID() successfully`, func() {
@@ -737,9 +738,11 @@ var _ = Describe(`BotManagementV1`, func() {
 // Utility functions used by the generated test code
 //
 
-func CreateMockByteArray(mockData string) *[]byte {
-	ba := make([]byte, 0)
-	ba = append(ba, mockData...)
+func CreateMockByteArray(encodedString string) *[]byte {
+	ba, err := base64.StdEncoding.DecodeString(encodedString)
+	if err != nil {
+		panic(err)
+	}
 	return &ba
 }
 
