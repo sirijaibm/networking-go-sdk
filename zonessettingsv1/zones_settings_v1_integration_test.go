@@ -494,6 +494,49 @@ var _ = Describe(`zone_settings_v1_test`, func() {
 			})
 			It(`response buffering setting test`, func() {
 				shouldSkipTest()
+
+			It(`web sockets setting test`, func() {
+				shouldSkipTest()
+				getOpt := service.NewGetWebSocketsOptions()
+				getResult, getResp, getErr := service.GetWebSockets(getOpt)
+				Expect(getErr).To(BeNil())
+				Expect(getResp).ToNot(BeNil())
+				Expect(getResult).ToNot(BeNil())
+				Expect(*getResult.Success).Should(BeTrue())
+
+				updateOpt := service.NewUpdateWebSocketsOptions()
+				updateOpt.SetValue(UpdateWebSocketsOptions_Value_Off)
+				if *getResult.Result.Value != UpdateWebSocketsOptions_Value_Off {
+					updateOpt.SetValue(UpdateWebSocketsOptions_Value_On)
+				}
+				updateResult, updateResp, updateErr := service.UpdateWebSockets(updateOpt)
+				Expect(updateErr).To(BeNil())
+				Expect(updateResp).ToNot(BeNil())
+				Expect(updateResult).ToNot(BeNil())
+				Expect(*updateResult.Success).Should(BeTrue())
+			})
+			It(`web application firewall setting test`, func() {
+				shouldSkipTest()
+				getOpt := service.NewGetWebApplicationFirewallOptions()
+				getResult, getResp, getErr := service.GetWebApplicationFirewall(getOpt)
+				Expect(getErr).To(BeNil())
+				Expect(getResp).ToNot(BeNil())
+				Expect(getResult).ToNot(BeNil())
+				Expect(*getResult.Success).Should(BeTrue())
+
+				updateOpt := service.NewUpdateWebApplicationFirewallOptions()
+				updateOpt.SetValue(UpdateWebApplicationFirewallOptions_Value_Off)
+				if *getResult.Result.Value != UpdateWebApplicationFirewallOptions_Value_Off {
+					updateOpt.SetValue(UpdateWebApplicationFirewallOptions_Value_On)
+				}
+				updateResult, updateResp, updateErr := service.UpdateWebApplicationFirewall(updateOpt)
+				Expect(updateErr).To(BeNil())
+				Expect(updateResp).ToNot(BeNil())
+				Expect(updateResult).ToNot(BeNil())
+				Expect(*updateResult.Success).Should(BeTrue())
+			})
+			It(`response buffering setting test`, func() {
+				shouldSkipTest()
 				getOpt := service.NewGetResponseBufferingOptions()
 				getResult, getResp, getErr := service.GetResponseBuffering(getOpt)
 				Expect(getErr).To(BeNil())
