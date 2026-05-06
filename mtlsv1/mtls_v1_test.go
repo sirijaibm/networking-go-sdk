@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2022.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,8 @@ package mtlsv1_test
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -40,7 +42,7 @@ var _ = Describe(`MtlsV1`, func() {
 		It(`Instantiate service client`, func() {
 			mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 				Authenticator: &core.NoAuthAuthenticator{},
-				Crn:           core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 			})
 			Expect(mtlsService).ToNot(BeNil())
 			Expect(serviceErr).To(BeNil())
@@ -76,7 +78,7 @@ var _ = Describe(`MtlsV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"MTLS_URL":       "https://mtlsv1/api",
+				"MTLS_URL": "https://mtlsv1/api",
 				"MTLS_AUTH_TYPE": "noauth",
 			}
 
@@ -134,7 +136,7 @@ var _ = Describe(`MtlsV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"MTLS_URL":       "https://mtlsv1/api",
+				"MTLS_URL": "https://mtlsv1/api",
 				"MTLS_AUTH_TYPE": "someOtherAuth",
 			}
 
@@ -152,7 +154,7 @@ var _ = Describe(`MtlsV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"MTLS_AUTH_TYPE": "NOAuth",
+				"MTLS_AUTH_TYPE":   "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
@@ -198,7 +200,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -250,7 +252,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -305,7 +307,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -332,7 +334,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -374,7 +376,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -417,7 +419,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -426,7 +428,7 @@ var _ = Describe(`MtlsV1`, func() {
 				createAccessCertificateOptionsModel := new(mtlsv1.CreateAccessCertificateOptions)
 				createAccessCertificateOptionsModel.ZoneID = core.StringPtr("testString")
 				createAccessCertificateOptionsModel.Name = core.StringPtr("test-cert")
-				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX1DrUtmu/B-----END CERTIFICATE-----")
+				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\nMIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10\nDrUtmu/B\n-----END CERTIFICATE-----")
 				createAccessCertificateOptionsModel.AssociatedHostnames = []string{"test.example.com"}
 				createAccessCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
@@ -488,7 +490,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -498,7 +500,7 @@ var _ = Describe(`MtlsV1`, func() {
 				createAccessCertificateOptionsModel := new(mtlsv1.CreateAccessCertificateOptions)
 				createAccessCertificateOptionsModel.ZoneID = core.StringPtr("testString")
 				createAccessCertificateOptionsModel.Name = core.StringPtr("test-cert")
-				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10DrUtmu/B-----END CERTIFICATE-----")
+				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\nMIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10\nDrUtmu/B\n-----END CERTIFICATE-----")
 				createAccessCertificateOptionsModel.AssociatedHostnames = []string{"test.example.com"}
 				createAccessCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -562,7 +564,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -577,7 +579,7 @@ var _ = Describe(`MtlsV1`, func() {
 				createAccessCertificateOptionsModel := new(mtlsv1.CreateAccessCertificateOptions)
 				createAccessCertificateOptionsModel.ZoneID = core.StringPtr("testString")
 				createAccessCertificateOptionsModel.Name = core.StringPtr("test-cert")
-				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10DrUtmu/B-----END CERTIFICATE-----")
+				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\nMIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10\nDrUtmu/B\n-----END CERTIFICATE-----")
 				createAccessCertificateOptionsModel.AssociatedHostnames = []string{"test.example.com"}
 				createAccessCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -592,7 +594,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -601,7 +603,7 @@ var _ = Describe(`MtlsV1`, func() {
 				createAccessCertificateOptionsModel := new(mtlsv1.CreateAccessCertificateOptions)
 				createAccessCertificateOptionsModel.ZoneID = core.StringPtr("testString")
 				createAccessCertificateOptionsModel.Name = core.StringPtr("test-cert")
-				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10DrUtmu/B-----END CERTIFICATE-----")
+				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\nMIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10\nDrUtmu/B\n-----END CERTIFICATE-----")
 				createAccessCertificateOptionsModel.AssociatedHostnames = []string{"test.example.com"}
 				createAccessCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
@@ -637,7 +639,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -646,7 +648,7 @@ var _ = Describe(`MtlsV1`, func() {
 				createAccessCertificateOptionsModel := new(mtlsv1.CreateAccessCertificateOptions)
 				createAccessCertificateOptionsModel.ZoneID = core.StringPtr("testString")
 				createAccessCertificateOptionsModel.Name = core.StringPtr("test-cert")
-				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10DrUtmu/B-----END CERTIFICATE-----")
+				createAccessCertificateOptionsModel.Certificate = core.StringPtr("-----BEGIN CERTIFICATE-----\nMIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10\nDrUtmu/B\n-----END CERTIFICATE-----")
 				createAccessCertificateOptionsModel.AssociatedHostnames = []string{"test.example.com"}
 				createAccessCertificateOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
@@ -683,7 +685,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -736,7 +738,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -792,7 +794,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -820,7 +822,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -863,7 +865,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -907,7 +909,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -978,7 +980,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1052,7 +1054,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1082,7 +1084,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1127,7 +1129,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1173,7 +1175,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1226,7 +1228,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1282,7 +1284,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1310,7 +1312,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1353,7 +1355,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1397,7 +1399,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1449,7 +1451,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1504,7 +1506,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1531,7 +1533,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1573,7 +1575,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1616,7 +1618,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1687,7 +1689,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1761,7 +1763,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1791,7 +1793,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1836,7 +1838,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1882,7 +1884,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1935,7 +1937,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -1991,7 +1993,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2019,7 +2021,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2062,7 +2064,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2106,7 +2108,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2178,7 +2180,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2253,7 +2255,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2284,7 +2286,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2330,7 +2332,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2377,7 +2379,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2430,7 +2432,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2486,7 +2488,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2514,7 +2516,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2557,7 +2559,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2601,7 +2603,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2654,7 +2656,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2710,7 +2712,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2738,7 +2740,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2781,7 +2783,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2825,7 +2827,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2901,7 +2903,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -2980,7 +2982,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3015,7 +3017,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3065,7 +3067,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3116,7 +3118,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3170,7 +3172,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3227,7 +3229,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3256,7 +3258,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3300,7 +3302,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3345,7 +3347,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3422,7 +3424,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3502,7 +3504,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3538,7 +3540,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3589,7 +3591,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3641,7 +3643,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3695,7 +3697,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3752,7 +3754,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3781,7 +3783,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3825,7 +3827,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3870,7 +3872,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3922,7 +3924,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -3977,7 +3979,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4004,7 +4006,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4046,7 +4048,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4089,7 +4091,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4163,7 +4165,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4240,7 +4242,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4273,7 +4275,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4321,7 +4323,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4370,7 +4372,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4439,7 +4441,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4511,7 +4513,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4539,7 +4541,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4575,7 +4577,7 @@ var _ = Describe(`MtlsV1`, func() {
 				mtlsService, serviceErr := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(mtlsService).ToNot(BeNil())
@@ -4605,7 +4607,7 @@ var _ = Describe(`MtlsV1`, func() {
 			mtlsService, _ := mtlsv1.NewMtlsV1(&mtlsv1.MtlsV1Options{
 				URL:           "http://mtlsv1modelgenerator.com",
 				Authenticator: &core.NoAuthAuthenticator{},
-				Crn:           core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 			})
 			It(`Invoke NewCreateAccessApplicationOptions successfully`, func() {
 				// Construct an instance of the CreateAccessApplicationOptions model
@@ -4629,13 +4631,13 @@ var _ = Describe(`MtlsV1`, func() {
 				createAccessCertificateOptionsModel := mtlsService.NewCreateAccessCertificateOptions(zoneID)
 				createAccessCertificateOptionsModel.SetZoneID("testString")
 				createAccessCertificateOptionsModel.SetName("test-cert")
-				createAccessCertificateOptionsModel.SetCertificate("-----BEGIN CERTIFICATE-----MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10DrUtmu/B-----END CERTIFICATE-----")
+				createAccessCertificateOptionsModel.SetCertificate("-----BEGIN CERTIFICATE-----\nMIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10\nDrUtmu/B\n-----END CERTIFICATE-----")
 				createAccessCertificateOptionsModel.SetAssociatedHostnames([]string{"test.example.com"})
 				createAccessCertificateOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(createAccessCertificateOptionsModel).ToNot(BeNil())
 				Expect(createAccessCertificateOptionsModel.ZoneID).To(Equal(core.StringPtr("testString")))
 				Expect(createAccessCertificateOptionsModel.Name).To(Equal(core.StringPtr("test-cert")))
-				Expect(createAccessCertificateOptionsModel.Certificate).To(Equal(core.StringPtr("-----BEGIN CERTIFICATE-----MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10DrUtmu/B-----END CERTIFICATE-----")))
+				Expect(createAccessCertificateOptionsModel.Certificate).To(Equal(core.StringPtr("-----BEGIN CERTIFICATE-----\nMIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10\nDrUtmu/B\n-----END CERTIFICATE-----")))
 				Expect(createAccessCertificateOptionsModel.AssociatedHostnames).To(Equal([]string{"test.example.com"}))
 				Expect(createAccessCertificateOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
@@ -4906,9 +4908,103 @@ var _ = Describe(`MtlsV1`, func() {
 			})
 		})
 	})
+	Describe(`Model unmarshaling tests`, func() {
+		It(`Invoke UnmarshalPolicyCnRuleCommonName successfully`, func() {
+			// Construct an instance of the model.
+			model := new(mtlsv1.PolicyCnRuleCommonName)
+			model.CommonName = core.StringPtr("Access Testing CA")
+
+			b, err := json.Marshal(model)
+			Expect(err).To(BeNil())
+
+			var raw map[string]json.RawMessage
+			err = json.Unmarshal(b, &raw)
+			Expect(err).To(BeNil())
+
+			var result *mtlsv1.PolicyCnRuleCommonName
+			err = mtlsv1.UnmarshalPolicyCnRuleCommonName(raw, &result)
+			Expect(err).To(BeNil())
+			Expect(result).ToNot(BeNil())
+			Expect(result).To(Equal(model))
+		})
+		It(`Invoke UnmarshalAccessCertSettingsInputArray successfully`, func() {
+			// Construct an instance of the model.
+			model := new(mtlsv1.AccessCertSettingsInputArray)
+			model.Hostname = core.StringPtr("test.example.com")
+			model.ClientCertificateForwarding = core.BoolPtr(true)
+
+			b, err := json.Marshal(model)
+			Expect(err).To(BeNil())
+
+			var raw map[string]json.RawMessage
+			err = json.Unmarshal(b, &raw)
+			Expect(err).To(BeNil())
+
+			var result *mtlsv1.AccessCertSettingsInputArray
+			err = mtlsv1.UnmarshalAccessCertSettingsInputArray(raw, &result)
+			Expect(err).To(BeNil())
+			Expect(result).ToNot(BeNil())
+			Expect(result).To(Equal(model))
+		})
+		It(`Invoke UnmarshalPolicyRule successfully`, func() {
+			// Construct an instance of the model.
+			model := new(mtlsv1.PolicyRule)
+			model.Certificate = map[string]interface{}{"anyKey": "anyValue"}
+			model.CommonName = nil
+
+			b, err := json.Marshal(model)
+			Expect(err).To(BeNil())
+
+			var raw map[string]json.RawMessage
+			err = json.Unmarshal(b, &raw)
+			Expect(err).To(BeNil())
+
+			var result *mtlsv1.PolicyRule
+			err = mtlsv1.UnmarshalPolicyRule(raw, &result)
+			Expect(err).To(BeNil())
+			Expect(result).ToNot(BeNil())
+			Expect(result).To(Equal(model))
+		})
+		It(`Invoke UnmarshalPolicyRulePolicyCertRule successfully`, func() {
+			// Construct an instance of the model.
+			model := new(mtlsv1.PolicyRulePolicyCertRule)
+			model.Certificate = map[string]interface{}{"anyKey": "anyValue"}
+
+			b, err := json.Marshal(model)
+			Expect(err).To(BeNil())
+
+			var raw map[string]json.RawMessage
+			err = json.Unmarshal(b, &raw)
+			Expect(err).To(BeNil())
+
+			var result *mtlsv1.PolicyRulePolicyCertRule
+			err = mtlsv1.UnmarshalPolicyRulePolicyCertRule(raw, &result)
+			Expect(err).To(BeNil())
+			Expect(result).ToNot(BeNil())
+			Expect(result).To(Equal(model))
+		})
+		It(`Invoke UnmarshalPolicyRulePolicyCnRule successfully`, func() {
+			// Construct an instance of the model.
+			model := new(mtlsv1.PolicyRulePolicyCnRule)
+			model.CommonName = nil
+
+			b, err := json.Marshal(model)
+			Expect(err).To(BeNil())
+
+			var raw map[string]json.RawMessage
+			err = json.Unmarshal(b, &raw)
+			Expect(err).To(BeNil())
+
+			var result *mtlsv1.PolicyRulePolicyCnRule
+			err = mtlsv1.UnmarshalPolicyRulePolicyCnRule(raw, &result)
+			Expect(err).To(BeNil())
+			Expect(result).ToNot(BeNil())
+			Expect(result).To(Equal(model))
+		})
+	})
 	Describe(`Utility function tests`, func() {
 		It(`Invoke CreateMockByteArray() successfully`, func() {
-			mockByteArray := CreateMockByteArray("This is a test")
+			mockByteArray := CreateMockByteArray("VGhpcyBpcyBhIHRlc3Qgb2YgdGhlIGVtZXJnZW5jeSBicm9hZGNhc3Qgc3lzdGVt")
 			Expect(mockByteArray).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockUUID() successfully`, func() {
@@ -4934,9 +5030,11 @@ var _ = Describe(`MtlsV1`, func() {
 // Utility functions used by the generated test code
 //
 
-func CreateMockByteArray(mockData string) *[]byte {
-	ba := make([]byte, 0)
-	ba = append(ba, mockData...)
+func CreateMockByteArray(encodedString string) *[]byte {
+	ba, err := base64.StdEncoding.DecodeString(encodedString)
+	if err != nil {
+		panic(err)
+	}
 	return &ba
 }
 
