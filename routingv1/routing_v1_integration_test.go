@@ -86,6 +86,58 @@ var _ = Describe(`cisipapiv1_test`, func() {
 				Expect(*updateResult.Success).Should(BeTrue())
 
 			})
+
+			It(`tiered caching setting`, func() {
+				shouldSkipTest()
+				updateOpt := service.NewUpdateRoutingTieredCachingOptions()
+				updateOpt.SetValue(UpdateRoutingTieredCachingOptions_Value_On)
+				updateResult, updateResp, updateErr := service.UpdateRoutingTieredCaching(updateOpt)
+				Expect(updateErr).To(BeNil())
+				Expect(updateResp).ToNot(BeNil())
+				Expect(updateResult).ToNot(BeNil())
+				Expect(*updateResult.Success).Should(BeTrue())
+
+				getOpt := service.NewGetRoutingTieredCachingOptions()
+				getResult, getResp, getErr := service.GetRoutingTieredCaching(getOpt)
+				Expect(getErr).To(BeNil())
+				Expect(getResp).ToNot(BeNil())
+				Expect(getResult).ToNot(BeNil())
+				Expect(*getResult.Success).Should(BeTrue())
+				Expect(*getResult.Result.Value).Should(Equal("on"))
+
+				updateOpt.SetValue(UpdateRoutingTieredCachingOptions_Value_Off)
+				updateResult, updateResp, updateErr = service.UpdateRoutingTieredCaching(updateOpt)
+				Expect(updateErr).To(BeNil())
+				Expect(updateResp).ToNot(BeNil())
+				Expect(updateResult).ToNot(BeNil())
+				Expect(*updateResult.Success).Should(BeTrue())
+
+			})
+
+			It(`get routing latency analytics`, func() {
+				shouldSkipTest()
+				getOpt := service.NewGetRoutingLatencyOptions()
+				getOpt.SetBins(int64(50))
+				getResult, getResp, getErr := service.GetRoutingLatency(getOpt)
+				Expect(getErr).To(BeNil())
+				Expect(getResp).ToNot(BeNil())
+				Expect(getResult).ToNot(BeNil())
+				Expect(*getResult.Success).Should(BeTrue())
+				Expect(getResult.Result).ToNot(BeNil())
+				Expect(getResult.Result.Bins).ToNot(BeNil())
+			})
+
+			It(`get routing latency colos analytics`, func() {
+				shouldSkipTest()
+				getOpt := service.NewGetRoutingLatencyColosOptions()
+				getResult, getResp, getErr := service.GetRoutingLatencyColos(getOpt)
+				Expect(getErr).To(BeNil())
+				Expect(getResp).ToNot(BeNil())
+				Expect(getResult).ToNot(BeNil())
+				Expect(*getResult.Success).Should(BeTrue())
+				Expect(getResult.Result).ToNot(BeNil())
+				Expect(getResult.Result.Type).ToNot(BeNil())
+			})
 		})
 	})
 })
