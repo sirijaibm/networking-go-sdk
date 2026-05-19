@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2022.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,7 @@ package zonesv1_test
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"fmt"
 	"io"
 	"net/http"
@@ -40,7 +41,7 @@ var _ = Describe(`ZonesV1`, func() {
 		It(`Instantiate service client`, func() {
 			zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 				Authenticator: &core.NoAuthAuthenticator{},
-				Crn:           core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 			})
 			Expect(zonesService).ToNot(BeNil())
 			Expect(serviceErr).To(BeNil())
@@ -76,7 +77,7 @@ var _ = Describe(`ZonesV1`, func() {
 		Context(`Using external config, construct service client instances`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"ZONES_URL":       "https://zonesv1/api",
+				"ZONES_URL": "https://zonesv1/api",
 				"ZONES_AUTH_TYPE": "noauth",
 			}
 
@@ -134,7 +135,7 @@ var _ = Describe(`ZonesV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid Auth`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"ZONES_URL":       "https://zonesv1/api",
+				"ZONES_URL": "https://zonesv1/api",
 				"ZONES_AUTH_TYPE": "someOtherAuth",
 			}
 
@@ -152,7 +153,7 @@ var _ = Describe(`ZonesV1`, func() {
 		Context(`Using external config, construct service client instances with error: Invalid URL`, func() {
 			// Map containing environment variables used in testing.
 			var testEnvironment = map[string]string{
-				"ZONES_AUTH_TYPE": "NOAuth",
+				"ZONES_AUTH_TYPE":   "NOAuth",
 			}
 
 			SetTestEnvironment(testEnvironment)
@@ -189,8 +190,8 @@ var _ = Describe(`ZonesV1`, func() {
 					// Verify the contents of the request
 					Expect(req.URL.EscapedPath()).To(Equal(listZonesPath))
 					Expect(req.Method).To(Equal("GET"))
-					Expect(req.URL.Query()["page"]).To(Equal([]string{fmt.Sprint(int64(38))}))
-					Expect(req.URL.Query()["per_page"]).To(Equal([]string{fmt.Sprint(int64(5))}))
+					Expect(req.URL.Query()["page"]).To(Equal([]string{fmt.Sprint(int64(1))}))
+					Expect(req.URL.Query()["per_page"]).To(Equal([]string{fmt.Sprint(int64(20))}))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
 					fmt.Fprint(res, `} this is not valid json {`)
@@ -200,15 +201,15 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
 
 				// Construct an instance of the ListZonesOptions model
 				listZonesOptionsModel := new(zonesv1.ListZonesOptions)
-				listZonesOptionsModel.Page = core.Int64Ptr(int64(38))
-				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(5))
+				listZonesOptionsModel.Page = core.Int64Ptr(int64(1))
+				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(20))
 				listZonesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := zonesService.ListZones(listZonesOptionsModel)
@@ -240,8 +241,8 @@ var _ = Describe(`ZonesV1`, func() {
 					Expect(req.URL.EscapedPath()).To(Equal(listZonesPath))
 					Expect(req.Method).To(Equal("GET"))
 
-					Expect(req.URL.Query()["page"]).To(Equal([]string{fmt.Sprint(int64(38))}))
-					Expect(req.URL.Query()["per_page"]).To(Equal([]string{fmt.Sprint(int64(5))}))
+					Expect(req.URL.Query()["page"]).To(Equal([]string{fmt.Sprint(int64(1))}))
+					Expect(req.URL.Query()["per_page"]).To(Equal([]string{fmt.Sprint(int64(20))}))
 					// Sleep a short time to support a timeout test
 					time.Sleep(100 * time.Millisecond)
 
@@ -255,7 +256,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -263,8 +264,8 @@ var _ = Describe(`ZonesV1`, func() {
 
 				// Construct an instance of the ListZonesOptions model
 				listZonesOptionsModel := new(zonesv1.ListZonesOptions)
-				listZonesOptionsModel.Page = core.Int64Ptr(int64(38))
-				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(5))
+				listZonesOptionsModel.Page = core.Int64Ptr(int64(1))
+				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(20))
 				listZonesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -301,8 +302,8 @@ var _ = Describe(`ZonesV1`, func() {
 					Expect(req.URL.EscapedPath()).To(Equal(listZonesPath))
 					Expect(req.Method).To(Equal("GET"))
 
-					Expect(req.URL.Query()["page"]).To(Equal([]string{fmt.Sprint(int64(38))}))
-					Expect(req.URL.Query()["per_page"]).To(Equal([]string{fmt.Sprint(int64(5))}))
+					Expect(req.URL.Query()["page"]).To(Equal([]string{fmt.Sprint(int64(1))}))
+					Expect(req.URL.Query()["per_page"]).To(Equal([]string{fmt.Sprint(int64(20))}))
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
@@ -313,7 +314,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -326,8 +327,8 @@ var _ = Describe(`ZonesV1`, func() {
 
 				// Construct an instance of the ListZonesOptions model
 				listZonesOptionsModel := new(zonesv1.ListZonesOptions)
-				listZonesOptionsModel.Page = core.Int64Ptr(int64(38))
-				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(5))
+				listZonesOptionsModel.Page = core.Int64Ptr(int64(1))
+				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(20))
 				listZonesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -341,15 +342,15 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
 
 				// Construct an instance of the ListZonesOptions model
 				listZonesOptionsModel := new(zonesv1.ListZonesOptions)
-				listZonesOptionsModel.Page = core.Int64Ptr(int64(38))
-				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(5))
+				listZonesOptionsModel.Page = core.Int64Ptr(int64(1))
+				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(20))
 				listZonesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := zonesService.SetServiceURL("")
@@ -377,15 +378,15 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
 
 				// Construct an instance of the ListZonesOptions model
 				listZonesOptionsModel := new(zonesv1.ListZonesOptions)
-				listZonesOptionsModel.Page = core.Int64Ptr(int64(38))
-				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(5))
+				listZonesOptionsModel.Page = core.Int64Ptr(int64(1))
+				listZonesOptionsModel.PerPage = core.Int64Ptr(int64(20))
 				listZonesOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -421,7 +422,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -490,7 +491,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -562,7 +563,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -590,7 +591,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -626,7 +627,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -670,7 +671,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -722,7 +723,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -777,7 +778,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -804,7 +805,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -846,7 +847,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -889,7 +890,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -941,7 +942,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -996,7 +997,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1023,7 +1024,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1065,7 +1066,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1108,7 +1109,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1117,6 +1118,7 @@ var _ = Describe(`ZonesV1`, func() {
 				updateZoneOptionsModel := new(zonesv1.UpdateZoneOptions)
 				updateZoneOptionsModel.ZoneIdentifier = core.StringPtr("testString")
 				updateZoneOptionsModel.Paused = core.BoolPtr(false)
+				updateZoneOptionsModel.Status = core.StringPtr("pending")
 				updateZoneOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := zonesService.UpdateZone(updateZoneOptionsModel)
@@ -1177,7 +1179,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1187,6 +1189,7 @@ var _ = Describe(`ZonesV1`, func() {
 				updateZoneOptionsModel := new(zonesv1.UpdateZoneOptions)
 				updateZoneOptionsModel.ZoneIdentifier = core.StringPtr("testString")
 				updateZoneOptionsModel.Paused = core.BoolPtr(false)
+				updateZoneOptionsModel.Status = core.StringPtr("pending")
 				updateZoneOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -1249,7 +1252,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1264,6 +1267,7 @@ var _ = Describe(`ZonesV1`, func() {
 				updateZoneOptionsModel := new(zonesv1.UpdateZoneOptions)
 				updateZoneOptionsModel.ZoneIdentifier = core.StringPtr("testString")
 				updateZoneOptionsModel.Paused = core.BoolPtr(false)
+				updateZoneOptionsModel.Status = core.StringPtr("pending")
 				updateZoneOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -1277,7 +1281,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1286,6 +1290,7 @@ var _ = Describe(`ZonesV1`, func() {
 				updateZoneOptionsModel := new(zonesv1.UpdateZoneOptions)
 				updateZoneOptionsModel.ZoneIdentifier = core.StringPtr("testString")
 				updateZoneOptionsModel.Paused = core.BoolPtr(false)
+				updateZoneOptionsModel.Status = core.StringPtr("pending")
 				updateZoneOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := zonesService.SetServiceURL("")
@@ -1320,7 +1325,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1329,6 +1334,7 @@ var _ = Describe(`ZonesV1`, func() {
 				updateZoneOptionsModel := new(zonesv1.UpdateZoneOptions)
 				updateZoneOptionsModel.ZoneIdentifier = core.StringPtr("testString")
 				updateZoneOptionsModel.Paused = core.BoolPtr(false)
+				updateZoneOptionsModel.Status = core.StringPtr("pending")
 				updateZoneOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -1364,7 +1370,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1416,7 +1422,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1471,7 +1477,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1498,7 +1504,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1540,7 +1546,7 @@ var _ = Describe(`ZonesV1`, func() {
 				zonesService, serviceErr := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 					URL:           testServer.URL,
 					Authenticator: &core.NoAuthAuthenticator{},
-					Crn:           core.StringPtr(crn),
+					Crn: core.StringPtr(crn),
 				})
 				Expect(serviceErr).To(BeNil())
 				Expect(zonesService).ToNot(BeNil())
@@ -1569,7 +1575,7 @@ var _ = Describe(`ZonesV1`, func() {
 			zonesService, _ := zonesv1.NewZonesV1(&zonesv1.ZonesV1Options{
 				URL:           "http://zonesv1modelgenerator.com",
 				Authenticator: &core.NoAuthAuthenticator{},
-				Crn:           core.StringPtr(crn),
+				Crn: core.StringPtr(crn),
 			})
 			It(`Invoke NewCreateZoneOptions successfully`, func() {
 				// Construct an instance of the CreateZoneOptions model
@@ -1605,12 +1611,12 @@ var _ = Describe(`ZonesV1`, func() {
 			It(`Invoke NewListZonesOptions successfully`, func() {
 				// Construct an instance of the ListZonesOptions model
 				listZonesOptionsModel := zonesService.NewListZonesOptions()
-				listZonesOptionsModel.SetPage(int64(38))
-				listZonesOptionsModel.SetPerPage(int64(5))
+				listZonesOptionsModel.SetPage(int64(1))
+				listZonesOptionsModel.SetPerPage(int64(20))
 				listZonesOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(listZonesOptionsModel).ToNot(BeNil())
-				Expect(listZonesOptionsModel.Page).To(Equal(core.Int64Ptr(int64(38))))
-				Expect(listZonesOptionsModel.PerPage).To(Equal(core.Int64Ptr(int64(5))))
+				Expect(listZonesOptionsModel.Page).To(Equal(core.Int64Ptr(int64(1))))
+				Expect(listZonesOptionsModel.PerPage).To(Equal(core.Int64Ptr(int64(20))))
 				Expect(listZonesOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewUpdateZoneOptions successfully`, func() {
@@ -1619,10 +1625,12 @@ var _ = Describe(`ZonesV1`, func() {
 				updateZoneOptionsModel := zonesService.NewUpdateZoneOptions(zoneIdentifier)
 				updateZoneOptionsModel.SetZoneIdentifier("testString")
 				updateZoneOptionsModel.SetPaused(false)
+				updateZoneOptionsModel.SetStatus("pending")
 				updateZoneOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(updateZoneOptionsModel).ToNot(BeNil())
 				Expect(updateZoneOptionsModel.ZoneIdentifier).To(Equal(core.StringPtr("testString")))
 				Expect(updateZoneOptionsModel.Paused).To(Equal(core.BoolPtr(false)))
+				Expect(updateZoneOptionsModel.Status).To(Equal(core.StringPtr("pending")))
 				Expect(updateZoneOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewZoneActivationCheckOptions successfully`, func() {
@@ -1639,7 +1647,7 @@ var _ = Describe(`ZonesV1`, func() {
 	})
 	Describe(`Utility function tests`, func() {
 		It(`Invoke CreateMockByteArray() successfully`, func() {
-			mockByteArray := CreateMockByteArray("This is a test")
+			mockByteArray := CreateMockByteArray("VGhpcyBpcyBhIHRlc3Qgb2YgdGhlIGVtZXJnZW5jeSBicm9hZGNhc3Qgc3lzdGVt")
 			Expect(mockByteArray).ToNot(BeNil())
 		})
 		It(`Invoke CreateMockUUID() successfully`, func() {
@@ -1665,9 +1673,11 @@ var _ = Describe(`ZonesV1`, func() {
 // Utility functions used by the generated test code
 //
 
-func CreateMockByteArray(mockData string) *[]byte {
-	ba := make([]byte, 0)
-	ba = append(ba, mockData...)
+func CreateMockByteArray(encodedString string) *[]byte {
+	ba, err := base64.StdEncoding.DecodeString(encodedString)
+	if err != nil {
+		panic(err)
+	}
 	return &ba
 }
 

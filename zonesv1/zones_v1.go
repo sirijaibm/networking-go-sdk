@@ -1,5 +1,5 @@
 /**
- * (C) Copyright IBM Corp. 2022.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.52.0-8345f809-20220627-220000
+ * IBM OpenAPI SDK Code Generator Version: 3.114.0-a902401e-20260427-192904
  */
 
 // Package zonesv1 : Operations and models for the ZonesV1 service
@@ -68,22 +68,26 @@ func NewZonesV1UsingExternalConfig(options *ZonesV1Options) (zones *ZonesV1, err
 	if options.Authenticator == nil {
 		options.Authenticator, err = core.GetAuthenticatorFromEnvironment(options.ServiceName)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "env-auth-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	zones, err = NewZonesV1(options)
+	err = core.RepurposeSDKProblem(err, "new-client-error")
 	if err != nil {
 		return
 	}
 
 	err = zones.Service.ConfigureService(options.ServiceName)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "client-config-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = zones.Service.SetServiceURL(options.URL)
+		err = core.RepurposeSDKProblem(err, "url-set-error")
 	}
 	return
 }
@@ -97,24 +101,27 @@ func NewZonesV1(options *ZonesV1Options) (service *ZonesV1, err error) {
 
 	err = core.ValidateStruct(options, "options")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "invalid-global-options", common.GetComponentInfo())
 		return
 	}
 
 	baseService, err := core.NewBaseService(serviceOptions)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "new-base-error", common.GetComponentInfo())
 		return
 	}
 
 	if options.URL != "" {
 		err = baseService.SetServiceURL(options.URL)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "set-url-error", common.GetComponentInfo())
 			return
 		}
 	}
 
 	service = &ZonesV1{
 		Service: baseService,
-		Crn:     options.Crn,
+		Crn: options.Crn,
 	}
 
 	return
@@ -122,7 +129,7 @@ func NewZonesV1(options *ZonesV1Options) (service *ZonesV1, err error) {
 
 // GetServiceURLForRegion returns the service URL to be used for the specified region
 func GetServiceURLForRegion(region string) (string, error) {
-	return "", fmt.Errorf("service does not support regional URLs")
+	return "", core.SDKErrorf(nil, "service does not support regional URLs", "no-regional-support", common.GetComponentInfo())
 }
 
 // Clone makes a copy of "zones" suitable for processing requests.
@@ -137,7 +144,11 @@ func (zones *ZonesV1) Clone() *ZonesV1 {
 
 // SetServiceURL sets the service URL
 func (zones *ZonesV1) SetServiceURL(url string) error {
-	return zones.Service.SetServiceURL(url)
+	err := zones.Service.SetServiceURL(url)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-set-error", common.GetComponentInfo())
+	}
+	return err
 }
 
 // GetServiceURL returns the service URL
@@ -174,13 +185,16 @@ func (zones *ZonesV1) DisableRetries() {
 // ListZones : List all zones
 // List all zones for a service instance.
 func (zones *ZonesV1) ListZones(listZonesOptions *ListZonesOptions) (result *ListZonesResp, response *core.DetailedResponse, err error) {
-	return zones.ListZonesWithContext(context.Background(), listZonesOptions)
+	result, response, err = zones.ListZonesWithContext(context.Background(), listZonesOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ListZonesWithContext is an alternate form of the ListZones method which supports a Context parameter
 func (zones *ZonesV1) ListZonesWithContext(ctx context.Context, listZonesOptions *ListZonesOptions) (result *ListZonesResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(listZonesOptions, "listZonesOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
@@ -193,15 +207,16 @@ func (zones *ZonesV1) ListZonesWithContext(ctx context.Context, listZonesOptions
 	builder.EnableGzipCompression = zones.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(zones.Service.Options.URL, `/v1/{crn}/zones`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range listZonesOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("zones", "V1", "ListZones")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range listZonesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -215,17 +230,21 @@ func (zones *ZonesV1) ListZonesWithContext(ctx context.Context, listZonesOptions
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = zones.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "list_zones", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalListZonesResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -237,13 +256,16 @@ func (zones *ZonesV1) ListZonesWithContext(ctx context.Context, listZonesOptions
 // CreateZone : Create zone
 // Add a new zone for a given service instance.
 func (zones *ZonesV1) CreateZone(createZoneOptions *CreateZoneOptions) (result *ZoneResp, response *core.DetailedResponse, err error) {
-	return zones.CreateZoneWithContext(context.Background(), createZoneOptions)
+	result, response, err = zones.CreateZoneWithContext(context.Background(), createZoneOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // CreateZoneWithContext is an alternate form of the CreateZone method which supports a Context parameter
 func (zones *ZonesV1) CreateZoneWithContext(ctx context.Context, createZoneOptions *CreateZoneOptions) (result *ZoneResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateStruct(createZoneOptions, "createZoneOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
@@ -256,15 +278,16 @@ func (zones *ZonesV1) CreateZoneWithContext(ctx context.Context, createZoneOptio
 	builder.EnableGzipCompression = zones.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(zones.Service.Options.URL, `/v1/{crn}/zones`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range createZoneOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("zones", "V1", "CreateZone")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range createZoneOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -279,22 +302,27 @@ func (zones *ZonesV1) CreateZoneWithContext(ctx context.Context, createZoneOptio
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = zones.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "create_zone", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalZoneResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -306,22 +334,26 @@ func (zones *ZonesV1) CreateZoneWithContext(ctx context.Context, createZoneOptio
 // DeleteZone : Delete zone
 // Delete a zone given its id.
 func (zones *ZonesV1) DeleteZone(deleteZoneOptions *DeleteZoneOptions) (result *DeleteZoneResp, response *core.DetailedResponse, err error) {
-	return zones.DeleteZoneWithContext(context.Background(), deleteZoneOptions)
+	result, response, err = zones.DeleteZoneWithContext(context.Background(), deleteZoneOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // DeleteZoneWithContext is an alternate form of the DeleteZone method which supports a Context parameter
 func (zones *ZonesV1) DeleteZoneWithContext(ctx context.Context, deleteZoneOptions *DeleteZoneOptions) (result *DeleteZoneResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(deleteZoneOptions, "deleteZoneOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(deleteZoneOptions, "deleteZoneOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zones.Crn,
+		"crn": *zones.Crn,
 		"zone_identifier": *deleteZoneOptions.ZoneIdentifier,
 	}
 
@@ -330,32 +362,37 @@ func (zones *ZonesV1) DeleteZoneWithContext(ctx context.Context, deleteZoneOptio
 	builder.EnableGzipCompression = zones.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(zones.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range deleteZoneOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("zones", "V1", "DeleteZone")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range deleteZoneOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = zones.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_zone", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDeleteZoneResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -367,22 +404,26 @@ func (zones *ZonesV1) DeleteZoneWithContext(ctx context.Context, deleteZoneOptio
 // GetZone : Get zone
 // Get the details of a zone for a given service instance and given zone id.
 func (zones *ZonesV1) GetZone(getZoneOptions *GetZoneOptions) (result *ZoneResp, response *core.DetailedResponse, err error) {
-	return zones.GetZoneWithContext(context.Background(), getZoneOptions)
+	result, response, err = zones.GetZoneWithContext(context.Background(), getZoneOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // GetZoneWithContext is an alternate form of the GetZone method which supports a Context parameter
 func (zones *ZonesV1) GetZoneWithContext(ctx context.Context, getZoneOptions *GetZoneOptions) (result *ZoneResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(getZoneOptions, "getZoneOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(getZoneOptions, "getZoneOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zones.Crn,
+		"crn": *zones.Crn,
 		"zone_identifier": *getZoneOptions.ZoneIdentifier,
 	}
 
@@ -391,32 +432,37 @@ func (zones *ZonesV1) GetZoneWithContext(ctx context.Context, getZoneOptions *Ge
 	builder.EnableGzipCompression = zones.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(zones.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range getZoneOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("zones", "V1", "GetZone")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range getZoneOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = zones.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "get_zone", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalZoneResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -428,22 +474,26 @@ func (zones *ZonesV1) GetZoneWithContext(ctx context.Context, getZoneOptions *Ge
 // UpdateZone : Update zone
 // Update the paused field of the zone.
 func (zones *ZonesV1) UpdateZone(updateZoneOptions *UpdateZoneOptions) (result *ZoneResp, response *core.DetailedResponse, err error) {
-	return zones.UpdateZoneWithContext(context.Background(), updateZoneOptions)
+	result, response, err = zones.UpdateZoneWithContext(context.Background(), updateZoneOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // UpdateZoneWithContext is an alternate form of the UpdateZone method which supports a Context parameter
 func (zones *ZonesV1) UpdateZoneWithContext(ctx context.Context, updateZoneOptions *UpdateZoneOptions) (result *ZoneResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(updateZoneOptions, "updateZoneOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(updateZoneOptions, "updateZoneOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zones.Crn,
+		"crn": *zones.Crn,
 		"zone_identifier": *updateZoneOptions.ZoneIdentifier,
 	}
 
@@ -452,15 +502,16 @@ func (zones *ZonesV1) UpdateZoneWithContext(ctx context.Context, updateZoneOptio
 	builder.EnableGzipCompression = zones.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(zones.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range updateZoneOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("zones", "V1", "UpdateZone")
 	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateZoneOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -470,24 +521,32 @@ func (zones *ZonesV1) UpdateZoneWithContext(ctx context.Context, updateZoneOptio
 	if updateZoneOptions.Paused != nil {
 		body["paused"] = updateZoneOptions.Paused
 	}
+	if updateZoneOptions.Status != nil {
+		body["status"] = updateZoneOptions.Status
+	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
 		return
 	}
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = zones.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "update_zone", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalZoneResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
@@ -499,22 +558,26 @@ func (zones *ZonesV1) UpdateZoneWithContext(ctx context.Context, updateZoneOptio
 // ZoneActivationCheck : Check zone
 // Perform activation check on zone for status.
 func (zones *ZonesV1) ZoneActivationCheck(zoneActivationCheckOptions *ZoneActivationCheckOptions) (result *ZoneActivationcheckResp, response *core.DetailedResponse, err error) {
-	return zones.ZoneActivationCheckWithContext(context.Background(), zoneActivationCheckOptions)
+	result, response, err = zones.ZoneActivationCheckWithContext(context.Background(), zoneActivationCheckOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
 }
 
 // ZoneActivationCheckWithContext is an alternate form of the ZoneActivationCheck method which supports a Context parameter
 func (zones *ZonesV1) ZoneActivationCheckWithContext(ctx context.Context, zoneActivationCheckOptions *ZoneActivationCheckOptions) (result *ZoneActivationcheckResp, response *core.DetailedResponse, err error) {
 	err = core.ValidateNotNil(zoneActivationCheckOptions, "zoneActivationCheckOptions cannot be nil")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
 		return
 	}
 	err = core.ValidateStruct(zoneActivationCheckOptions, "zoneActivationCheckOptions")
 	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
 
 	pathParamsMap := map[string]string{
-		"crn":             *zones.Crn,
+		"crn": *zones.Crn,
 		"zone_identifier": *zoneActivationCheckOptions.ZoneIdentifier,
 	}
 
@@ -523,38 +586,46 @@ func (zones *ZonesV1) ZoneActivationCheckWithContext(ctx context.Context, zoneAc
 	builder.EnableGzipCompression = zones.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(zones.Service.Options.URL, `/v1/{crn}/zones/{zone_identifier}/activation_check`, pathParamsMap)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
 		return
-	}
-
-	for headerName, headerValue := range zoneActivationCheckOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
 	}
 
 	sdkHeaders := common.GetSdkHeaders("zones", "V1", "ZoneActivationCheck")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
+
+	for headerName, headerValue := range zoneActivationCheckOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
 	builder.AddHeader("Accept", "application/json")
 
 	request, err := builder.Build()
 	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
 		return
 	}
 
 	var rawResponse map[string]json.RawMessage
 	response, err = zones.Service.Request(request, &rawResponse)
 	if err != nil {
+		core.EnrichHTTPProblem(err, "zone_activation_check", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalZoneActivationcheckResp)
 		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
 		}
 		response.Result = result
 	}
 
 	return
+}
+func getServiceComponentInfo() *core.ProblemComponent {
+	return core.NewProblemComponent(DefaultServiceName, "1.0.1")
 }
 
 // CreateZoneOptions : The CreateZone options.
@@ -565,14 +636,14 @@ type CreateZoneOptions struct {
 	// zone type.
 	Type *string `json:"type,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
 // Constants associated with the CreateZoneOptions.Type property.
 // zone type.
 const (
-	CreateZoneOptions_Type_Full    = "full"
+	CreateZoneOptions_Type_Full = "full"
 	CreateZoneOptions_Type_Partial = "partial"
 )
 
@@ -604,7 +675,7 @@ type DeleteZoneOptions struct {
 	// Identifier of zone.
 	ZoneIdentifier *string `json:"zone_identifier" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -638,6 +709,7 @@ func UnmarshalDeleteZoneRespResult(m map[string]json.RawMessage, result interfac
 	obj := new(DeleteZoneRespResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -649,7 +721,7 @@ type GetZoneOptions struct {
 	// Zone identifier.
 	ZoneIdentifier *string `json:"zone_identifier" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -680,7 +752,7 @@ type ListZonesOptions struct {
 	// Maximum number of zones per page.
 	PerPage *int64 `json:"per_page,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -715,9 +787,19 @@ type UpdateZoneOptions struct {
 	// paused.
 	Paused *bool `json:"paused,omitempty"`
 
-	// Allows users to set headers on API requests
+	// Updating the zone's status when the zone is in a moved state will trigger the NS record check to reactivate the
+	// zone.
+	Status *string `json:"status,omitempty"`
+
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
+
+// Constants associated with the UpdateZoneOptions.Status property.
+// Updating the zone's status when the zone is in a moved state will trigger the NS record check to reactivate the zone.
+const (
+	UpdateZoneOptions_Status_Pending = "pending"
+)
 
 // NewUpdateZoneOptions : Instantiate UpdateZoneOptions
 func (*ZonesV1) NewUpdateZoneOptions(zoneIdentifier string) *UpdateZoneOptions {
@@ -738,6 +820,12 @@ func (_options *UpdateZoneOptions) SetPaused(paused bool) *UpdateZoneOptions {
 	return _options
 }
 
+// SetStatus : Allow user to set Status
+func (_options *UpdateZoneOptions) SetStatus(status string) *UpdateZoneOptions {
+	_options.Status = core.StringPtr(status)
+	return _options
+}
+
 // SetHeaders : Allow user to set Headers
 func (options *UpdateZoneOptions) SetHeaders(param map[string]string) *UpdateZoneOptions {
 	options.Headers = param
@@ -749,7 +837,7 @@ type ZoneActivationCheckOptions struct {
 	// Identifier of zone.
 	ZoneIdentifier *string `json:"zone_identifier" validate:"required,ne="`
 
-	// Allows users to set headers on API requests
+	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
 
@@ -783,6 +871,7 @@ func UnmarshalZoneActivationcheckRespResult(m map[string]json.RawMessage, result
 	obj := new(ZoneActivationcheckRespResult)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -809,18 +898,22 @@ func UnmarshalDeleteZoneResp(m map[string]json.RawMessage, result interface{}) (
 	obj := new(DeleteZoneResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalDeleteZoneRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -850,22 +943,27 @@ func UnmarshalListZonesResp(m map[string]json.RawMessage, result interface{}) (e
 	obj := new(ListZonesResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalZoneDetails)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result_info", &obj.ResultInfo, UnmarshalResultInfo)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result_info-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -892,18 +990,22 @@ func UnmarshalResultInfo(m map[string]json.RawMessage, result interface{}) (err 
 	obj := new(ResultInfo)
 	err = core.UnmarshalPrimitive(m, "page", &obj.Page)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "page-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "per_page", &obj.PerPage)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "per_page-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "count", &obj.Count)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "count-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "total_count", &obj.TotalCount)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "total_count-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -930,18 +1032,22 @@ func UnmarshalZoneActivationcheckResp(m map[string]json.RawMessage, result inter
 	obj := new(ZoneActivationcheckResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalZoneActivationcheckRespResult)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -995,54 +1101,67 @@ func UnmarshalZoneDetails(m map[string]json.RawMessage, result interface{}) (err
 	obj := new(ZoneDetails)
 	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_on", &obj.CreatedOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "created_on-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "modified_on", &obj.ModifiedOn)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "modified_on-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "original_registrar", &obj.OriginalRegistrar)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "original_registrar-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "original_dnshost", &obj.OriginalDnshost)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "original_dnshost-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "status", &obj.Status)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "status-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "paused", &obj.Paused)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "paused-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "original_name_servers", &obj.OriginalNameServers)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "original_name_servers-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "name_servers", &obj.NameServers)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "name_servers-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "type", &obj.Type)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "type-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "verification_key", &obj.VerificationKey)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "verification_key-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "cname_suffix", &obj.CnameSuffix)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "cname_suffix-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -1069,18 +1188,22 @@ func UnmarshalZoneResp(m map[string]json.RawMessage, result interface{}) (err er
 	obj := new(ZoneResp)
 	err = core.UnmarshalPrimitive(m, "success", &obj.Success)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "success-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "errors", &obj.Errors)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "errors-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "messages", &obj.Messages)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "messages-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "result", &obj.Result, UnmarshalZoneDetails)
 	if err != nil {
+		err = core.SDKErrorf(err, "", "result-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))

@@ -219,6 +219,45 @@ var _ = Describe(`zonesv1_test`, func() {
 				Expect(deleteResult).ToNot(BeNil())
 				Expect(*deleteResult.Success).Should(BeTrue())
 			})
+			It(`update zone with status to trigger NS record check test`, func() {
+				shouldSkipTest()
+				// create zone
+				zoneName := fmt.Sprintf("uuid-%s.%s", guuid.New().String()[1:6], url)
+				createOpt := service.NewCreateZoneOptions()
+				createOpt.SetName(zoneName)
+
+				createResult, createResp, createErr := service.CreateZone(createOpt)
+				Expect(createErr).To(BeNil())
+				Expect(createResp).ToNot(BeNil())
+				Expect(createResult).ToNot(BeNil())
+				Expect(*createResult.Success).Should(BeTrue())
+
+				// update zone with status to trigger NS record check
+				updateOpt := service.NewUpdateZoneOptions(*createResult.Result.ID)
+				updateOpt.SetStatus(UpdateZoneOptions_Status_Pending)
+				updateResult, updateResp, updateErr := service.UpdateZone(updateOpt)
+				Expect(updateErr).To(BeNil())
+				Expect(updateResp).ToNot(BeNil())
+				Expect(updateResult).ToNot(BeNil())
+				Expect(*updateResult.Success).Should(BeTrue())
+
+				// verify zone status
+				getOpt := service.NewGetZoneOptions(*createResult.Result.ID)
+				getResult, getResp, getErr := service.GetZone(getOpt)
+				Expect(getErr).To(BeNil())
+				Expect(getResp).ToNot(BeNil())
+				Expect(getResult).ToNot(BeNil())
+				Expect(*getResult.Success).Should(BeTrue())
+				Expect(getResult.Result.Status).ToNot(BeNil())
+
+				// cleanup
+				deleteOpt := service.NewDeleteZoneOptions(*createResult.Result.ID)
+				deleteResult, deleteResp, deleteErr := service.DeleteZone(deleteOpt)
+				Expect(deleteErr).To(BeNil())
+				Expect(deleteResp).ToNot(BeNil())
+				Expect(deleteResult).ToNot(BeNil())
+				Expect(*deleteResult.Success).Should(BeTrue())
+			})
 		})
 	})
 })
